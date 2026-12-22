@@ -63,6 +63,8 @@ export default function Sidebar({
   const visibleItems =
     userRole === "citizen"
       ? SIDEBAR_ITEMS.filter((item) => CITIZEN_ALLOWED_TABS.has(item.id))
+      : userRole === "responder" || userRole === "admin"
+      ? SIDEBAR_ITEMS.filter((item) => !CITIZEN_ALLOWED_TABS.has(item.id))
       : SIDEBAR_ITEMS;
 
   return (

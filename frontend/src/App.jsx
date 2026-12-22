@@ -68,10 +68,15 @@ export default function App() {
     loadDashboardData();
   }, [loadDashboardData]);
 
-  // Keep citizen users on citizen-only tabs
+  // Keep citizen and responder users on their respective role-allowed tabs
   useEffect(() => {
     if (user?.role === "citizen" && !CITIZEN_ALLOWED_TABS.has(activeTab)) {
       setActiveTab("reports");
+    } else if (
+      (user?.role === "responder" || user?.role === "admin") &&
+      CITIZEN_ALLOWED_TABS.has(activeTab)
+    ) {
+      setActiveTab("overview");
     }
   }, [user, activeTab]);
 
