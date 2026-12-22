@@ -72,5 +72,11 @@ service cloud.firestore {
       allow read: if isResponderOrAdmin();
       allow create: if isSignedIn();
     }
+
+    match /volunteers/{volunteerId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
+      allow update: if isResponderOrAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid && !('verified' in request.resource.data.diff(resource.data).affectedKeys()));
+    }
   }
 }

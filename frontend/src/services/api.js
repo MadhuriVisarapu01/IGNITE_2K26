@@ -171,4 +171,38 @@ export const api = {
     if (endDate) params.set("end_date", endDate);
     return request(`/api/analytics/performance?${params.toString()}`);
   },
+
+  // Urgency Scoring Weights & Bulk Import
+  getUrgencyWeights: () => request("/api/urgency/weights"),
+  updateUrgencyWeights: (weights) =>
+    request("/api/urgency/weights", {
+      method: "PUT",
+      body: JSON.stringify({ weights }),
+    }),
+  restoreUrgencyWeights: () =>
+    request("/api/urgency/weights/restore", { method: "POST" }),
+  rejectAssignment: (assignmentId, reason = "") =>
+    request(`/api/optimization/reject/${assignmentId}`, {
+      method: "POST",
+      body: JSON.stringify({ reason }),
+    }),
+  overrideAssignment: (incidentId, resource_id, reason = "") =>
+    request(`/api/optimization/override/${incidentId}`, {
+      method: "POST",
+      body: JSON.stringify({ resource_id, reason }),
+    }),
+  importIncidents: (file) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    return request("/api/incidents/import", { method: "POST", body: formData });
+  },
+
+  // ML Models, 20-Dataset Manifest & Demand Forecast
+  getMlModels: () => request("/api/ml/models"),
+  getMlDatasets: () => request("/api/ml/datasets"),
+  forecastDemand: (payload) =>
+    request("/api/ml/forecast-demand", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 };

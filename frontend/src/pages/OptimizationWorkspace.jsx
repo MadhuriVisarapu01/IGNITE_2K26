@@ -1,7 +1,27 @@
-import React, { useState } from "react";
-import { ArrowRight, CheckCircle2, Play, RefreshCw, Sparkles, Truck } from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Play,
+  RefreshCw,
+  RotateCcw,
+  Sliders,
+  Sparkles,
+  Truck,
+  XCircle,
+} from "lucide-react";
 import CategoryBadge from "../components/CategoryBadge";
 import { useAuth } from "../context/AuthContext";
+import { api } from "../services/api";
+
+const FACTOR_LABELS = {
+  severity: "Severity",
+  people_affected: "People Affected",
+  time_sensitivity: "Time Sensitivity",
+  risk_level: "Risk Level",
+  incident_category: "Incident Category",
+  location_accessibility: "Location Accessibility",
+};
 
 export default function OptimizationWorkspace({
   resources = [],
@@ -9,16 +29,46 @@ export default function OptimizationWorkspace({
   onRunOptimization,
   onApproveAssignment,
   onRequireAuth,
+  onDataChanged,
 }) {
   const { user } = useAuth();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const canOperate = Boolean(user && (user.role === "responder" || user.role === "admin"));
+  const [selectedExplain, setSelectedExplain] = useState(null);
+  const [overrideTarget, setOverrideTarget] = useState({});
 
+  // Urgency Weights State
+  const [weights, setWeights] = useState({
+    severity: 0.3,
+    people_affected: 0.2,
+    time_sensitivity: 0.2,
+    risk_level: 0.15,
+    incident_category: 0.1,
+    location_accessibility: 0.05,
+  });
+  const [weightVersion, setWeightVersion] = useState(0);
+  const [rankingDiff, setRankingDiff] = useState(null);
+  const [weightMsg, setWeightMsg] = useState("");
+
+  const canOperate = Boolean(user && (user.role === "responder" || user.role === "admin"));
   const recommendations = optimization?.recommended_assignments || [];
   const unassigned = optimization?.unassigned_incidents || [];
   const changes = optimization?.reallocation_changes || [];
-  const availableCount = resources.filter((r) => r.availability === "AVAILABLE").length;
+  const availableResources = resources.filter((r) => r.availability === "AVAILABLE");
+
+  const loadWeights = useCallback(async () => {
+    try {
+      const res = await api.getUrgencyWeights();
+      setWeights(res.active_weights);
+      setWeightVersion(res.version);
+    } catch {
+      // Ignore initial load error
+    }
+  }, []);
+
+  useEffect(() => {
+    loadWeights();
+  }, [loadWeights]);
 
   const exec = async (fn) => {
     if (!canOperate) {
@@ -29,12 +79,32 @@ export default function OptimizationWorkspace({
     setBusy(true);
     try {
       await fn();
+      if (onDataChanged) await onDataChanged();
     } catch (err) {
       setError(err.message);
     } finally {
       setBusy(false);
     }
   };
+
+  const totalPct = Math.round(Object.values(weights).reduce((a, b) => a + b, 0) * 100);
+
+  const handleSaveWeights = () =>
+    exec(async () => {
+      const res = await api.updateUrgencyWeights(weights);
+      setWeightVersion(res.config.version);
+      setRankingDiff({ before: res.before_rankings, after: res.after_rankings });
+      setWeightMsg(`Saved configuration v${res.config.version} and recalculated rankings.`);
+    });
+
+  const handleRestoreWeights = () =>
+    exec(async () => {
+      const res = await api.restoreUrgencyWeights();
+      setWeights(res.config.weights);
+      setWeightVersion(res.config.version);
+      setRankingDiff({ before: res.before_rankings, after: res.after_rankings });
+      setWeightMsg(`Restored defaults (v${res.config.version}) and recalculated rankings.`);
+    });
 
   return (
     <div className="space-y-5 animate-page-enter">
@@ -43,7 +113,7 @@ export default function OptimizationWorkspace({
         <div>
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-blue-400" />
-            Google OR-Tools Constraint Optimization Engine
+            Google OR-Tools Constraint Optimization &amp; Explainability
           </h2>
           <p className="text-xs text-slate-400 mt-1">
             {optimization?.methodology || "Multi-objective CBC Mixed-Integer Linear Program minimizing priority-weighted response times."}
@@ -86,7 +156,7 @@ export default function OptimizationWorkspace({
         </div>
         <div className="glass-card rounded-2xl p-4">
           <span className="text-[11px] uppercase text-slate-400 font-semibold">Available Resources</span>
-          <div className="text-2xl font-extrabold text-white mt-1">{availableCount}</div>
+          <div className="text-2xl font-extrabold text-white mt-1">{availableResources.length}</div>
         </div>
         <div className="glass-card rounded-2xl p-4">
           <span className="text-[11px] uppercase text-slate-400 font-semibold">Recommended</span>
@@ -97,14 +167,14 @@ export default function OptimizationWorkspace({
           <div className="text-2xl font-extrabold text-amber-400 mt-1">{unassigned.length}</div>
         </div>
         <div className="glass-card rounded-2xl p-4">
-          <span className="text-[11px] uppercase text-slate-400 font-semibold">Avg Response ETA</span>
+          <span className="text-[11px] uppercase text-slate-400 font-semibold">Avg Est. ETA</span>
           <div className="text-2xl font-extrabold text-sky-300 mt-1">
             {optimization?.avg_estimated_response_time_min ?? 0}m
           </div>
         </div>
       </div>
 
-      {/* Recommendations Table */}
+      {/* Recommendations Table with Operator Approve / Reject / Override */}
       <div className="glass-panel rounded-2xl p-5 space-y-3">
         <h3 className="text-sm font-bold text-white flex items-center gap-2">
           <Truck className="w-4 h-4 text-blue-400" />
@@ -114,12 +184,12 @@ export default function OptimizationWorkspace({
           <table className="w-full text-left text-xs border-collapse">
             <thead>
               <tr className="border-b border-white/[0.08] text-slate-400 uppercase">
-                <th className="py-2.5 pr-3">Incident ID</th>
+                <th className="py-2.5 pr-3">Incident</th>
                 <th className="py-2.5 pr-3">Category</th>
                 <th className="py-2.5 pr-3">Recommended Resource</th>
-                <th className="py-2.5 pr-3">ETA / Distance</th>
-                <th className="py-2.5 pr-3">Explanation</th>
-                <th className="py-2.5 text-right">Status</th>
+                <th className="py-2.5 pr-3">ETA / Dist</th>
+                <th className="py-2.5 pr-3">Explain &amp; Override</th>
+                <th className="py-2.5 text-right">Operator Decision</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/[0.06]">
@@ -132,7 +202,10 @@ export default function OptimizationWorkspace({
               ) : (
                 recommendations.map((rec) => (
                   <tr key={rec.assignment_id} className="hover:bg-white/[0.03]">
-                    <td className="py-3 pr-3 font-mono font-bold text-white">{rec.incident_id}</td>
+                    <td className="py-3 pr-3 font-mono font-bold text-white">
+                      {rec.incident_id}
+                      <span className="block font-sans font-normal text-slate-400">{rec.incident_priority}</span>
+                    </td>
                     <td className="py-3 pr-3">
                       <CategoryBadge category={String(rec.incident_category).toLowerCase()} />
                     </td>
@@ -143,21 +216,81 @@ export default function OptimizationWorkspace({
                     <td className="py-3 pr-3 font-mono text-sky-300">
                       {rec.estimated_travel_time_min}m ({rec.distance_km} km)
                     </td>
-                    <td className="py-3 pr-3 text-slate-300 max-w-xs">{rec.explanation}</td>
-                    <td className="py-3 text-right">
+                    <td className="py-3 pr-3 space-y-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedExplain(rec)}
+                        className="text-blue-400 hover:underline font-semibold block"
+                      >
+                        View Explanation
+                      </button>
+                      {rec.approval_status === "PENDING_APPROVAL" && (
+                        <div className="flex items-center gap-1">
+                          <select
+                            aria-label={`Manual override resource for ${rec.incident_id}`}
+                            value={overrideTarget[rec.incident_id] || ""}
+                            onChange={(e) =>
+                              setOverrideTarget((p) => ({ ...p, [rec.incident_id]: e.target.value }))
+                            }
+                            className="rounded bg-[#0B1426] border border-white/[0.1] px-1.5 py-1 text-[11px] text-white"
+                          >
+                            <option value="">Manual override...</option>
+                            {availableResources.map((ar) => (
+                              <option key={ar.resource_id} value={ar.resource_id}>
+                                {ar.resource_id} ({ar.category})
+                              </option>
+                            ))}
+                          </select>
+                          {overrideTarget[rec.incident_id] && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                exec(() =>
+                                  api.overrideAssignment(
+                                    rec.incident_id,
+                                    overrideTarget[rec.incident_id],
+                                    "Manual operator selection"
+                                  )
+                                )
+                              }
+                              className="px-2 py-1 rounded bg-amber-600 text-white font-bold text-[10px]"
+                            >
+                              Assign
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </td>
+                    <td className="py-3 text-right space-x-1.5 whitespace-nowrap">
                       {rec.approval_status === "APPROVED" ? (
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Approved
                         </span>
+                      ) : rec.approval_status === "REJECTED" ? (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 font-bold">
+                          <XCircle className="w-3.5 h-3.5" /> Rejected
+                        </span>
                       ) : (
-                        <button
-                          type="button"
-                          disabled={busy}
-                          onClick={() => exec(() => onApproveAssignment(rec.assignment_id))}
-                          className="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold"
-                        >
-                          Approve
-                        </button>
+                        <>
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => exec(() => onApproveAssignment(rec.assignment_id))}
+                            className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                          >
+                            Approve
+                          </button>
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() =>
+                              exec(() => api.rejectAssignment(rec.assignment_id, "Rejected by operator"))
+                            }
+                            className="px-2.5 py-1.5 rounded-lg bg-red-600/80 hover:bg-red-700 text-white font-bold"
+                          >
+                            Reject
+                          </button>
+                        </>
                       )}
                     </td>
                   </tr>
@@ -166,6 +299,114 @@ export default function OptimizationWorkspace({
             </tbody>
           </table>
         </div>
+      </div>
+
+      {/* Allocation Explanation Panel */}
+      {selectedExplain && (
+        <div className="glass-panel rounded-2xl p-5 space-y-3 border border-blue-500/40">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-bold text-white">
+              Allocation Explanation: {selectedExplain.incident_id} → {selectedExplain.resource_name}
+            </h3>
+            <button type="button" onClick={() => setSelectedExplain(null)} className="text-xs text-slate-400 hover:text-white">
+              Close
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-1.5">
+              <div className="font-bold text-emerald-300">Why Selected</div>
+              <p className="text-slate-200">{selectedExplain.explanation_details?.why_selected || selectedExplain.explanation}</p>
+              <div className="text-slate-400">{selectedExplain.explanation_details?.capability_match}</div>
+              <div className="text-slate-400">{selectedExplain.explanation_details?.urgency_contribution}</div>
+              <div className="text-amber-300/90 italic">{selectedExplain.explanation_details?.routing_note}</div>
+            </div>
+            <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-1.5">
+              <div className="font-bold text-amber-300">Why Alternatives Not Selected</div>
+              <ul className="list-disc list-inside text-slate-300 space-y-0.5">
+                {(selectedExplain.explanation_details?.why_alternatives_not_selected || []).map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
+              <div className="font-bold text-blue-300 pt-1">Constraints Applied</div>
+              <ul className="list-disc list-inside text-slate-400 space-y-0.5">
+                {(selectedExplain.explanation_details?.constraints_applied || []).map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Adjustable Urgency Scoring Weights Panel */}
+      <div className="glass-panel rounded-2xl p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+              <Sliders className="w-4 h-4 text-blue-400" />
+              Adjustable Urgency Scoring Weights (Config v{weightVersion})
+            </h3>
+            <p className="text-xs text-slate-400">
+              Urgency Score = Sum(Factor Score × Weight). Weights must sum to 100% (Current: <strong className={totalPct === 100 ? "text-emerald-400" : "text-red-400"}>{totalPct}%</strong>).
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <button type="button" disabled={busy} onClick={handleRestoreWeights} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/[0.06] text-xs font-semibold text-slate-200">
+              <RotateCcw className="w-3.5 h-3.5" /> Restore Defaults
+            </button>
+            <button type="button" disabled={busy || totalPct !== 100} onClick={handleSaveWeights} className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold">
+              Save Configuration &amp; Recalculate
+            </button>
+          </div>
+        </div>
+
+        {weightMsg && <div className="p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-300">{weightMsg}</div>}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {Object.entries(FACTOR_LABELS).map(([key, label]) => (
+            <div key={key} className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-1.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-slate-200">{label}</span>
+                <span className="font-mono font-bold text-blue-400">{Math.round((weights[key] || 0) * 100)}%</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={60}
+                step={5}
+                aria-label={`${label} weight percentage`}
+                value={Math.round((weights[key] || 0) * 100)}
+                onChange={(e) =>
+                  setWeights((prev) => ({ ...prev, [key]: Number(e.target.value) / 100 }))
+                }
+                className="w-full accent-blue-500"
+              />
+            </div>
+          ))}
+        </div>
+
+        {rankingDiff && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-2">
+            <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+              <div className="font-bold text-slate-400 mb-1.5">Before Weight Adjustment</div>
+              {rankingDiff.before.slice(0, 5).map((r) => (
+                <div key={r.incident_id} className="flex justify-between py-0.5 text-slate-300">
+                  <span>{r.incident_id}</span>
+                  <span className="font-mono">{r.urgency_score} ({r.priority})</span>
+                </div>
+              ))}
+            </div>
+            <div className="p-3 rounded-xl bg-blue-950/30 border border-blue-500/30">
+              <div className="font-bold text-blue-300 mb-1.5">After Weight Adjustment</div>
+              {rankingDiff.after.slice(0, 5).map((r) => (
+                <div key={r.incident_id} className="flex justify-between py-0.5 text-white font-semibold">
+                  <span>{r.incident_id}</span>
+                  <span className="font-mono text-emerald-300">{r.urgency_score} ({r.priority})</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Before-and-After Reallocation & Unassigned */}

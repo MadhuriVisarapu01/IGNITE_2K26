@@ -319,6 +319,7 @@ export default function App() {
               onRunOptimization={handleRunOptimization}
               onApproveAssignment={handleApproveAssignment}
               onRequireAuth={() => setAuthOpen(true)}
+              onDataChanged={loadDashboardData}
             />
           )}
 

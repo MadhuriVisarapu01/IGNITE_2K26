@@ -153,6 +153,36 @@ def run_ortools_optimization(
             if assigned_r is not None:
                 res = available_resources[assigned_r]
                 dist_km, travel_min, bonus = pair_metrics[(i, assigned_r)]
+
+                # Build alternative comparison for explainability
+                alternatives = []
+                for alt_r, alt_res in enumerate(available_resources):
+                    if alt_r == assigned_r or (i, alt_r) not in pair_metrics:
+                        continue
+                    alt_d, alt_t, _ = pair_metrics[(i, alt_r)]
+                    alternatives.append(
+                        f"{alt_res['name']} ({alt_d} km, ~{alt_t} min — higher travel/allocation cost)"
+                    )
+
+                explanation_details = {
+                    "why_selected": (
+                        f"{res['name']} is AVAILABLE, compatible with {inc_cat}, "
+                        f"and minimizes priority-weighted travel time ({dist_km} km, ~{travel_min} min)."
+                    ),
+                    "why_alternatives_not_selected": alternatives[:3] or ["No closer compatible available alternatives."],
+                    "distance_km": dist_km,
+                    "estimated_travel_time_min": travel_min,
+                    "routing_note": "Straight-line Haversine distance & simulated urban travel speed (30 km/h + 2 min prep).",
+                    "capability_match": f"Resource {res['category']} matches {inc_cat} (bonus +{bonus}).",
+                    "urgency_contribution": f"Priority {prio} (weight {PRIORITY_WEIGHTS.get(prio, 2.0)}x).",
+                    "constraints_applied": [
+                        "Availability == AVAILABLE",
+                        "Capacity limit respected (no double allocation)",
+                        "Category-capability compatibility enforced",
+                        "Approved real-world dispatches preserved",
+                    ],
+                }
+
                 recommended.append(
                     RecommendedAssignment(
                         assignment_id=f"ASG-{uuid.uuid4().hex[:8].upper()}",
@@ -166,9 +196,11 @@ def run_ortools_optimization(
                         distance_km=dist_km,
                         estimated_travel_time_min=travel_min,
                         explanation=(
-                            f"Selected {res['name']} ({res['category']}) for {prio} {inc_cat} incident: "
-                            f"{dist_km} km away (~{travel_min} min ETA), capability match bonus +{bonus}."
+                            f"{res['name']} recommended for {inc_id} because it is AVAILABLE, "
+                            f"matches {inc_cat} capability, is {dist_km} km away (~{travel_min} min ETA), "
+                            f"and incident has {prio} priority."
                         ),
+                        explanation_details=explanation_details,
                         approval_status="PENDING_APPROVAL",
                         is_simulated=bool(res.get("is_simulated", True)),
                     )

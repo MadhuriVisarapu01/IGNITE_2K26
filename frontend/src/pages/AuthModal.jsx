@@ -3,8 +3,8 @@ import { Shield, User, Users, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 export default function AuthModal({ isOpen, onClose }) {
-  const { loginDemo, loginFirebase, isFirebaseConfigured } = useAuth();
-  const [mode, setMode] = useState("demo");
+  const { loginDemo, loginFirebase, loginWithGoogle, isFirebaseConfigured } = useAuth();
+  const [mode, setMode] = useState(isFirebaseConfigured ? "firebase" : "demo");
   const [role, setRole] = useState("citizen");
   const [name, setName] = useState("Aarav Citizen");
   const [email, setEmail] = useState("citizen@raksha.local");
@@ -210,6 +210,28 @@ export default function AuthModal({ isOpen, onClose }) {
           >
             {submitting ? "Signing In..." : "Continue"}
           </button>
+
+          {mode === "firebase" && isFirebaseConfigured && (
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={async () => {
+                setError("");
+                setSubmitting(true);
+                try {
+                  await loginWithGoogle();
+                  onClose();
+                } catch (err) {
+                  setError(err.message);
+                } finally {
+                  setSubmitting(false);
+                }
+              }}
+              className="w-full py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-800 font-semibold text-sm"
+            >
+              Continue with Google
+            </button>
+          )}
         </form>
       </div>
     </div>

@@ -47,6 +47,7 @@ class FirebaseService:
                 )
             self._db = firestore.client()
             self._mode = "firestore"
+            self._ensure_firestore_resources_seed()
         else:
             self._mode = "local_dev_fallback"
             self._ensure_local_seed()
@@ -88,7 +89,7 @@ class FirebaseService:
             }
         try:
             data = json.loads(LOCAL_STORE_PATH.read_text(encoding="utf-8"))
-            for key in ("incidents", "resources", "optimization_runs", "notifications", "incident_history", "volunteers"):
+            for key in ("incidents", "resources", "optimization_runs", "notifications", "incident_history", "volunteers", "urgency_configs"):
                 data.setdefault(key, [])
             return data
         except json.JSONDecodeError:
@@ -99,6 +100,7 @@ class FirebaseService:
                 "notifications": [],
                 "incident_history": [],
                 "volunteers": [],
+                "urgency_configs": [],
             }
 
     def _write_store(self, data: Dict[str, Any]) -> None:
@@ -156,6 +158,16 @@ class FirebaseService:
 
     def get_incident_by_client_id(self, client_report_id: str) -> Optional[Dict[str, Any]]:
         if not client_report_id:
+            return None
+        if self.is_firebase_active and self._db is not None:
+            docs = (
+                self._db.collection("incidents")
+                .where("client_report_id", "==", client_report_id)
+                .limit(1)
+                .stream()
+            )
+            for doc in docs:
+                return doc.to_dict()
             return None
         for item in self.list_incidents():
             if item.get("client_report_id") == client_report_id:
@@ -415,6 +427,67 @@ class FirebaseService:
         )
         return target_assignment
 
+    def reject_assignment(self, assignment_id: str, operator_name: str, reason: str = "") -> Optional[Dict[str, Any]]:
+        latest = self.get_latest_optimization_run()
+        if not latest:
+            return None
+        target = None
+        for asg in latest.get("recommended_assignments", []):
+            if asg["assignment_id"] == assignment_id:
+                asg["approval_status"] = "REJECTED"
+                asg["operator_decision_by"] = operator_name
+                asg["operator_decision_reason"] = reason or "Rejected by operator"
+                asg["operator_decision_at"] = datetime.now(timezone.utc).isoformat()
+                target = asg
+                break
+        if not target:
+            return None
+        self.save_optimization_run(latest)
+        return target
+
+    def get_active_urgency_weights(self) -> Optional[Dict[str, Any]]:
+        if self.is_firebase_active and self._db is not None:
+            docs = (
+                self._db.collection("urgency_configs")
+                .order_by("created_at", direction=firestore.Query.DESCENDING)
+                .limit(1)
+                .stream()
+            )
+            for d in docs:
+                return d.to_dict()
+            return None
+        configs = self._read_store().get("urgency_configs", [])
+        return configs[0] if configs else None
+
+    def save_urgency_weights(self, weights: Dict[str, float], updated_by: str) -> Dict[str, Any]:
+        now = datetime.now(timezone.utc).isoformat()
+        existing = self.list_urgency_config_history()
+        record = {
+            "version": len(existing) + 1,
+            "weights": weights,
+            "updated_by": updated_by,
+            "created_at": now,
+        }
+        if self.is_firebase_active and self._db is not None:
+            self._db.collection("urgency_configs").document(f"v{record['version']}").set(record)
+        else:
+            with _lock:
+                store = self._read_store()
+                store["urgency_configs"].insert(0, record)
+                self._write_store(store)
+        return record
+
+    def list_urgency_config_history(self) -> List[Dict[str, Any]]:
+        if self.is_firebase_active and self._db is not None:
+            docs = (
+                self._db.collection("urgency_configs")
+                .order_by("created_at", direction=firestore.Query.DESCENDING)
+                .limit(20)
+                .stream()
+            )
+            return [d.to_dict() for d in docs]
+        return self._read_store().get("urgency_configs", [])
+
     def add_notification(
         self,
         ntype: str,
@@ -469,6 +542,25 @@ class FirebaseService:
     # ------------------------------------------------------------------
     # Initial Seed Data (Explicitly Simulated)
     # ------------------------------------------------------------------
+    def _ensure_firestore_resources_seed(self) -> None:
+        """Seed initial simulated resources into Firestore if the collection is empty."""
+        if self._db is None:
+            return
+        existing = list(self._db.collection("resources").limit(1).stream())
+        if existing:
+            return
+        now = datetime.now(timezone.utc).isoformat()
+        defaults = [
+            {"resource_id": "RES-AMB01", "name": "Ambulance Alpha-1 (Simulated)", "category": "AMBULANCE", "latitude": 12.9784, "longitude": 77.5998, "availability": "AVAILABLE", "capacity": 1, "capabilities": ["ALS", "CARDIAC", "TRAUMA"], "current_assignment": None, "is_simulated": True, "updated_at": now},
+            {"resource_id": "RES-AMB02", "name": "Ambulance Bravo-2 (Simulated)", "category": "AMBULANCE", "latitude": 12.9631, "longitude": 77.6152, "availability": "AVAILABLE", "capacity": 1, "capabilities": ["BLS", "TRAUMA"], "current_assignment": None, "is_simulated": True, "updated_at": now},
+            {"resource_id": "RES-FIRE01", "name": "Fire Engine Unit-1 (Simulated)", "category": "FIRE_UNIT", "latitude": 12.9675, "longitude": 77.5891, "availability": "AVAILABLE", "capacity": 1, "capabilities": ["SUPPRESSION", "ELECTRICAL_FIRE", "HAZMAT"], "current_assignment": None, "is_simulated": True, "updated_at": now},
+            {"resource_id": "RES-RSC01", "name": "Rescue Squad Delta-1 (Simulated)", "category": "RESCUE_TEAM", "latitude": 12.9710, "longitude": 77.6180, "availability": "AVAILABLE", "capacity": 1, "capabilities": ["EXTRICATION", "FLOOD_RESCUE", "ROAD_CLEARANCE"], "current_assignment": None, "is_simulated": True, "updated_at": now},
+            {"resource_id": "RES-MED01", "name": "Mobile Medical Team-1 (Simulated)", "category": "MEDICAL_TEAM", "latitude": 12.9840, "longitude": 77.6020, "availability": "AVAILABLE", "capacity": 1, "capabilities": ["TRIAGE", "FIRST_AID"], "current_assignment": None, "is_simulated": True, "updated_at": now},
+            {"resource_id": "RES-HOSP01", "name": "City Central Trauma Hospital (Simulated)", "category": "HOSPITAL", "latitude": 12.9792, "longitude": 77.5912, "availability": "AVAILABLE", "capacity": 5, "capabilities": ["ICU", "TRAUMA_CENTER", "BURN_UNIT"], "current_assignment": None, "is_simulated": True, "updated_at": now},
+        ]
+        for res in defaults:
+            self._db.collection("resources").document(res["resource_id"]).set(res)
+
     def _ensure_local_seed(self) -> None:
         if LOCAL_STORE_PATH.exists():
             return

@@ -67,6 +67,7 @@ class IncidentCreateRequest(BaseModel):
     is_simulated: bool = False
     client_report_id: Optional[str] = Field(default=None, max_length=80)
     submitted_offline: bool = False
+    people_affected: Optional[int] = Field(default=None, ge=0, le=10000)
 
     @field_validator("title")
     @classmethod
@@ -106,6 +107,9 @@ class IncidentResponse(BaseModel):
     priority: PriorityLevel = "MEDIUM"
     urgency_score: int = 50
     urgency_indicators: List[str] = Field(default_factory=list)
+    urgency_factors: Dict[str, float] = Field(default_factory=dict)
+    missing_factors: List[str] = Field(default_factory=list)
+    people_affected: Optional[int] = None
     latitude: float
     longitude: float
     location_address: Optional[str] = None
@@ -184,7 +188,19 @@ class RecommendedAssignment(BaseModel):
     distance_km: float
     estimated_travel_time_min: float
     explanation: str
-    approval_status: Literal["PENDING_APPROVAL", "APPROVED", "REJECTED"] = "PENDING_APPROVAL"
+    explanation_details: Dict[str, Any] = Field(default_factory=dict)
+    approval_status: Literal[
+        "RECOMMENDED",
+        "PENDING_APPROVAL",
+        "APPROVED",
+        "REJECTED",
+        "DISPATCHED",
+        "COMPLETED",
+        "CANCELLED",
+    ] = "PENDING_APPROVAL"
+    operator_decision_by: Optional[str] = None
+    operator_decision_reason: Optional[str] = None
+    operator_decision_at: Optional[str] = None
     is_simulated: bool = True
 
 

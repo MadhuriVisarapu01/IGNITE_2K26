@@ -1,7 +1,9 @@
 """OR-Tools Constraint-Based Resource Optimization endpoints."""
 
+from datetime import datetime, timezone
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from pydantic import BaseModel
 
 from app.auth import require_roles
 from app.schemas import AuthUser, OptimizationRunResponse, RecommendedAssignment
@@ -9,6 +11,15 @@ from app.services.firebase_service import firebase_service
 from app.services.optimization_service import run_ortools_optimization
 
 router = APIRouter(tags=["Optimization"])
+
+
+class DecisionReasonRequest(BaseModel):
+    reason: Optional[str] = ""
+
+
+class ManualOverrideRequest(BaseModel):
+    resource_id: str
+    reason: Optional[str] = "Manual operator dispatch override"
 
 
 @router.post("/run", response_model=OptimizationRunResponse)
@@ -67,3 +78,70 @@ def approve_assignment(
             detail=f"Recommended assignment {assignment_id} not found in latest optimization run.",
         )
     return RecommendedAssignment(**approved)
+
+
+@router.post("/reject/{assignment_id}", response_model=RecommendedAssignment)
+def reject_assignment(
+    assignment_id: str,
+    payload: DecisionReasonRequest = DecisionReasonRequest(),
+    current_user: AuthUser = Depends(require_roles("admin", "responder")),
+):
+    """Operator rejects an OR-Tools recommendation with an optional reason."""
+    rejected = firebase_service.reject_assignment(
+        assignment_id=assignment_id,
+        operator_name=current_user.name,
+        reason=payload.reason or "",
+    )
+    if rejected is None:
+        raise HTTPException(status_code=404, detail=f"Assignment {assignment_id} not found.")
+    return RecommendedAssignment(**rejected)
+
+
+@router.post("/override/{incident_id}")
+def manual_override_assignment(
+    incident_id: str,
+    payload: ManualOverrideRequest,
+    current_user: AuthUser = Depends(require_roles("admin", "responder")),
+):
+    """Operator manually selects another suitable resource for an incident."""
+    inc = firebase_service.get_incident(incident_id)
+    res = firebase_service.get_resource(payload.resource_id)
+    if not inc:
+        raise HTTPException(status_code=404, detail=f"Incident {incident_id} not found.")
+    if not res:
+        raise HTTPException(status_code=404, detail=f"Resource {payload.resource_id} not found.")
+    if res.get("availability") != "AVAILABLE":
+        raise HTTPException(status_code=409, detail=f"Resource {payload.resource_id} is {res.get('availability')}, not AVAILABLE.")
+
+    firebase_service.update_incident(
+        incident_id,
+        {
+            "status": "ASSIGNED",
+            "assigned_resource": res["resource_id"],
+            "accepted_by_uid": current_user.uid,
+            "accepted_by_name": f"{res['name']} (Manual Override by {current_user.name})",
+            "responder_notes": payload.reason,
+            "human_verified": True,
+        },
+    )
+    firebase_service.update_resource(
+        res["resource_id"],
+        {"availability": "ASSIGNED", "current_assignment": incident_id},
+    )
+    firebase_service.add_notification(
+        ntype="INCIDENT_ACCEPTED",
+        severity="INFO",
+        title=f"Your Report {incident_id} Was Assigned",
+        message=f"Operator {current_user.name} manually assigned {res['name']} ({payload.reason}).",
+        incident_id=incident_id,
+        target_uid=inc.get("reporter_uid"),
+        target_role="citizen",
+    )
+    return {
+        "status": "APPROVED",
+        "incident_id": incident_id,
+        "resource_id": res["resource_id"],
+        "operator": current_user.name,
+        "reason": payload.reason,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }

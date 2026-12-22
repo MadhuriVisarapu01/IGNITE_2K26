@@ -8,6 +8,8 @@ frontend/.env
 !package-lock.json
 !tsconfig.json
 !ai_model/artifacts/model_metrics.json
+!ml/dataset_manifest/datasets_manifest.json
+!ml/evaluation/model_evaluation_report.json
 
 # Python
 __pycache__/

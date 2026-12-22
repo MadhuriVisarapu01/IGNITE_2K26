@@ -11,6 +11,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from app.schemas import PriorityLevel
+from app.services.urgency_engine import compute_weighted_urgency
 
 CRITICAL_KEYWORDS = {
     "trapped",
@@ -60,54 +61,19 @@ def assess_urgency(
     category: str,
     ai_confidence: float,
     visual_indicators: Optional[List[str]] = None,
+    weights: Optional[Dict[str, float]] = None,
+    people_affected: Optional[int] = None,
 ) -> Tuple[PriorityLevel, int, List[str]]:
-    """Compute explainable urgency score (0-100) and priority tier."""
-    text = description.lower()
-    score = 35
-    indicators: List[str] = []
-
-    cat_upper = category.upper()
-    if cat_upper in ("FIRE", "MEDICAL"):
-        score += 20
-        indicators.append(f"High-severity category ({cat_upper})")
-    elif cat_upper in ("ACCIDENT", "FLOOD"):
-        score += 15
-        indicators.append(f"Active hazard category ({cat_upper})")
-    else:
-        score += 5
-        indicators.append(f"Standard category ({cat_upper})")
-
-    matched_crit = [kw for kw in CRITICAL_KEYWORDS if kw in text]
-    if matched_crit:
-        score += min(35, 18 + 6 * len(matched_crit))
-        indicators.append(f"Critical keywords detected: {', '.join(matched_crit[:3])}")
-
-    matched_high = [kw for kw in HIGH_KEYWORDS if kw in text]
-    if matched_high and not matched_crit:
-        score += min(20, 8 + 4 * len(matched_high))
-        indicators.append(f"High-urgency indicators: {', '.join(matched_high[:3])}")
-
-    if visual_indicators:
-        for ind in visual_indicators:
-            if any(w in ind.lower() for w in ("flame", "smoke", "flood", "collision")):
-                score += 8
-                indicators.append(f"Visual cue: {ind}")
-                break
-
-    if ai_confidence < 0.60:
-        indicators.append("Low AI confidence — operator verification advised")
-
-    score = max(10, min(100, score))
-    if score >= 80:
-        priority: PriorityLevel = "CRITICAL"
-    elif score >= 60:
-        priority = "HIGH"
-    elif score >= 40:
-        priority = "MEDIUM"
-    else:
-        priority = "LOW"
-
-    return priority, score, indicators
+    """Compute explainable urgency score (0-100) and priority tier via weighted engine."""
+    res = compute_weighted_urgency(
+        description=description,
+        category=category,
+        ai_confidence=ai_confidence,
+        weights=weights,
+        people_affected=people_affected,
+        visual_indicators=visual_indicators,
+    )
+    return res["priority"], res["urgency_score"], res["urgency_indicators"]
 
 
 def detect_potential_duplicate(

@@ -1,7 +1,10 @@
 """Incident reporting, AI classification, automation engine, and responder workflow endpoints."""
 
+import csv
+import io
+import json
 from typing import List, Literal, Optional
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
 from pydantic import BaseModel
 
 from app.auth import get_current_user, require_roles
@@ -12,11 +15,13 @@ from app.schemas import (
     IncidentCreateRequest,
     IncidentResponse,
     IncidentStatusUpdateRequest,
+    PriorityLevel,
 )
 from app.services.ai_service import classify_incident
 from app.services.firebase_service import firebase_service
-from app.services.incident_intelligence import assess_urgency, detect_potential_duplicate
+from app.services.incident_intelligence import detect_potential_duplicate
 from app.services.optimization_service import run_ortools_optimization
+from app.services.urgency_engine import compute_weighted_urgency
 
 router = APIRouter(tags=["Incidents"])
 
@@ -52,12 +57,19 @@ def create_incident(
     final_category = (payload.category_override or ai_result.predicted_category).lower()
     visual_indicators = payload.visual_analysis.visible_indicators if payload.visual_analysis else None
 
-    priority, urgency_score, urgency_indicators = assess_urgency(
+    active_cfg = firebase_service.get_active_urgency_weights()
+    active_weights = active_cfg["weights"] if active_cfg else None
+    urg = compute_weighted_urgency(
         description=effective_description,
         category=final_category,
         ai_confidence=ai_result.confidence,
+        weights=active_weights,
+        people_affected=payload.people_affected,
         visual_indicators=visual_indicators,
     )
+    priority = urg["priority"]
+    urgency_score = urg["urgency_score"]
+    urgency_indicators = urg["urgency_indicators"]
 
     existing = firebase_service.list_incidents()
     dup_id, dup_sim = detect_potential_duplicate(
@@ -75,6 +87,9 @@ def create_incident(
         "priority": priority,
         "urgency_score": urgency_score,
         "urgency_indicators": urgency_indicators,
+        "urgency_factors": urg["urgency_factors"],
+        "missing_factors": urg["missing_factors"],
+        "people_affected": payload.people_affected,
         "latitude": payload.latitude,
         "longitude": payload.longitude,
         "location_address": payload.location_address,
@@ -189,6 +204,108 @@ def get_incident(incident_id: str):
             detail=f"Incident {incident_id} not found.",
         )
     return IncidentResponse(**item)
+
+
+class IncidentEditRequest(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    priority: Optional[PriorityLevel] = None
+    people_affected: Optional[int] = None
+
+
+@router.post("/import")
+async def import_incidents(
+    file: UploadFile = File(...),
+    current_user: AuthUser = Depends(require_roles("responder", "admin")),
+):
+    """Bulk import incidents from CSV or JSON, handling missing, invalid, and duplicate records."""
+    raw = (await file.read()).decode("utf-8", errors="replace")
+    filename = (file.filename or "").lower()
+    records = []
+    errors = []
+
+    if filename.endswith(".json"):
+        try:
+            parsed = json.loads(raw)
+            records = parsed if isinstance(parsed, list) else parsed.get("incidents", [])
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Invalid JSON: {exc}") from exc
+    elif filename.endswith(".csv"):
+        reader = csv.DictReader(io.StringIO(raw))
+        records = list(reader)
+    else:
+        raise HTTPException(status_code=400, detail="Only .csv and .json files are supported.")
+
+    imported = []
+    duplicates_flagged = 0
+    for idx, row in enumerate(records, start=1):
+        try:
+            title = str(row.get("title") or "").strip()
+            desc = str(row.get("description") or "").strip()
+            lat = float(row.get("latitude"))
+            lng = float(row.get("longitude"))
+            if len(title) < 3 or len(desc) < 10 or not (-90 <= lat <= 90) or not (-180 <= lng <= 180):
+                errors.append({"row": idx, "reason": "Missing or invalid title/description/coordinates"})
+                continue
+            req = IncidentCreateRequest(
+                title=title,
+                description=desc,
+                latitude=lat,
+                longitude=lng,
+                location_address=row.get("location_address"),
+                people_affected=int(row["people_affected"]) if row.get("people_affected") else None,
+                is_simulated=True,
+            )
+            created = create_incident(req, current_user)
+            imported.append(created.incident_id)
+            if created.potential_duplicate_of:
+                duplicates_flagged += 1
+        except Exception as exc:
+            errors.append({"row": idx, "reason": str(exc)})
+
+    return {
+        "total_rows": len(records),
+        "imported_count": len(imported),
+        "duplicates_flagged": duplicates_flagged,
+        "skipped_invalid_count": len(errors),
+        "imported_ids": imported,
+        "errors": errors[:10],
+    }
+
+
+@router.patch("/{incident_id}", response_model=IncidentResponse)
+def edit_incident(
+    incident_id: str,
+    payload: IncidentEditRequest,
+    current_user: AuthUser = Depends(require_roles("responder", "admin")),
+):
+    """Edit incident details/priority and trigger dynamic re-optimization."""
+    existing = firebase_service.get_incident(incident_id)
+    if existing is None:
+        raise HTTPException(status_code=404, detail=f"Incident {incident_id} not found.")
+
+    updates: dict = {}
+    if payload.title is not None:
+        updates["title"] = payload.title.strip()
+    if payload.description is not None:
+        updates["description"] = payload.description.strip()
+    if payload.priority is not None:
+        updates["priority"] = payload.priority
+    if payload.people_affected is not None:
+        updates["people_affected"] = payload.people_affected
+
+    updated = firebase_service.update_incident(incident_id, updates)
+    all_incidents = firebase_service.list_incidents()
+    all_resources = firebase_service.list_resources()
+    prev_run = firebase_service.get_latest_optimization_run()
+    opt = run_ortools_optimization(
+        incidents=all_incidents,
+        resources=all_resources,
+        previous_run=prev_run,
+        trigger_reason=f"Incident {incident_id} updated by {current_user.name}",
+    )
+    firebase_service.save_optimization_run(opt.model_dump())
+    return IncidentResponse(**updated)  # type: ignore[arg-type]
 
 
 @router.post("/{incident_id}/accept", response_model=IncidentResponse)

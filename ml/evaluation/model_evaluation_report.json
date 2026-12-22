@@ -1,0 +1,296 @@
+{
+  "generated_at": "2026-12-22T18:36:23.526735+00:00",
+  "random_seed": 42,
+  "models": [
+    {
+      "model_id": "Model A",
+      "task": "Emergency Text Classification",
+      "dataset_id": "DS-01",
+      "dataset_records": 140,
+      "selected_model": "TF-IDF + LogisticRegression",
+      "artifact": "ml\\models\\model_a_classifier.joblib",
+      "metrics": {
+        "accuracy": 0.8929,
+        "precision_macro": 0.9018,
+        "recall_macro": 0.8929,
+        "f1_macro": 0.8951,
+        "roc_auc_ovr": 0.9473,
+        "cv_5fold_accuracy": 0.8071,
+        "confusion_matrix": [
+          [
+            6,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            6,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            6
+          ]
+        ]
+      },
+      "model_comparison": {
+        "TF-IDF + LogisticRegression": {
+          "accuracy": 0.8929,
+          "precision_macro": 0.9018,
+          "recall_macro": 0.8929,
+          "f1_macro": 0.8951,
+          "roc_auc_ovr": 0.9473,
+          "cv_5fold_accuracy": 0.8071,
+          "confusion_matrix": [
+            [
+              6,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              6,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              6
+            ]
+          ]
+        },
+        "TF-IDF + CalibratedLinearSVC": {
+          "accuracy": 0.8929,
+          "precision_macro": 0.9018,
+          "recall_macro": 0.8929,
+          "f1_macro": 0.8951,
+          "roc_auc_ovr": 0.9456,
+          "cv_5fold_accuracy": 0.8,
+          "confusion_matrix": [
+            [
+              6,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              6,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              6
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "model_id": "Model B",
+      "task": "Incident Urgency Prediction",
+      "dataset_id": "DS-07",
+      "dataset_records": 180,
+      "selected_model": "GradientBoostingRegressor",
+      "artifact": "ml\\models\\model_b_urgency.joblib",
+      "metrics": {
+        "mae": 3.006,
+        "rmse": 3.915,
+        "r2": 0.845
+      },
+      "model_comparison": {
+        "GradientBoostingRegressor": {
+          "mae": 3.006,
+          "rmse": 3.915,
+          "r2": 0.845
+        },
+        "RidgeRegressor": {
+          "mae": 3.472,
+          "rmse": 4.318,
+          "r2": 0.8114
+        }
+      }
+    },
+    {
+      "model_id": "Model C",
+      "task": "Emergency Image Classification",
+      "dataset_id": "DS-09",
+      "dataset_records": 240,
+      "selected_model": "RandomForestClassifier",
+      "artifact": "ml\\models\\model_c_image.joblib",
+      "metrics": {
+        "accuracy": 1.0,
+        "f1_macro": 1.0,
+        "confusion_matrix": [
+          [
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12
+          ]
+        ]
+      },
+      "model_comparison": {
+        "RandomForestClassifier": {
+          "accuracy": 1.0,
+          "f1_macro": 1.0,
+          "confusion_matrix": [
+            [
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              12
+            ]
+          ]
+        },
+        "MLPClassifier": {
+          "accuracy": 1.0,
+          "f1_macro": 1.0,
+          "confusion_matrix": [
+            [
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              12
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "model_id": "Model D",
+      "task": "Emergency Demand Forecasting (Chronological Validation)",
+      "dataset_id": "DS-15",
+      "dataset_records": 720,
+      "selected_model": "RandomForestRegressor",
+      "artifact": "ml\\models\\model_d_demand.joblib",
+      "metrics": {
+        "mae": 0.725,
+        "rmse": 0.925
+      },
+      "model_comparison": {
+        "RandomForestRegressor": {
+          "mae": 0.725,
+          "rmse": 0.925
+        },
+        "RidgeRegressor": {
+          "mae": 0.989,
+          "rmse": 1.231
+        }
+      }
+    },
+    {
+      "model_id": "Model E",
+      "task": "Duplicate Incident Detection",
+      "dataset_id": "DS-19",
+      "dataset_records": 160,
+      "selected_model": "LogisticRegression",
+      "artifact": "ml\\models\\model_e_duplicate.joblib",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0
+      },
+      "model_comparison": {
+        "LogisticRegression": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "roc_auc": 1.0
+        },
+        "RandomForestClassifier": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "roc_auc": 1.0
+        }
+      }
+    }
+  ]
+}

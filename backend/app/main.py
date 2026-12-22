@@ -12,11 +12,13 @@ from app.routers import (
     health,
     image_analysis,
     incidents,
+    ml_ops,
     notifications,
     optimization,
     resources,
     simulation,
     stream,
+    urgency,
     voice,
     volunteers,
 )
@@ -100,3 +102,9 @@ app.include_router(voice.router, prefix="/voice")
 
 app.include_router(volunteers.router, prefix="/api/volunteers")
 app.include_router(volunteers.router, prefix="/volunteers")
+
+app.include_router(urgency.router, prefix="/api/urgency")
+app.include_router(urgency.router, prefix="/urgency")
+
+app.include_router(ml_ops.router, prefix="/api/ml")
+app.include_router(ml_ops.router, prefix="/ml")

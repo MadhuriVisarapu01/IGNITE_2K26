@@ -16,6 +16,8 @@ import {
 import CategoryBadge from "../components/CategoryBadge";
 import PriorityBadge from "../components/PriorityBadge";
 import { useAuth } from "../context/AuthContext";
+import { auth, isFirebaseConfigured, storage } from "../config/firebase";
+import { getDownloadURL, ref as storageRef, uploadBytes } from "firebase/storage";
 import { api } from "../services/api";
 
 export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
@@ -178,6 +180,18 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
 
     setSubmitting(true);
     try {
+      let uploadedUrls = photos.map((p) => p.name);
+      if (isFirebaseConfigured && storage && auth?.currentUser && photos.length > 0) {
+        uploadedUrls = await Promise.all(
+          photos.map(async (p) => {
+            const path = `incident_photos/${auth.currentUser.uid}/${Date.now()}_${p.name}`;
+            const ref = storageRef(storage, path);
+            await uploadBytes(ref, p.file);
+            return await getDownloadURL(ref);
+          })
+        );
+      }
+
       const created = await api.createIncident({
         title: title.trim(),
         description: description.trim() || visualAnalysis?.generated_description || null,
@@ -187,7 +201,7 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
         reporter_name: user.name,
         reporter_phone: reporterPhone.trim() || null,
         category_override: categoryOverride || null,
-        image_urls: photos.map((p) => p.name),
+        image_urls: uploadedUrls,
         visual_analysis: visualAnalysis,
         is_simulated: false,
       });

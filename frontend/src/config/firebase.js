@@ -1,7 +1,8 @@
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getDatabase } from "firebase/database";
+import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -18,16 +19,20 @@ export const isFirebaseConfigured = Boolean(
 );
 
 let auth = null;
+let googleProvider = null;
 let db = null;
 let rtdb = null;
+let storage = null;
 
 if (isFirebaseConfigured) {
   const app = initializeApp(firebaseConfig);
   auth = getAuth(app);
+  googleProvider = new GoogleAuthProvider();
   db = getFirestore(app);
+  storage = getStorage(app);
   if (firebaseConfig.databaseURL) {
     rtdb = getDatabase(app);
   }
 }
 
-export { auth, db, rtdb };
+export { auth, googleProvider, db, rtdb, storage };
