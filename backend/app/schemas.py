@@ -67,7 +67,8 @@ class IncidentCreateRequest(BaseModel):
     is_simulated: bool = False
     client_report_id: Optional[str] = Field(default=None, max_length=80)
     submitted_offline: bool = False
-    people_affected: Optional[int] = Field(default=None, ge=0, le=10000)
+    people_affected: Optional[int] = Field(default=1, ge=1, le=10000)
+    verified_critical_condition: bool = False
 
     @field_validator("title")
     @classmethod
@@ -109,7 +110,8 @@ class IncidentResponse(BaseModel):
     urgency_indicators: List[str] = Field(default_factory=list)
     urgency_factors: Dict[str, float] = Field(default_factory=dict)
     missing_factors: List[str] = Field(default_factory=list)
-    people_affected: Optional[int] = None
+    people_affected: Optional[int] = 1
+    verified_critical_condition: bool = False
     latitude: float
     longitude: float
     location_address: Optional[str] = None
@@ -149,6 +151,7 @@ class ResourceCreateRequest(BaseModel):
     longitude: float = Field(..., ge=-180.0, le=180.0)
     availability: ResourceAvailability = "AVAILABLE"
     capacity: int = Field(default=1, ge=1, le=50)
+    patient_capacity: int = Field(default=4, ge=1, le=50)
     capabilities: List[str] = Field(default_factory=list)
     is_simulated: bool = True
 
@@ -158,6 +161,7 @@ class ResourceUpdateRequest(BaseModel):
     latitude: Optional[float] = Field(default=None, ge=-90.0, le=90.0)
     longitude: Optional[float] = Field(default=None, ge=-180.0, le=180.0)
     capacity: Optional[int] = Field(default=None, ge=1, le=50)
+    patient_capacity: Optional[int] = Field(default=None, ge=1, le=50)
     current_assignment: Optional[str] = None
     is_simulated: Optional[bool] = None
 
@@ -170,6 +174,7 @@ class ResourceResponse(BaseModel):
     longitude: float
     availability: ResourceAvailability
     capacity: int
+    patient_capacity: int = 4
     capabilities: List[str]
     current_assignment: Optional[str] = None
     is_simulated: bool = True

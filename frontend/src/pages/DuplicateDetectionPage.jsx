@@ -5,7 +5,7 @@ import PriorityBadge from "../components/PriorityBadge";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../services/api";
 
-export default function DuplicateDetectionPage({ onIncidentUpdated, onRequireAuth }) {
+export default function DuplicateDetectionPage({ incidents = [], onIncidentUpdated, onRequireAuth }) {
   const { user } = useAuth();
   const [duplicates, setDuplicates] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -27,7 +27,7 @@ export default function DuplicateDetectionPage({ onIncidentUpdated, onRequireAut
 
   useEffect(() => {
     loadDuplicates();
-  }, [loadDuplicates]);
+  }, [loadDuplicates, incidents.length]);
 
   const handleAction = async (incidentId, action) => {
     if (!canOperate) {

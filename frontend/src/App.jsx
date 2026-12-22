@@ -259,6 +259,7 @@ export default function App() {
 
           {activeTab === "duplicates" && (
             <DuplicateDetectionPage
+              incidents={incidents}
               onIncidentUpdated={() => loadDashboardData()}
               onRequireAuth={() => setAuthOpen(true)}
             />
@@ -314,6 +315,7 @@ export default function App() {
 
           {activeTab === "optimization" && (
             <OptimizationWorkspace
+              incidents={incidents}
               resources={resources}
               optimization={optimization}
               onRunOptimization={handleRunOptimization}

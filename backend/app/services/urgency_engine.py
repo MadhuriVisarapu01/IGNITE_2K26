@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 from app.schemas import PriorityLevel
 
 DEFAULT_URGENCY_WEIGHTS: Dict[str, float] = {
+    "people_affected": 0.25,
     "severity": 0.30,
-    "people_affected": 0.20,
-    "time_sensitivity": 0.20,
+    "time_sensitivity": 0.15,
     "risk_level": 0.15,
     "incident_category": 0.10,
     "location_accessibility": 0.05,
@@ -19,7 +19,7 @@ DEFAULT_URGENCY_WEIGHTS: Dict[str, float] = {
 CRITICAL_TERMS = {
     "trapped", "explosion", "unconscious", "not breathing", "cardiac",
     "heart attack", "stroke", "arterial", "engulfed", "submerged",
-    "collapsed", "gas leak", "bleeding", "seizure",
+    "collapsed", "gas leak", "bleeding", "seizure", "life-threatening",
 }
 
 HIGH_TERMS = {
@@ -50,6 +50,7 @@ def compute_weighted_urgency(
     people_affected: Optional[int] = None,
     accessibility_score: Optional[float] = None,
     visual_indicators: Optional[List[str]] = None,
+    verified_critical_condition: bool = False,
 ) -> Dict[str, Any]:
     """Compute Urgency Score = Sum(Factor Score * Factor Weight), normalized 0-100.
 
@@ -62,47 +63,56 @@ def compute_weighted_urgency(
     missing_factors: List[str] = []
     indicators: List[str] = []
 
-    # 1. Severity (0-100) from text cues & visual cues
+    # 1. Severity (0-100)
     matched_crit = [kw for kw in CRITICAL_TERMS if kw in text]
     matched_high = [kw for kw in HIGH_TERMS if kw in text]
-    if matched_crit:
-        severity_score = min(100.0, 82.0 + 5.0 * len(matched_crit))
+    if verified_critical_condition:
+        severity_score = 100.0
+        indicators.append("Verified life-threatening medical condition")
+    elif matched_crit:
+        severity_score = min(98.0, 82.0 + 5.0 * len(matched_crit))
         indicators.append(f"Critical severity cues: {', '.join(matched_crit[:3])}")
     elif matched_high:
-        severity_score = min(85.0, 62.0 + 5.0 * len(matched_high))
+        severity_score = min(80.0, 58.0 + 5.0 * len(matched_high))
         indicators.append(f"High severity cues: {', '.join(matched_high[:3])}")
     else:
-        severity_score = 40.0
+        severity_score = 45.0
 
     if visual_indicators and any(
         any(t in v.lower() for t in ("flame", "smoke", "flood", "collision"))
         for v in visual_indicators
     ):
-        severity_score = min(100.0, severity_score + 10.0)
+        severity_score = min(100.0, severity_score + 8.0)
         indicators.append("Visual hazard indicator confirmed in image")
 
     # 2. People affected (0-100) — never invent if unknown
-    if people_affected is not None and people_affected >= 0:
-        people_score = min(100.0, 30.0 + people_affected * 12.0)
-        indicators.append(f"Reported people affected: {people_affected}")
+    if people_affected is not None and people_affected >= 1:
+        people_score = min(100.0, 35.0 + people_affected * 10.0)
+        indicators.append(f"People affected: {people_affected}")
     else:
         people_score = 35.0
         missing_factors.append("people_affected (not reported; neutral baseline 35/100 used)")
 
     # 3. Time sensitivity (0-100)
-    if cat_up in ("MEDICAL", "FIRE") or matched_crit:
-        time_score = 90.0
+    if verified_critical_condition or matched_crit:
+        time_score = 98.0
+    elif cat_up in ("MEDICAL", "FIRE"):
+        time_score = 88.0
     elif cat_up in ("ACCIDENT", "FLOOD"):
-        time_score = 72.0
+        time_score = 70.0
     else:
         time_score = 45.0
 
     # 4. Risk level / escalation potential (0-100)
     escalation_terms = ("spreading", "gas", "tanker", "transformer", "trapped", "highway", "crowd")
     esc_hits = [t for t in escalation_terms if t in text]
-    risk_score = min(100.0, 45.0 + 18.0 * len(esc_hits)) if esc_hits else 45.0
-    if esc_hits:
+    if verified_critical_condition:
+        risk_score = 95.0
+    elif esc_hits:
+        risk_score = min(100.0, 48.0 + 16.0 * len(esc_hits))
         indicators.append(f"Escalation risk: {', '.join(esc_hits[:3])}")
+    else:
+        risk_score = 50.0
 
     # 5. Incident category baseline (0-100)
     cat_scores = {"MEDICAL": 90.0, "FIRE": 88.0, "ACCIDENT": 75.0, "FLOOD": 72.0, "TRAFFIC": 45.0}
@@ -120,8 +130,8 @@ def compute_weighted_urgency(
         indicators.append("Low AI confidence — operator verification advised")
 
     factors = {
-        "severity": round(severity_score, 1),
         "people_affected": round(people_score, 1),
+        "severity": round(severity_score, 1),
         "time_sensitivity": round(time_score, 1),
         "risk_level": round(risk_score, 1),
         "incident_category": round(category_score, 1),
@@ -131,11 +141,12 @@ def compute_weighted_urgency(
     weighted_sum = sum(factors[k] * w[k] for k in DEFAULT_URGENCY_WEIGHTS)
     normalized_score = int(round(max(0.0, min(100.0, weighted_sum))))
 
-    if normalized_score >= 78:
+    # Priority categories: Critical 80-100, High 60-79, Medium 40-59, Low 0-39
+    if normalized_score >= 80:
         priority: PriorityLevel = "CRITICAL"
     elif normalized_score >= 60:
         priority = "HIGH"
-    elif normalized_score >= 42:
+    elif normalized_score >= 40:
         priority = "MEDIUM"
     else:
         priority = "LOW"

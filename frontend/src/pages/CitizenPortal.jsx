@@ -24,6 +24,7 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
   const { user } = useAuth();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [peopleAffected, setPeopleAffected] = useState("1");
   const [latitude, setLatitude] = useState("12.9716");
   const [longitude, setLongitude] = useState("77.5946");
   const [locationAddress, setLocationAddress] = useState("");
@@ -105,6 +106,14 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
         delete next.description;
       }
     }
+    if (field === "peopleAffected") {
+      const n = Number(value);
+      if (!Number.isInteger(n) || n < 1) {
+        next.peopleAffected = "Enter a positive whole number (minimum 1).";
+      } else {
+        delete next.peopleAffected;
+      }
+    }
     if (field === "latitude") {
       const lat = Number(value);
       if (Number.isNaN(lat) || lat < -90 || lat > 90) {
@@ -168,10 +177,11 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
 
     const validTitle = validateField("title", title);
     const validDesc = validateField("description", description);
+    const validPeople = validateField("peopleAffected", peopleAffected);
     const validLat = validateField("latitude", latitude);
     const validLng = validateField("longitude", longitude);
 
-    if (!validTitle || !validDesc || !validLat || !validLng) return;
+    if (!validTitle || !validDesc || !validPeople || !validLat || !validLng) return;
 
     if (!user) {
       onRequireAuth();
@@ -200,6 +210,7 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
         location_address: locationAddress.trim() || null,
         reporter_name: user.name,
         reporter_phone: reporterPhone.trim() || null,
+        people_affected: Number(peopleAffected),
         category_override: categoryOverride || null,
         image_urls: uploadedUrls,
         visual_analysis: visualAnalysis,
@@ -392,6 +403,31 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
             />
             {errors.description && (
               <p className="mt-1 text-xs text-red-700 font-medium">{errors.description}</p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="inc-people" className="block text-sm font-semibold text-slate-800 mb-1.5">
+              How many people are affected? <span aria-hidden="true" className="text-red-600">*</span>
+            </label>
+            <input
+              id="inc-people"
+              name="people_affected"
+              type="number"
+              min={1}
+              step={1}
+              required
+              value={peopleAffected}
+              onChange={(e) => {
+                setPeopleAffected(e.target.value);
+                if (errors.peopleAffected) validateField("peopleAffected", e.target.value);
+              }}
+              onBlur={(e) => validateField("peopleAffected", e.target.value)}
+              aria-invalid={Boolean(errors.peopleAffected)}
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-slate-900 min-h-[48px]"
+            />
+            {errors.peopleAffected && (
+              <p className="mt-1 text-xs text-red-700 font-medium">{errors.peopleAffected}</p>
             )}
           </div>
 

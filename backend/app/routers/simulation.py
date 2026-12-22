@@ -178,3 +178,68 @@ def reset_simulation(
     """Reset local simulation state to clean seeded baseline."""
     firebase_service.reset_simulation()
     return {"status": "reset", "message": "Simulation data reset to baseline."}
+
+
+@router.post("/multi-accident-scenario")
+def load_four_accident_three_ambulance_scenario(
+    _: AuthUser = Depends(require_roles("admin", "responder")),
+):
+    """Spawn the 4 simultaneous accidents (5, 4, 3, 2 affected) & 3 ambulances benchmark."""
+    from app.services.urgency_engine import compute_weighted_urgency
+
+    # Reset and replace with clean 4-accident / 3-ambulance scenario
+    firebase_service.reset_simulation()
+    store = firebase_service._read_store() if not firebase_service.is_firebase_active else None
+    if store is not None:
+        store["incidents"] = []
+        store["resources"] = [
+            {"resource_id": "AMB-01", "name": "Ambulance 1 (Simulated)", "category": "AMBULANCE", "latitude": 12.9760, "longitude": 77.6010, "availability": "AVAILABLE", "capacity": 1, "patient_capacity": 5, "capabilities": ["ALS", "TRAUMA"], "current_assignment": None, "is_simulated": True, "updated_at": "2026-12-23T00:00:00Z"},
+            {"resource_id": "AMB-02", "name": "Ambulance 2 (Simulated)", "category": "AMBULANCE", "latitude": 12.9700, "longitude": 77.5960, "availability": "AVAILABLE", "capacity": 1, "patient_capacity": 5, "capabilities": ["ALS", "TRAUMA"], "current_assignment": None, "is_simulated": True, "updated_at": "2026-12-23T00:00:00Z"},
+            {"resource_id": "AMB-03", "name": "Ambulance 3 (Simulated)", "category": "AMBULANCE", "latitude": 12.9650, "longitude": 77.6080, "availability": "AVAILABLE", "capacity": 1, "patient_capacity": 5, "capabilities": ["BLS", "TRAUMA"], "current_assignment": None, "is_simulated": True, "updated_at": "2026-12-23T00:00:00Z"},
+        ]
+        firebase_service._write_store(store)
+
+    accidents = [
+        ("Accident 1 - Location A", "Multiple vehicles involved in a road accident at Location A.", 12.9756, 77.6020, "Location A", 5),
+        ("Accident 2 - Location B", "Two vehicles collided at Location B intersection.", 12.9710, 77.5970, "Location B", 4),
+        ("Accident 3 - Location C", "Motorcycle and car collision at Location C.", 12.9660, 77.6070, "Location C", 3),
+        ("Accident 4 - Location D", "Minor vehicle collision at Location D.", 12.9610, 77.6140, "Location D", 2),
+    ]
+    created_ids = []
+    for title, desc, lat, lng, addr, ppl in accidents:
+        ai = classify_incident(desc)
+        urg = compute_weighted_urgency(desc, "ACCIDENT", ai.confidence, people_affected=ppl)
+        created = firebase_service.create_incident(
+            {
+                "title": title,
+                "description": desc,
+                "category": "ACCIDENT",
+                "priority": urg["priority"],
+                "urgency_score": urg["urgency_score"],
+                "urgency_indicators": urg["urgency_indicators"],
+                "urgency_factors": urg["urgency_factors"],
+                "missing_factors": urg["missing_factors"],
+                "people_affected": ppl,
+                "verified_critical_condition": False,
+                "latitude": lat,
+                "longitude": lng,
+                "location_address": addr,
+                "ai_classification": ai.model_dump(),
+                "ai_confidence": ai.confidence,
+                "human_verified": False,
+                "assigned_resource": None,
+                "image_urls": [],
+                "is_simulated": True,
+                "reporter_uid": "simulation-engine",
+                "reporter_name": "Simulation Engine",
+            }
+        )
+        created_ids.append(created["incident_id"])
+
+    opt = run_ortools_optimization(
+        incidents=firebase_service.list_incidents(),
+        resources=firebase_service.list_resources(),
+        trigger_reason="4-Accident / 3-Ambulance Scenario Initialized",
+    )
+    firebase_service.save_optimization_run(opt.model_dump())
+    return {"created_incidents": created_ids, "optimization": opt}

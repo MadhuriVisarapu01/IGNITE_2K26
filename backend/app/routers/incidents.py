@@ -90,6 +90,7 @@ def create_incident(
         "urgency_factors": urg["urgency_factors"],
         "missing_factors": urg["missing_factors"],
         "people_affected": payload.people_affected,
+        "verified_critical_condition": payload.verified_critical_condition,
         "latitude": payload.latitude,
         "longitude": payload.longitude,
         "location_address": payload.location_address,
@@ -211,6 +212,7 @@ class IncidentEditRequest(BaseModel):
     description: Optional[str] = None
     priority: Optional[PriorityLevel] = None
     people_affected: Optional[int] = None
+    verified_critical_condition: Optional[bool] = None
 
 
 @router.post("/import")
@@ -293,6 +295,33 @@ def edit_incident(
         updates["priority"] = payload.priority
     if payload.people_affected is not None:
         updates["people_affected"] = payload.people_affected
+    if payload.verified_critical_condition is not None:
+        updates["verified_critical_condition"] = payload.verified_critical_condition
+
+    # Recalculate urgency score & priority when affected people, condition, or description changes
+    if (
+        payload.people_affected is not None
+        or payload.verified_critical_condition is not None
+        or payload.description is not None
+    ):
+        active_cfg = firebase_service.get_active_urgency_weights()
+        active_weights = active_cfg["weights"] if active_cfg else None
+        urg = compute_weighted_urgency(
+            description=updates.get("description", existing.get("description", "")),
+            category=str(existing.get("category", "ACCIDENT")),
+            ai_confidence=float(existing.get("ai_confidence", 0.7)),
+            weights=active_weights,
+            people_affected=updates.get("people_affected", existing.get("people_affected", 1)),
+            verified_critical_condition=updates.get(
+                "verified_critical_condition", existing.get("verified_critical_condition", False)
+            ),
+        )
+        updates["urgency_score"] = urg["urgency_score"]
+        if payload.priority is None:
+            updates["priority"] = urg["priority"]
+        updates["urgency_indicators"] = urg["urgency_indicators"]
+        updates["urgency_factors"] = urg["urgency_factors"]
+        updates["missing_factors"] = urg["missing_factors"]
 
     updated = firebase_service.update_incident(incident_id, updates)
     all_incidents = firebase_service.list_incidents()

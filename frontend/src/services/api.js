@@ -196,6 +196,13 @@ export const api = {
     formData.append("file", file);
     return request("/api/incidents/import", { method: "POST", body: formData });
   },
+  editIncident: (id, payload) =>
+    request(`/api/incidents/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
+  runMultiAccidentScenario: () =>
+    request("/api/simulation/multi-accident-scenario", { method: "POST" }),
 
   // ML Models, 20-Dataset Manifest & Demand Forecast
   getMlModels: () => request("/api/ml/models"),

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
+  Layers,
   Play,
   RefreshCw,
   RotateCcw,
@@ -10,7 +11,9 @@ import {
   Truck,
   XCircle,
 } from "lucide-react";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import CategoryBadge from "../components/CategoryBadge";
+import PriorityBadge from "../components/PriorityBadge";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../services/api";
 
@@ -24,6 +27,7 @@ const FACTOR_LABELS = {
 };
 
 export default function OptimizationWorkspace({
+  incidents = [],
   resources = [],
   optimization,
   onRunOptimization,
@@ -120,7 +124,15 @@ export default function OptimizationWorkspace({
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => exec(() => api.runMultiAccidentScenario())}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow"
+          >
+            <Layers className="w-3.5 h-3.5" /> Simulate 4 Accidents / 3 Ambulances
+          </button>
           <button
             type="button"
             disabled={busy}
@@ -147,30 +159,188 @@ export default function OptimizationWorkspace({
       )}
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3.5">
+      <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
         <div className="glass-card rounded-2xl p-4">
-          <span className="text-[11px] uppercase text-slate-400 font-semibold">Optimization Score</span>
-          <div className="text-2xl font-extrabold text-emerald-400 mt-1">
-            {optimization?.optimization_score ?? 0}/100
+          <span className="text-[11px] uppercase text-slate-400 font-semibold">Active Incidents</span>
+          <div className="text-2xl font-extrabold text-white mt-1">
+            {incidents.filter((i) => !["RESOLVED", "CLOSED"].includes(String(i.status).toUpperCase())).length}
           </div>
         </div>
         <div className="glass-card rounded-2xl p-4">
-          <span className="text-[11px] uppercase text-slate-400 font-semibold">Available Resources</span>
-          <div className="text-2xl font-extrabold text-white mt-1">{availableResources.length}</div>
+          <span className="text-[11px] uppercase text-slate-400 font-semibold">Total People Affected</span>
+          <div className="text-2xl font-extrabold text-amber-400 mt-1">
+            {incidents
+              .filter((i) => !["RESOLVED", "CLOSED"].includes(String(i.status).toUpperCase()))
+              .reduce((sum, i) => sum + Number(i.people_affected || 1), 0)}
+          </div>
+        </div>
+        <div className="glass-card rounded-2xl p-4">
+          <span className="text-[11px] uppercase text-slate-400 font-semibold">Available Units</span>
+          <div className="text-2xl font-extrabold text-emerald-400 mt-1">{availableResources.length}</div>
         </div>
         <div className="glass-card rounded-2xl p-4">
           <span className="text-[11px] uppercase text-slate-400 font-semibold">Recommended</span>
           <div className="text-2xl font-extrabold text-blue-400 mt-1">{recommendations.length}</div>
         </div>
         <div className="glass-card rounded-2xl p-4">
-          <span className="text-[11px] uppercase text-slate-400 font-semibold">Unassigned</span>
-          <div className="text-2xl font-extrabold text-amber-400 mt-1">{unassigned.length}</div>
+          <span className="text-[11px] uppercase text-slate-400 font-semibold">Waiting / Unassigned</span>
+          <div className="text-2xl font-extrabold text-red-400 mt-1">{unassigned.length}</div>
         </div>
         <div className="glass-card rounded-2xl p-4">
           <span className="text-[11px] uppercase text-slate-400 font-semibold">Avg Est. ETA</span>
           <div className="text-2xl font-extrabold text-sky-300 mt-1">
             {optimization?.avg_estimated_response_time_min ?? 0}m
           </div>
+        </div>
+      </div>
+
+      {/* Multi-Incident Priority Table & Priority Visualization */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-7 glass-panel rounded-2xl p-5 space-y-3">
+          <h3 className="text-sm font-bold text-white">Incident Priority Table (Live Calculated Rankings)</h3>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr className="border-b border-white/[0.08] text-slate-400 uppercase">
+                  <th className="py-2 pr-2">Incident ID</th>
+                  <th className="py-2 pr-2">Location</th>
+                  <th className="py-2 pr-2">People</th>
+                  <th className="py-2 pr-2">Critical?</th>
+                  <th className="py-2 pr-2">Score / Priority</th>
+                  <th className="py-2 text-right">Allocation</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/[0.06]">
+                {incidents
+                  .filter((i) => !["RESOLVED", "CLOSED"].includes(String(i.status).toUpperCase()))
+                  .sort((a, b) => (b.urgency_score || 0) - (a.urgency_score || 0))
+                  .map((inc) => {
+                    const incId = inc.incident_id || inc.id;
+                    const recMatch = recommendations.find((r) => r.incident_id === incId);
+                    const allocStatus = inc.assigned_resource
+                      ? `Assigned (${inc.assigned_resource})`
+                      : recMatch
+                      ? `Recommended (${recMatch.resource_id})`
+                      : "Waiting";
+                    return (
+                      <tr key={incId} className="hover:bg-white/[0.03]">
+                        <td className="py-2.5 pr-2 font-mono font-bold text-white">{incId}</td>
+                        <td className="py-2.5 pr-2 text-slate-300 line-clamp-1">
+                          {inc.location_address || inc.title}
+                        </td>
+                        <td className="py-2.5 pr-2">
+                          <input
+                            type="number"
+                            min={1}
+                            disabled={!canOperate || busy}
+                            aria-label={`People affected for ${incId}`}
+                            defaultValue={inc.people_affected || 1}
+                            onBlur={(e) => {
+                              const val = Number(e.target.value);
+                              if (val >= 1 && val !== (inc.people_affected || 1)) {
+                                exec(() => api.editIncident(incId, { people_affected: val }));
+                              }
+                            }}
+                            className="w-14 rounded bg-[#0B1426] border border-white/[0.1] px-2 py-1 text-xs font-mono text-white"
+                          />
+                        </td>
+                        <td className="py-2.5 pr-2">
+                          <input
+                            type="checkbox"
+                            disabled={!canOperate || busy}
+                            aria-label={`Verified critical medical condition for ${incId}`}
+                            checked={Boolean(inc.verified_critical_condition)}
+                            onChange={(e) =>
+                              exec(() =>
+                                api.editIncident(incId, { verified_critical_condition: e.target.checked })
+                              )
+                            }
+                          />
+                        </td>
+                        <td className="py-2.5 pr-2">
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-mono font-bold text-white">{inc.urgency_score}</span>
+                            <PriorityBadge priority={inc.priority} />
+                          </div>
+                        </td>
+                        <td className="py-2.5 text-right font-mono text-[11px] text-sky-300">
+                          {allocStatus}
+                        </td>
+                      </tr>
+                    );
+                  })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 glass-panel rounded-2xl p-5 space-y-3">
+          <h3 className="text-sm font-bold text-white">Urgency Score &amp; People Affected</h3>
+          <div className="h-60">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={incidents
+                  .filter((i) => !["RESOLVED", "CLOSED"].includes(String(i.status).toUpperCase()))
+                  .map((i) => ({
+                    id: (i.incident_id || i.id).slice(-6),
+                    urgency: i.urgency_score || 0,
+                    people: (i.people_affected || 1) * 10,
+                  }))}
+              >
+                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                <XAxis dataKey="id" tick={{ fill: "#94a3b8", fontSize: 10 }} />
+                <YAxis tick={{ fill: "#94a3b8", fontSize: 10 }} />
+                <Tooltip />
+                <Bar dataKey="urgency" name="Urgency Score" fill="#ef4444" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="people" name="People (×10)" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
+
+      {/* Ambulance & Resource Allocation Panel */}
+      <div className="glass-panel rounded-2xl p-5 space-y-3">
+        <h3 className="text-sm font-bold text-white">Ambulance &amp; Resource Allocation Panel</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="border-b border-white/[0.08] text-slate-400 uppercase">
+                <th className="py-2 pr-3">Unit ID</th>
+                <th className="py-2 pr-3">Category</th>
+                <th className="py-2 pr-3">Availability</th>
+                <th className="py-2 pr-3">Patient Cap</th>
+                <th className="py-2 pr-3">Assigned / Recommended Incident</th>
+                <th className="py-2">Est. ETA</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/[0.06]">
+              {resources.map((res) => {
+                const recForRes = recommendations.find((r) => r.resource_id === res.resource_id);
+                return (
+                  <tr key={res.resource_id} className="hover:bg-white/[0.03]">
+                    <td className="py-2.5 pr-3 font-mono font-bold text-white">
+                      {res.resource_id}
+                      <span className="block font-sans font-normal text-slate-400">{res.name}</span>
+                    </td>
+                    <td className="py-2.5 pr-3 text-slate-300">{res.category}</td>
+                    <td className="py-2.5 pr-3">
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${res.availability === "AVAILABLE" ? "bg-emerald-500/20 text-emerald-300" : "bg-amber-500/20 text-amber-300"}`}>
+                        {res.availability}
+                      </span>
+                    </td>
+                    <td className="py-2.5 pr-3 font-mono text-white">{res.patient_capacity || 4}</td>
+                    <td className="py-2.5 pr-3 font-mono text-sky-300">
+                      {res.current_assignment || (recForRes ? `${recForRes.incident_id} (Recommended)` : "—")}
+                    </td>
+                    <td className="py-2.5 font-mono text-slate-300">
+                      {recForRes ? `${recForRes.estimated_travel_time_min} min` : "—"}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </div>
 

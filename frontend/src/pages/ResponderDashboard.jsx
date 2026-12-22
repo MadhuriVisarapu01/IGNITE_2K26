@@ -189,6 +189,11 @@ export default function ResponderDashboard({
                       <td className="py-4 px-4 max-w-xs">
                         <div className="text-[11px] font-mono font-semibold text-slate-500">{incId}</div>
                         <div className="font-bold text-slate-900 line-clamp-1">{inc.title}</div>
+                        {inc.potential_duplicate_of && (
+                          <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold mt-0.5">
+                            Possible duplicate of {inc.potential_duplicate_of} ({Math.round((inc.duplicate_similarity || 0) * 100)}%)
+                          </div>
+                        )}
                         <div className="text-xs text-slate-500 line-clamp-1">
                           {inc.location_address || `${inc.latitude.toFixed(4)}, ${inc.longitude.toFixed(4)}`}
                         </div>

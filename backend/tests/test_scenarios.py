@@ -22,6 +22,7 @@ def test_five_demonstration_scenarios():
         )
         assert resp_login.status_code == 200
         headers = {"Authorization": f"Bearer {resp_login.json()['token']}"}
+        client.post("/api/simulation/reset", headers=headers)
 
         # Scenario 1: Multiple incidents (CSV bulk import) with multiple available resources
         csv_content = (

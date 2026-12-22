@@ -319,7 +319,7 @@ class FirebaseService:
                 store = self._read_store()
                 store["resources"].append(record)
                 self._write_store(store)
-        realtime_bus.publish("INCIDENT_CREATED", {"incident_id": incident_id})
+        realtime_bus.publish("RESOURCE_UPDATED", {"resource_id": res_id})
         return record
 
     def update_resource(self, resource_id: str, updates: Dict[str, Any]) -> Optional[Dict[str, Any]]:

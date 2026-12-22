@@ -96,7 +96,7 @@ def detect_potential_duplicate(
     candidates = []
     for inc in active:
         dist = haversine_km(latitude, longitude, float(inc["latitude"]), float(inc["longitude"]))
-        if dist <= 1.0:
+        if dist <= 5.0:
             candidates.append((inc, dist))
 
     if not candidates:
@@ -111,7 +111,8 @@ def detect_potential_duplicate(
 
     best_idx = int(sims.argmax())
     best_sim = float(sims[best_idx])
-    if best_sim >= 0.42:
+    best_dist = candidates[best_idx][1]
+    if (best_dist <= 1.5 and best_sim >= 0.42) or best_sim >= 0.78:
         matched_inc = candidates[best_idx][0]
         return str(matched_inc.get("incident_id") or matched_inc.get("id")), round(best_sim, 4)
     return None, None
