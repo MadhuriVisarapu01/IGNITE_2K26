@@ -101,9 +101,13 @@ def test_raksha_2_full_workflow():
         assert resolved.status_code == 200
         assert resolved.json()["status"] == "RESOLVED"
 
-        # 8. Analytics & Notifications
+        # 8. Analytics & Targeted Notifications
         assert client.get("/api/analytics").status_code == 200
-        assert client.get("/api/notifications").status_code == 200
+        notifs = client.get("/api/notifications")
+        assert notifs.status_code == 200
+        n_list = notifs.json()
+        assert any(n["type"] == "NEW_INCIDENT" and n["target_role"] == "responder" for n in n_list)
+        assert any(n["type"] == "INCIDENT_ACCEPTED" and n["target_role"] == "citizen" for n in n_list)
 
         # 9. Feature 1: Multilingual Voice Reporting
         voice = client.post(

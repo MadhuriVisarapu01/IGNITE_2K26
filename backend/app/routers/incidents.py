@@ -118,6 +118,7 @@ def create_incident(
             + "Optimization recommendations ready for human approval."
         ),
         incident_id=created["incident_id"],
+        target_role="responder",
     )
 
     return IncidentResponse(**created)
@@ -216,6 +217,15 @@ def accept_incident(
             "accepted_by_name": current_user.name,
             "human_verified": True,
         },
+    )
+    firebase_service.add_notification(
+        ntype="INCIDENT_ACCEPTED",
+        severity="INFO",
+        title=f"Your Report {incident_id} Was Accepted",
+        message=f"Responder {current_user.name} accepted your emergency report ({existing.get('title', '')}).",
+        incident_id=incident_id,
+        target_uid=existing.get("reporter_uid"),
+        target_role="citizen",
     )
     return IncidentResponse(**updated)  # type: ignore[arg-type]
 

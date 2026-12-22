@@ -223,6 +223,8 @@ class NotificationResponse(BaseModel):
     title: str
     message: str
     incident_id: Optional[str] = None
+    target_uid: Optional[str] = None
+    target_role: Optional[str] = None
     read: bool = False
     created_at: str
 

@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Bell, X } from "lucide-react";
 import EmergencyMap from "./components/EmergencyMap";
 import IncidentDetailModal from "./components/IncidentDetailModal";
 import Sidebar, { CITIZEN_ALLOWED_TABS } from "./components/Sidebar";
@@ -37,6 +38,9 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [selectedIncident, setSelectedIncident] = useState(null);
   const [globalError, setGlobalError] = useState("");
+  const [toastNotif, setToastNotif] = useState(null);
+  const seenNotifIdsRef = useRef(new Set());
+  const initialNotifLoadRef = useRef(true);
 
   const loadDashboardData = useCallback(async () => {
     setLoading(true);
@@ -131,6 +135,37 @@ export default function App() {
     await loadDashboardData();
   };
 
+  const visibleNotifications = useMemo(() => {
+    return notifications.filter((n) => {
+      if (n.target_uid) {
+        return user?.uid === n.target_uid;
+      }
+      if (n.target_role) {
+        if (!user) return false;
+        if (n.target_role === "responder") {
+          return user.role === "responder" || user.role === "admin";
+        }
+        return user.role === n.target_role;
+      }
+      return true;
+    });
+  }, [notifications, user]);
+
+  useEffect(() => {
+    if (initialNotifLoadRef.current) {
+      if (notifications.length > 0) {
+        notifications.forEach((n) => seenNotifIdsRef.current.add(n.id));
+        initialNotifLoadRef.current = false;
+      }
+      return;
+    }
+    const newest = visibleNotifications.find((n) => !seenNotifIdsRef.current.has(n.id));
+    visibleNotifications.forEach((n) => seenNotifIdsRef.current.add(n.id));
+    if (newest) {
+      setToastNotif(newest);
+    }
+  }, [visibleNotifications, notifications]);
+
   const canRespond = Boolean(user && (user.role === "responder" || user.role === "admin"));
 
   return (
@@ -152,9 +187,30 @@ export default function App() {
           activeTab={activeTab}
           onOpenMobile={() => setMobileMenuOpen(true)}
           onOpenAuth={() => setAuthOpen(true)}
-          onNavigate={setActiveTab}
-          notificationCount={notifications.length}
+          notifications={visibleNotifications}
         />
+
+        {toastNotif && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-5 right-5 z-50 max-w-sm bg-[#0B1426] border border-blue-500/50 shadow-2xl rounded-2xl p-4 flex items-start gap-3 animate-page-enter"
+          >
+            <Bell className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
+            <div className="flex-1 text-xs space-y-1">
+              <div className="font-bold text-white">{toastNotif.title}</div>
+              <div className="text-slate-300">{toastNotif.message}</div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setToastNotif(null)}
+              aria-label="Dismiss notification"
+              className="text-slate-400 hover:text-white"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
 
         <main className="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
           {globalError && (

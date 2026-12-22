@@ -383,6 +383,9 @@ class FirebaseService:
                     store["optimization_runs"][0] = latest
                 self._write_store(store)
 
+        inc_before = self.get_incident(target_assignment["incident_id"])
+        reporter_uid = inc_before.get("reporter_uid") if inc_before else None
+
         # Update incident & resource
         self.update_incident(
             target_assignment["incident_id"],
@@ -402,11 +405,13 @@ class FirebaseService:
             },
         )
         self.add_notification(
-            ntype="ASSIGNMENT_APPROVED",
+            ntype="INCIDENT_ACCEPTED",
             severity="INFO",
-            title=f"Assignment Approved: {target_assignment['resource_id']}",
-            message=f"{target_assignment['resource_name']} assigned to {target_assignment['incident_id']} (~{target_assignment['estimated_travel_time_min']} min ETA).",
+            title=f"Your Report {target_assignment['incident_id']} Was Accepted",
+            message=f"{target_assignment['resource_name']} was assigned to your report (~{target_assignment['estimated_travel_time_min']} min ETA).",
             incident_id=target_assignment["incident_id"],
+            target_uid=reporter_uid,
+            target_role="citizen",
         )
         return target_assignment
 
@@ -417,6 +422,8 @@ class FirebaseService:
         title: str,
         message: str,
         incident_id: Optional[str] = None,
+        target_uid: Optional[str] = None,
+        target_role: Optional[str] = None,
     ) -> Dict[str, Any]:
         now = datetime.now(timezone.utc).isoformat()
         notif = {
@@ -426,6 +433,8 @@ class FirebaseService:
             "title": title,
             "message": message,
             "incident_id": incident_id,
+            "target_uid": target_uid,
+            "target_role": target_role,
             "read": False,
             "created_at": now,
         }
@@ -437,6 +446,7 @@ class FirebaseService:
                 store["notifications"].insert(0, notif)
                 store["notifications"] = store["notifications"][:50]
                 self._write_store(store)
+        realtime_bus.publish("NOTIFICATION_CREATED", {"notification_id": notif["id"], "type": ntype})
         return notif
 
     def list_notifications(self) -> List[Dict[str, Any]]:
