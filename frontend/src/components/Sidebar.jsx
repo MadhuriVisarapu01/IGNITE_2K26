@@ -42,6 +42,8 @@ function BrainIcon(props) {
   return <Cpu {...props} />;
 }
 
+export const CITIZEN_ALLOWED_TABS = new Set(["reports", "voice", "offline"]);
+
 export default function Sidebar({
   activeTab,
   onTabChange,
@@ -51,11 +53,17 @@ export default function Sidebar({
   onCloseMobile,
   connectionStatus,
   aiOnline,
+  userRole = null,
 }) {
   const handleSelect = (id) => {
     onTabChange(id);
     if (onCloseMobile) onCloseMobile();
   };
+
+  const visibleItems =
+    userRole === "citizen"
+      ? SIDEBAR_ITEMS.filter((item) => CITIZEN_ALLOWED_TABS.has(item.id))
+      : SIDEBAR_ITEMS;
 
   return (
     <>
@@ -111,7 +119,7 @@ export default function Sidebar({
 
         {/* Navigation Links */}
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-          {SIDEBAR_ITEMS.map((item) => {
+          {visibleItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
             return (

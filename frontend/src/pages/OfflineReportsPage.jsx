@@ -12,8 +12,6 @@ export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth })
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("accident");
-  const [latitude, setLatitude] = useState("12.9716");
-  const [longitude, setLongitude] = useState("77.5946");
   const [syncing, setSyncing] = useState(false);
 
   const effectiveOnline = isOnline && !simulateOffline;
@@ -84,14 +82,28 @@ export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth })
 
   const handleSaveOffline = async (e) => {
     e.preventDefault();
+    let lat = 12.9716;
+    let lng = 77.5946;
+    if (navigator.geolocation) {
+      try {
+        const pos = await new Promise((resolve, reject) =>
+          navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 3000 })
+        );
+        lat = Number(pos.coords.latitude.toFixed(6));
+        lng = Number(pos.coords.longitude.toFixed(6));
+      } catch {
+        // Fallback to default coordinates when GPS is unavailable offline
+      }
+    }
+
     const clientReportId = `OFF-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
     const record = {
       client_report_id: clientReportId,
       title: title.trim(),
       description: description.trim(),
       category,
-      latitude: Number(latitude),
-      longitude: Number(longitude),
+      latitude: lat,
+      longitude: lng,
       created_at: new Date().toISOString(),
       sync_status: effectiveOnline ? "Saved Locally" : "Waiting for Internet",
     };
@@ -162,25 +174,15 @@ export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth })
             <label htmlFor="off-desc" className="block text-xs font-semibold text-slate-300 mb-1">Description</label>
             <textarea id="off-desc" required minLength={10} rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className="w-full rounded-xl bg-[#0B1426] border border-white/[0.1] px-3 py-2 text-sm text-white" />
           </div>
-          <div className="grid grid-cols-3 gap-2">
-            <div>
-              <label htmlFor="off-cat" className="block text-xs font-semibold text-slate-300 mb-1">Category</label>
-              <select id="off-cat" value={category} onChange={(e) => setCategory(e.target.value)} className="w-full rounded-xl bg-[#0B1426] border border-white/[0.1] px-2 py-2 text-xs text-white">
-                <option value="accident">Accident</option>
-                <option value="fire">Fire</option>
-                <option value="medical">Medical</option>
-                <option value="traffic">Traffic</option>
-                <option value="flood">Flood</option>
-              </select>
-            </div>
-            <div>
-              <label htmlFor="off-lat" className="block text-xs font-semibold text-slate-300 mb-1">Lat</label>
-              <input id="off-lat" value={latitude} onChange={(e) => setLatitude(e.target.value)} className="w-full rounded-xl bg-[#0B1426] border border-white/[0.1] px-2 py-2 text-xs font-mono text-white" />
-            </div>
-            <div>
-              <label htmlFor="off-lng" className="block text-xs font-semibold text-slate-300 mb-1">Lng</label>
-              <input id="off-lng" value={longitude} onChange={(e) => setLongitude(e.target.value)} className="w-full rounded-xl bg-[#0B1426] border border-white/[0.1] px-2 py-2 text-xs font-mono text-white" />
-            </div>
+          <div>
+            <label htmlFor="off-cat" className="block text-xs font-semibold text-slate-300 mb-1">Category</label>
+            <select id="off-cat" value={category} onChange={(e) => setCategory(e.target.value)} className="w-full rounded-xl bg-[#0B1426] border border-white/[0.1] px-3 py-2 text-xs text-white">
+              <option value="accident">Accident</option>
+              <option value="fire">Fire</option>
+              <option value="medical">Medical</option>
+              <option value="traffic">Traffic</option>
+              <option value="flood">Flood</option>
+            </select>
           </div>
           <button type="submit" className="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">
             {effectiveOnline ? "Save & Sync Report" : "Save Locally to IndexedDB"}

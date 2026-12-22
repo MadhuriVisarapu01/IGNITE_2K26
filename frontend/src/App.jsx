@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import EmergencyMap from "./components/EmergencyMap";
 import IncidentDetailModal from "./components/IncidentDetailModal";
-import Sidebar from "./components/Sidebar";
+import Sidebar, { CITIZEN_ALLOWED_TABS } from "./components/Sidebar";
 import TopBar from "./components/TopBar";
 import { useAuth } from "./context/AuthContext";
 import { useRealtimeSync } from "./hooks/useRealtimeSync";
@@ -68,6 +68,13 @@ export default function App() {
     loadDashboardData();
   }, [loadDashboardData]);
 
+  // Keep citizen users on citizen-only tabs
+  useEffect(() => {
+    if (user?.role === "citizen" && !CITIZEN_ALLOWED_TABS.has(activeTab)) {
+      setActiveTab("reports");
+    }
+  }, [user, activeTab]);
+
   const { connectionStatus, lastUpdate, networkError } = useRealtimeSync({
     onIncidentsUpdate: setIncidents,
     onResourcesUpdate: setResources,
@@ -132,6 +139,7 @@ export default function App() {
         onCloseMobile={() => setMobileMenuOpen(false)}
         connectionStatus={connectionStatus}
         aiOnline={Boolean(systemHealth?.ai_model_loaded)}
+        userRole={user?.role || null}
       />
 
       <div className="flex-1 flex flex-col min-w-0">
