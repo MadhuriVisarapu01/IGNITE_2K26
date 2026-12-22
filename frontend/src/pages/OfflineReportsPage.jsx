@@ -11,6 +11,7 @@ export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth })
   const [reports, setReports] = useState([]);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [peopleAffected, setPeopleAffected] = useState("1");
   const [category, setCategory] = useState("accident");
   const [syncing, setSyncing] = useState(false);
 
@@ -44,6 +45,7 @@ export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth })
           description: rep.description,
           latitude: Number(rep.latitude),
           longitude: Number(rep.longitude),
+          people_affected: Number(rep.people_affected || 1),
           category_override: rep.category,
           reporter_name: user.name,
           client_report_id: rep.client_report_id,
@@ -82,6 +84,9 @@ export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth })
 
   const handleSaveOffline = async (e) => {
     e.preventDefault();
+    const ppl = Number(peopleAffected);
+    if (!Number.isInteger(ppl) || ppl < 1) return;
+
     let lat = 12.9716;
     let lng = 77.5946;
     if (navigator.geolocation) {
@@ -101,6 +106,7 @@ export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth })
       client_report_id: clientReportId,
       title: title.trim(),
       description: description.trim(),
+      people_affected: ppl,
       category,
       latitude: lat,
       longitude: lng,
@@ -173,6 +179,21 @@ export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth })
           <div>
             <label htmlFor="off-desc" className="block text-xs font-semibold text-slate-300 mb-1">Description</label>
             <textarea id="off-desc" required minLength={10} rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className="w-full rounded-xl bg-[#0B1426] border border-white/[0.1] px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label htmlFor="off-people" className="block text-xs font-semibold text-slate-300 mb-1">
+              How many people are affected? <span className="text-red-400">*</span>
+            </label>
+            <input
+              id="off-people"
+              type="number"
+              min={1}
+              step={1}
+              required
+              value={peopleAffected}
+              onChange={(e) => setPeopleAffected(e.target.value)}
+              className="w-full rounded-xl bg-[#0B1426] border border-white/[0.1] px-3 py-2 text-sm text-white"
+            />
           </div>
           <div>
             <label htmlFor="off-cat" className="block text-xs font-semibold text-slate-300 mb-1">Category</label>

@@ -17,6 +17,7 @@ export default function VoiceReportingPage({ onIncidentCreated, onRequireAuth })
   const [transcript, setTranscript] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [peopleAffected, setPeopleAffected] = useState("1");
   const [category, setCategory] = useState("accident");
   const [interpreted, setInterpreted] = useState(null);
   const [latitude, setLatitude] = useState("18.1067");
@@ -98,6 +99,11 @@ export default function VoiceReportingPage({ onIncidentCreated, onRequireAuth })
       onRequireAuth();
       return;
     }
+    const ppl = Number(peopleAffected);
+    if (!Number.isInteger(ppl) || ppl < 1) {
+      setErrorMsg("How many people are affected? Enter a positive whole number (minimum 1).");
+      return;
+    }
     setErrorMsg("");
     setSubmitting(true);
     try {
@@ -107,6 +113,7 @@ export default function VoiceReportingPage({ onIncidentCreated, onRequireAuth })
         latitude: Number(latitude),
         longitude: Number(longitude),
         location_address: interpreted?.extracted_location || null,
+        people_affected: ppl,
         category_override: category,
         reporter_name: user.name,
       });
@@ -215,6 +222,21 @@ export default function VoiceReportingPage({ onIncidentCreated, onRequireAuth })
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
+              className="w-full rounded-xl bg-[#0B1426] border border-white/[0.1] px-3 py-2 text-sm text-white"
+            />
+          </div>
+          <div>
+            <label htmlFor="vr-people" className="block text-xs font-semibold text-slate-300 mb-1">
+              How many people are affected? <span className="text-red-400">*</span>
+            </label>
+            <input
+              id="vr-people"
+              type="number"
+              min={1}
+              step={1}
+              required
+              value={peopleAffected}
+              onChange={(e) => setPeopleAffected(e.target.value)}
               className="w-full rounded-xl bg-[#0B1426] border border-white/[0.1] px-3 py-2 text-sm text-white"
             />
           </div>
