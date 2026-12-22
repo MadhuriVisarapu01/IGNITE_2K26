@@ -30,6 +30,7 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
 
   // Photo upload & Visual AI state
   const [photos, setPhotos] = useState([]); // { name, previewUrl, file }
+  const [isDragging, setIsDragging] = useState(false);
   const [visualAnalysis, setVisualAnalysis] = useState(null);
   const [visionLoading, setVisionLoading] = useState(false);
 
@@ -41,8 +42,8 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
   const [submitError, setSubmitError] = useState("");
   const [confirmation, setConfirmation] = useState(null);
 
-  const handlePhotoSelect = async (e) => {
-    const files = Array.from(e.target.files || []).slice(0, 4);
+  const processFiles = async (fileList) => {
+    const files = Array.from(fileList || []).slice(0, 4);
     if (!files.length) return;
     const mapped = files.map((file) => ({
       name: file.name,
@@ -51,7 +52,6 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
     }));
     setPhotos((prev) => [...prev, ...mapped].slice(0, 4));
 
-    // Automatically analyze the first uploaded photo with Visual AI
     setVisionLoading(true);
     setSubmitError("");
     try {
@@ -68,6 +68,16 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
     } finally {
       setVisionLoading(false);
     }
+  };
+
+  const handlePhotoSelect = async (e) => {
+    await processFiles(e.target.files);
+  };
+
+  const handleDrop = async (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+    await processFiles(e.dataTransfer.files);
   };
 
   const removePhoto = (index) => {
@@ -251,14 +261,27 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
               Emergency Photograph Upload (Optional)
             </legend>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <label
-                htmlFor="inc-photos"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer min-h-[44px]"
-              >
-                <ImageIcon className="w-4 h-4 text-sky-400" aria-hidden="true" />
-                Upload Photos (JPEG / PNG / WEBP)
-              </label>
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setIsDragging(true);
+              }}
+              onDragLeave={() => setIsDragging(false)}
+              onDrop={handleDrop}
+              className={`p-4 rounded-xl border-2 border-dashed transition flex flex-wrap items-center justify-between gap-3 ${
+                isDragging ? "border-red-500 bg-red-50" : "border-slate-300 bg-white"
+              }`}
+            >
+              <div className="flex flex-wrap items-center gap-3">
+                <label
+                  htmlFor="inc-photos"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer min-h-[44px]"
+                >
+                  <ImageIcon className="w-4 h-4 text-sky-400" aria-hidden="true" />
+                  Upload Photos (JPEG / PNG / WEBP)
+                </label>
+                <span className="text-xs text-slate-500">or drag &amp; drop emergency photos here</span>
+              </div>
               <input
                 id="inc-photos"
                 type="file"
