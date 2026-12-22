@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role
+        : 'citizen';
+    }
+
+    function isResponderOrAdmin() {
+      return isSignedIn() && (userRole() == 'responder' || userRole() == 'admin');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && userRole() == 'admin';
+    }
+
+    // Users can read/create their own profile; only admins can change roles
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if isSignedIn() && request.auth.uid == uid
+        && (!('role' in request.resource.data) || request.resource.data.role == 'citizen');
+      allow update: if isAdmin();
+    }
+
+    // Incidents: authenticated citizens can create; responders/admins can update status & verify
+    match /incidents/{incidentId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.reporter_uid == request.auth.uid;
+      allow update: if isResponderOrAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Resources, Responders, Hospitals: readable by signed-in users, writable by responders/admins
+    match /resources/{resourceId} {
+      allow read: if isSignedIn();
+      allow write: if isResponderOrAdmin();
+    }
+
+    match /responders/{responderId} {
+      allow read: if isSignedIn();
+      allow write: if isResponderOrAdmin();
+    }
+
+    match /hospitals/{hospitalId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Optimization runs, assignments, notifications, history
+    match /optimization_runs/{runId} {
+      allow read: if isSignedIn();
+      allow write: if isResponderOrAdmin();
+    }
+
+    match /assignments/{assignmentId} {
+      allow read: if isSignedIn();
+      allow write: if isResponderOrAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn();
+      allow write: if isResponderOrAdmin();
+    }
+
+    match /incident_history/{entryId} {
+      allow read: if isResponderOrAdmin();
+      allow create: if isSignedIn();
+    }
+  }
+}

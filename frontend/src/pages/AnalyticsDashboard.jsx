@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { Activity, AlertTriangle, CheckCircle2, Clock, Cpu, Gauge, ShieldAlert } from "lucide-react";
 import {
+  Area,
+  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
@@ -82,7 +84,23 @@ export default function AnalyticsDashboard({ analytics }) {
         })}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-200 p-5">
+          <h3 className="text-base font-bold mb-1">Incident Trends Over Time</h3>
+          <p className="text-xs text-slate-500 mb-4">Hourly incident volume across active &amp; simulated reports</p>
+          <div className="h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={analytics.trend_over_time || []}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="time_bucket" tick={{ fill: "#334155", fontSize: 11 }} />
+                <YAxis allowDecimals={false} tick={{ fill: "#334155", fontSize: 11 }} />
+                <Tooltip />
+                <Area type="monotone" dataKey="count" stroke="#dc2626" fill="#fecaca" strokeWidth={2.5} />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
         <div className="bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-200 p-5">
           <h3 className="text-base font-bold mb-1">Incidents by Category</h3>
           <p className="text-xs text-slate-500 mb-4">NLP + Visual AI Classification</p>

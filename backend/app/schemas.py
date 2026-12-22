@@ -254,6 +254,11 @@ class PriorityStat(BaseModel):
     count: int
 
 
+class TrendPoint(BaseModel):
+    time_bucket: str
+    count: int
+
+
 class AnalyticsResponse(BaseModel):
     total_incidents: int
     active_incidents: int
@@ -270,3 +275,4 @@ class AnalyticsResponse(BaseModel):
     by_category: List[CategoryStat]
     by_status: List[StatusStat]
     by_priority: List[PriorityStat] = Field(default_factory=list)
+    trend_over_time: List[TrendPoint] = Field(default_factory=list)

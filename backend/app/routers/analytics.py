@@ -1,9 +1,10 @@
 """Analytics aggregation endpoints for the RAKSHA AI 2.0 Command Center."""
 
 from collections import Counter
+from datetime import datetime
 from fastapi import APIRouter
 
-from app.schemas import AnalyticsResponse, CategoryStat, PriorityStat, StatusStat
+from app.schemas import AnalyticsResponse, CategoryStat, PriorityStat, StatusStat, TrendPoint
 from app.services.firebase_service import firebase_service
 
 router = APIRouter(tags=["Analytics"])
@@ -75,6 +76,20 @@ def get_analytics():
     status_counts = Counter(str(item.get("status", "REPORTED")).upper() for item in incidents)
     prio_counts = Counter(str(item.get("priority", "MEDIUM")).upper() for item in incidents)
 
+    # Group incidents by hour bucket for trend chart
+    bucket_counts: Counter = Counter()
+    for item in incidents:
+        raw_ts = item.get("created_at", "")
+        try:
+            dt = datetime.fromisoformat(str(raw_ts).replace("Z", "+00:00"))
+            bucket = dt.strftime("%H:00")
+        except ValueError:
+            bucket = "00:00"
+        bucket_counts[bucket] += 1
+    trend_over_time = [
+        TrendPoint(time_bucket=b, count=bucket_counts[b]) for b in sorted(bucket_counts.keys())
+    ]
+
     return AnalyticsResponse(
         total_incidents=total,
         active_incidents=active,
@@ -91,4 +106,5 @@ def get_analytics():
         by_category=[CategoryStat(category=c, count=cat_counts.get(c, 0)) for c in ALL_CATEGORIES],
         by_status=[StatusStat(status=s, count=status_counts.get(s, 0)) for s in ALL_STATUSES if status_counts.get(s, 0) > 0 or s in ("REPORTED", "ASSIGNED", "EN_ROUTE", "RESOLVED")],
         by_priority=[PriorityStat(priority=p, count=prio_counts.get(p, 0)) for p in ALL_PRIORITIES],
+        trend_over_time=trend_over_time,
     )
