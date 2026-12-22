@@ -58,6 +58,16 @@ app.add_middleware(
 )
 
 # Mount 1.0 + 2.0 routes under both /api/* and root /* for full compatibility
+@app.get("/", tags=["Root"])
+def root():
+    return {
+        "app": "RAKSHA AI 2.0 API",
+        "status": "running",
+        "docs": "/docs",
+        "health": "/api/health",
+    }
+
+
 app.include_router(health.router)
 app.include_router(auth.router)
 
