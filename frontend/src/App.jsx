@@ -1,20 +1,28 @@
 import React, { useCallback, useEffect, useState } from "react";
-import Navbar from "./components/Navbar";
+import EmergencyMap from "./components/EmergencyMap";
 import IncidentDetailModal from "./components/IncidentDetailModal";
+import Sidebar from "./components/Sidebar";
+import TopBar from "./components/TopBar";
 import { useAuth } from "./context/AuthContext";
 import { useRealtimeSync } from "./hooks/useRealtimeSync";
-import AuthModal from "./pages/AuthModal";
-import CitizenPortal from "./pages/CitizenPortal";
-import CommandCentre from "./pages/CommandCentre";
-import ResponderDashboard from "./pages/ResponderDashboard";
+import AIIntelligenceWorkspace from "./pages/AIIntelligenceWorkspace";
 import AdminResources from "./pages/AdminResources";
 import AnalyticsDashboard from "./pages/AnalyticsDashboard";
+import AuthModal from "./pages/AuthModal";
+import CitizenPortal from "./pages/CitizenPortal";
+import OptimizationWorkspace from "./pages/OptimizationWorkspace";
+import OverviewDashboard from "./pages/OverviewDashboard";
+import ResponderDashboard from "./pages/ResponderDashboard";
+import SettingsView from "./pages/SettingsView";
 import { api } from "./services/api";
 
 export default function App() {
   const { user } = useAuth();
-  const [activeTab, setActiveTab] = useState("command");
+  const [activeTab, setActiveTab] = useState("overview");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+
   const [incidents, setIncidents] = useState([]);
   const [resources, setResources] = useState([]);
   const [optimization, setOptimization] = useState(null);
@@ -109,81 +117,143 @@ export default function App() {
   const canRespond = Boolean(user && (user.role === "responder" || user.role === "admin"));
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0A1124] text-slate-100">
-      <Navbar
+    <div className="min-h-screen flex bg-[#060B17] text-slate-100">
+      <Sidebar
         activeTab={activeTab}
         onTabChange={setActiveTab}
-        onOpenAuth={() => setAuthOpen(true)}
-        systemHealth={systemHealth}
-        notificationCount={notifications.length}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+        connectionStatus={connectionStatus}
+        aiOnline={Boolean(systemHealth?.ai_model_loaded)}
       />
 
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6">
-        {globalError && (
-          <div
-            role="alert"
-            className="mb-6 p-4 rounded-xl bg-red-950/80 border border-red-700 text-red-200 text-sm"
-          >
-            {globalError}
-          </div>
-        )}
+      <div className="flex-1 flex flex-col min-w-0">
+        <TopBar
+          activeTab={activeTab}
+          onOpenMobile={() => setMobileMenuOpen(true)}
+          onOpenAuth={() => setAuthOpen(true)}
+          onNavigate={setActiveTab}
+          notificationCount={notifications.length}
+        />
 
-        {activeTab === "command" && (
-          <CommandCentre
-            incidents={incidents}
-            resources={resources}
-            optimization={optimization}
-            notifications={notifications}
-            analytics={analytics}
-            loading={loading}
-            onSelectIncident={setSelectedIncident}
-            onRunOptimization={handleRunOptimization}
-            onApproveAssignment={handleApproveAssignment}
-            onSimulate={handleSimulate}
-            onSimulateFailure={handleSimulateFailure}
-            onResetSimulation={handleResetSimulation}
-            onRequireAuth={() => setAuthOpen(true)}
-            connectionStatus={connectionStatus}
-            lastUpdate={lastUpdate}
-            networkError={networkError}
-          />
-        )}
+        <main className="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
+          {globalError && (
+            <div
+              role="alert"
+              className="mb-5 p-4 rounded-xl bg-red-950/80 border border-red-700 text-red-200 text-sm"
+            >
+              {globalError}
+            </div>
+          )}
 
-        {activeTab === "citizen" && (
-          <CitizenPortal
-            onIncidentCreated={() => loadDashboardData()}
-            onRequireAuth={() => setAuthOpen(true)}
-          />
-        )}
+          {activeTab === "overview" && (
+            <OverviewDashboard
+              incidents={incidents}
+              resources={resources}
+              optimization={optimization}
+              notifications={notifications}
+              analytics={analytics}
+              onSelectIncident={setSelectedIncident}
+              onRunOptimization={handleRunOptimization}
+              onSimulate={handleSimulate}
+              onSimulateFailure={handleSimulateFailure}
+              onResetSimulation={handleResetSimulation}
+              onRequireAuth={() => setAuthOpen(true)}
+              connectionStatus={connectionStatus}
+              lastUpdate={lastUpdate}
+              networkError={networkError}
+            />
+          )}
 
-        {activeTab === "responder" && (
-          <ResponderDashboard
-            incidents={incidents}
-            loading={loading}
-            onRefresh={loadDashboardData}
-            onSelectIncident={setSelectedIncident}
-            onAcceptIncident={handleAcceptIncident}
-            onRequireAuth={() => setAuthOpen(true)}
-          />
-        )}
+          {activeTab === "reports" && (
+            <div className="animate-page-enter">
+              <CitizenPortal
+                onIncidentCreated={() => loadDashboardData()}
+                onRequireAuth={() => setAuthOpen(true)}
+              />
+            </div>
+          )}
 
-        {activeTab === "resources" && (
-          <AdminResources
-            resources={resources}
-            optimization={optimization}
-            onCreateResource={handleCreateResource}
-            onUpdateResource={handleUpdateResource}
-            onRequireAuth={() => setAuthOpen(true)}
-          />
-        )}
+          {activeTab === "map" && (
+            <div className="glass-panel rounded-2xl p-4 animate-page-enter">
+              <EmergencyMap
+                incidents={incidents}
+                resources={resources}
+                recommendations={optimization?.recommended_assignments || []}
+                heightClass="h-[680px]"
+                onSelectIncident={setSelectedIncident}
+                connectionStatus={connectionStatus}
+                lastUpdate={lastUpdate}
+                networkError={networkError}
+              />
+            </div>
+          )}
 
-        {activeTab === "analytics" && <AnalyticsDashboard analytics={analytics} />}
-      </main>
+          {activeTab === "ai" && (
+            <AIIntelligenceWorkspace
+              incidents={incidents}
+              optimization={optimization}
+              onSelectIncident={setSelectedIncident}
+            />
+          )}
 
-      <footer className="border-t border-slate-800 py-4 px-6 text-center text-xs text-slate-400">
-        RAKSHA AI 2.0 • Storage: {systemHealth?.storage_mode || "initializing"} •{" "}
-        Google OR-Tools + Scikit-learn + NetworkX • Simulated Emergency Responders (Hackathon MVP)
-      </footer>
+          {activeTab === "resources" && (
+            <div className="animate-page-enter">
+              <AdminResources
+                resources={resources}
+                optimization={optimization}
+                onCreateResource={handleCreateResource}
+                onUpdateResource={handleUpdateResource}
+                onRequireAuth={() => setAuthOpen(true)}
+              />
+            </div>
+          )}
+
+          {activeTab === "optimization" && (
+            <OptimizationWorkspace
+              resources={resources}
+              optimization={optimization}
+              onRunOptimization={handleRunOptimization}
+              onApproveAssignment={handleApproveAssignment}
+              onRequireAuth={() => setAuthOpen(true)}
+            />
+          )}
+
+          {activeTab === "responder" && (
+            <div className="animate-page-enter">
+              <ResponderDashboard
+                incidents={incidents}
+                loading={loading}
+                onRefresh={loadDashboardData}
+                onSelectIncident={setSelectedIncident}
+                onAcceptIncident={handleAcceptIncident}
+                onRequireAuth={() => setAuthOpen(true)}
+              />
+            </div>
+          )}
+
+          {activeTab === "analytics" && (
+            <div className="animate-page-enter">
+              <AnalyticsDashboard analytics={analytics} />
+            </div>
+          )}
+
+          {activeTab === "settings" && (
+            <SettingsView
+              systemHealth={systemHealth}
+              connectionStatus={connectionStatus}
+              onResetSimulation={handleResetSimulation}
+              onRequireAuth={() => setAuthOpen(true)}
+            />
+          )}
+        </main>
+
+        <footer className="border-t border-white/[0.06] py-3 px-6 text-center text-[11px] text-slate-400">
+          RAKSHA AI 2.0 Emergency Operations Command Centre • Storage: {systemHealth?.storage_mode || "local_dev_fallback"} • Simulated Responders (Hackathon MVP)
+        </footer>
+      </div>
 
       <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} />
 
