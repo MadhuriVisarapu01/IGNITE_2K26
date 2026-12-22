@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import IncidentDetailModal from "./components/IncidentDetailModal";
 import { useAuth } from "./context/AuthContext";
+import { useRealtimeSync } from "./hooks/useRealtimeSync";
 import AuthModal from "./pages/AuthModal";
 import CitizenPortal from "./pages/CitizenPortal";
 import CommandCentre from "./pages/CommandCentre";
@@ -53,6 +54,12 @@ export default function App() {
   useEffect(() => {
     loadDashboardData();
   }, [loadDashboardData]);
+
+  const { connectionStatus, lastUpdate, networkError } = useRealtimeSync({
+    onIncidentsUpdate: setIncidents,
+    onResourcesUpdate: setResources,
+    onFullRefresh: loadDashboardData,
+  });
 
   const handleAcceptIncident = async (id) => {
     await api.acceptIncident(id);
@@ -136,6 +143,9 @@ export default function App() {
             onSimulateFailure={handleSimulateFailure}
             onResetSimulation={handleResetSimulation}
             onRequireAuth={() => setAuthOpen(true)}
+            connectionStatus={connectionStatus}
+            lastUpdate={lastUpdate}
+            networkError={networkError}
           />
         )}
 

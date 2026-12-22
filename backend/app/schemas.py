@@ -149,6 +149,7 @@ class ResourceUpdateRequest(BaseModel):
     longitude: Optional[float] = Field(default=None, ge=-180.0, le=180.0)
     capacity: Optional[int] = Field(default=None, ge=1, le=50)
     current_assignment: Optional[str] = None
+    is_simulated: Optional[bool] = None
 
 
 class ResourceResponse(BaseModel):

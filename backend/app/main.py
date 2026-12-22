@@ -16,6 +16,7 @@ from app.routers import (
     optimization,
     resources,
     simulation,
+    stream,
 )
 from app.services.ai_service import initialize_ai_model
 from app.services.firebase_service import firebase_service
@@ -78,3 +79,6 @@ app.include_router(notifications.router, prefix="/notifications")
 
 app.include_router(simulation.router, prefix="/api/simulation")
 app.include_router(simulation.router, prefix="/simulation")
+
+app.include_router(stream.router, prefix="/api/stream")
+app.include_router(stream.router, prefix="/stream")

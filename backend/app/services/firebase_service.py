@@ -16,6 +16,7 @@ from firebase_admin import credentials, firestore
 from app.config import BACKEND_DIR, get_settings
 from app.services.ai_service import classify_incident
 from app.services.incident_intelligence import assess_urgency, compute_spatial_clusters
+from app.services.realtime_bus import realtime_bus
 
 LOCAL_STORE_PATH = BACKEND_DIR / "local_data.json"
 _lock = threading.Lock()
@@ -183,6 +184,7 @@ class FirebaseService:
                     },
                 )
                 self._write_store(store)
+        realtime_bus.publish("INCIDENT_CREATED", {"incident_id": incident_id})
         return record
 
     def update_incident(self, incident_id: str, updates: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -211,6 +213,7 @@ class FirebaseService:
                         },
                     )
                     self._write_store(store)
+                    realtime_bus.publish("INCIDENT_UPDATED", {"incident_id": incident_id})
                     return store["incidents"][idx]
         return None
 
@@ -247,6 +250,7 @@ class FirebaseService:
                 store = self._read_store()
                 store["resources"].append(record)
                 self._write_store(store)
+        realtime_bus.publish("INCIDENT_CREATED", {"incident_id": incident_id})
         return record
 
     def update_resource(self, resource_id: str, updates: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -265,6 +269,7 @@ class FirebaseService:
                 if res.get("resource_id") == resource_id:
                     store["resources"][idx] = {**res, **updates}
                     self._write_store(store)
+                    realtime_bus.publish("RESOURCE_UPDATED", {"resource_id": resource_id})
                     return store["resources"][idx]
         return None
 
@@ -280,6 +285,7 @@ class FirebaseService:
             store["optimization_runs"].insert(0, run_dict)
             store["optimization_runs"] = store["optimization_runs"][:25]
             self._write_store(store)
+        realtime_bus.publish("OPTIMIZATION_UPDATED", {"run_id": run_dict.get("run_id")})
 
     def get_latest_optimization_run(self) -> Optional[Dict[str, Any]]:
         if self.is_firebase_active and self._db is not None:

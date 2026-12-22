@@ -49,6 +49,9 @@ export default function CommandCentre({
   onSimulateFailure,
   onResetSimulation,
   onRequireAuth,
+  connectionStatus = "Connected",
+  lastUpdate = null,
+  networkError = "",
 }) {
   const { user } = useAuth();
   const [filter, setFilter] = useState("ALL");
@@ -390,9 +393,12 @@ export default function CommandCentre({
               incidents={filteredIncidents}
               resources={resources}
               recommendations={recommendations}
-              heightClass="h-[510px]"
+              heightClass="h-[460px]"
               focusCenter={focusCenter}
               onSelectIncident={onSelectIncident}
+              connectionStatus={connectionStatus}
+              lastUpdate={lastUpdate}
+              networkError={networkError}
             />
           </div>
         </section>
