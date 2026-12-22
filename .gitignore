@@ -1,0 +1,26 @@
+# Environments & Secrets
+.env
+.env.local
+backend/.env
+frontend/.env
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+!ai_model/artifacts/model_metrics.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local dev data
+backend/local_data.json

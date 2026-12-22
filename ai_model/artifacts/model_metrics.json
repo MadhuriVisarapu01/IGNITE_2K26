@@ -1,0 +1,53 @@
+{
+  "model_type": "TF-IDF + LogisticRegression",
+  "categories": [
+    "accident",
+    "fire",
+    "medical",
+    "traffic"
+  ],
+  "dataset_size": 140,
+  "holdout_accuracy": 0.8929,
+  "cv_mean_accuracy": 0.8071,
+  "cv_std_accuracy": 0.0735,
+  "trained_at": "2026-12-22T05:56:04.605669+00:00",
+  "classification_report": {
+    "accident": {
+      "precision": 0.75,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8,
+      "support": 7.0
+    },
+    "fire": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+    },
+    "medical": {
+      "precision": 0.8571428571428571,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8571428571428571,
+      "support": 7.0
+    },
+    "traffic": {
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.9230769230769231,
+      "support": 7.0
+    },
+    "accuracy": 0.8928571428571429,
+    "macro avg": {
+      "precision": 0.9017857142857143,
+      "recall": 0.8928571428571429,
+      "f1-score": 0.895054945054945,
+      "support": 28.0
+    },
+    "weighted avg": {
+      "precision": 0.9017857142857143,
+      "recall": 0.8928571428571429,
+      "f1-score": 0.8950549450549451,
+      "support": 28.0
+    }
+  }
+}
