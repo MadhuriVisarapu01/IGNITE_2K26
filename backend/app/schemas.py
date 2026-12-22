@@ -65,6 +65,8 @@ class IncidentCreateRequest(BaseModel):
     image_urls: List[str] = Field(default_factory=list, max_length=5)
     visual_analysis: Optional[VisualAnalysisSchema] = None
     is_simulated: bool = False
+    client_report_id: Optional[str] = Field(default=None, max_length=80)
+    submitted_offline: bool = False
 
     @field_validator("title")
     @classmethod
@@ -116,6 +118,10 @@ class IncidentResponse(BaseModel):
     visual_analysis: Optional[VisualAnalysisSchema] = None
     potential_duplicate_of: Optional[str] = None
     duplicate_similarity: Optional[float] = None
+    duplicate_status: Optional[str] = None
+    merged_into: Optional[str] = None
+    client_report_id: Optional[str] = None
+    submitted_offline: bool = False
     cluster_id: Optional[str] = None
     reporter_uid: str
     reporter_name: str

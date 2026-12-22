@@ -104,3 +104,77 @@ def test_raksha_2_full_workflow():
         # 8. Analytics & Notifications
         assert client.get("/api/analytics").status_code == 200
         assert client.get("/api/notifications").status_code == 200
+
+        # 9. Feature 1: Multilingual Voice Reporting
+        voice = client.post(
+            "/api/voice/interpret",
+            json={"transcript": "Vizianagaram lo oka road accident jarigindi.", "language": "te-IN"},
+        )
+        assert voice.status_code == 200
+        assert voice.json()["predicted_category"] == "accident"
+        assert voice.json()["extracted_location"] == "Vizianagaram"
+
+        # 10. Feature 4: Offline Idempotency
+        off1 = client.post(
+            "/api/incidents",
+            headers=cit_headers,
+            json={
+                "title": "Offline road accident",
+                "description": "Two cars collided near Vizianagaram bus stand",
+                "latitude": 18.1067,
+                "longitude": 83.3956,
+                "client_report_id": "OFF-IDEMP-001",
+                "submitted_offline": True,
+            },
+        )
+        off2 = client.post(
+            "/api/incidents",
+            headers=cit_headers,
+            json={
+                "title": "Offline road accident",
+                "description": "Two cars collided near Vizianagaram bus stand",
+                "latitude": 18.1067,
+                "longitude": 83.3956,
+                "client_report_id": "OFF-IDEMP-001",
+                "submitted_offline": True,
+            },
+        )
+        assert off1.status_code == 201
+        assert off2.json()["incident_id"] == off1.json()["incident_id"]
+
+        # 11. Feature 2: Duplicate Detection
+        dup = client.post(
+            "/api/incidents",
+            headers=cit_headers,
+            json={
+                "title": "Offline road accident duplicate",
+                "description": "Two cars collided near Vizianagaram bus stand",
+                "latitude": 18.1068,
+                "longitude": 83.3957,
+            },
+        )
+        assert dup.status_code == 201
+        assert dup.json()["potential_duplicate_of"] == off1.json()["incident_id"]
+
+        # 12. Feature 3: Community Volunteer Network
+        vol = client.post(
+            "/api/volunteers/register",
+            headers=cit_headers,
+            json={
+                "name": "Kiran Volunteer",
+                "phone": "+91-98000-22222",
+                "categories": ["FIRST_AID"],
+                "latitude": 18.107,
+                "longitude": 83.396,
+            },
+        )
+        assert vol.status_code == 201
+        vol_id = vol.json()["volunteer_id"]
+        assert client.get(f"/api/volunteers/{vol_id}/requests").json() == []  # Unverified gets no requests
+        assert client.post(f"/api/volunteers/{vol_id}/verify", headers=resp_headers).status_code == 200
+        assert len(client.get(f"/api/volunteers/{vol_id}/requests").json()) >= 1
+
+        # 13. Feature 5: Performance Intelligence
+        perf = client.get("/api/analytics/performance?range=30d")
+        assert perf.status_code == 200
+        assert perf.json()["kpis"]["offline_reports_synchronized"] >= 1

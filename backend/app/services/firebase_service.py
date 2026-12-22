@@ -88,7 +88,7 @@ class FirebaseService:
             }
         try:
             data = json.loads(LOCAL_STORE_PATH.read_text(encoding="utf-8"))
-            for key in ("incidents", "resources", "optimization_runs", "notifications", "incident_history"):
+            for key in ("incidents", "resources", "optimization_runs", "notifications", "incident_history", "volunteers"):
                 data.setdefault(key, [])
             return data
         except json.JSONDecodeError:
@@ -98,6 +98,7 @@ class FirebaseService:
                 "optimization_runs": [],
                 "notifications": [],
                 "incident_history": [],
+                "volunteers": [],
             }
 
     def _write_store(self, data: Dict[str, Any]) -> None:
@@ -151,6 +152,62 @@ class FirebaseService:
         for item in self._read_store()["incidents"]:
             if item.get("id") == incident_id or item.get("incident_id") == incident_id:
                 return item
+        return None
+
+    def get_incident_by_client_id(self, client_report_id: str) -> Optional[Dict[str, Any]]:
+        if not client_report_id:
+            return None
+        for item in self.list_incidents():
+            if item.get("client_report_id") == client_report_id:
+                return item
+        return None
+
+    # ------------------------------------------------------------------
+    # Community Volunteers CRUD
+    # ------------------------------------------------------------------
+    def list_volunteers(self) -> List[Dict[str, Any]]:
+        if self.is_firebase_active and self._db is not None:
+            return [doc.to_dict() for doc in self._db.collection("volunteers").stream()]
+        return self._read_store()["volunteers"]
+
+    def get_volunteer(self, volunteer_id: str) -> Optional[Dict[str, Any]]:
+        if self.is_firebase_active and self._db is not None:
+            doc = self._db.collection("volunteers").document(volunteer_id).get()
+            return doc.to_dict() if doc.exists else None
+        for v in self._read_store()["volunteers"]:
+            if v.get("volunteer_id") == volunteer_id:
+                return v
+        return None
+
+    def create_volunteer(self, payload: Dict[str, Any]) -> Dict[str, Any]:
+        now = datetime.now(timezone.utc).isoformat()
+        vol_id = f"VOL-{uuid.uuid4().hex[:6].upper()}"
+        record = {"volunteer_id": vol_id, **payload, "created_at": now, "updated_at": now}
+        if self.is_firebase_active and self._db is not None:
+            self._db.collection("volunteers").document(vol_id).set(record)
+        else:
+            with _lock:
+                store = self._read_store()
+                store["volunteers"].insert(0, record)
+                self._write_store(store)
+        return record
+
+    def update_volunteer(self, volunteer_id: str, updates: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        now = datetime.now(timezone.utc).isoformat()
+        updates["updated_at"] = now
+        if self.is_firebase_active and self._db is not None:
+            ref = self._db.collection("volunteers").document(volunteer_id)
+            if not ref.get().exists:
+                return None
+            ref.update(updates)
+            return ref.get().to_dict()
+        with _lock:
+            store = self._read_store()
+            for idx, v in enumerate(store["volunteers"]):
+                if v.get("volunteer_id") == volunteer_id:
+                    store["volunteers"][idx] = {**v, **updates}
+                    self._write_store(store)
+                    return store["volunteers"][idx]
         return None
 
     def create_incident(self, payload: Dict[str, Any]) -> Dict[str, Any]:

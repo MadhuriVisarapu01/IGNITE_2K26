@@ -10,10 +10,15 @@ import AdminResources from "./pages/AdminResources";
 import AnalyticsDashboard from "./pages/AnalyticsDashboard";
 import AuthModal from "./pages/AuthModal";
 import CitizenPortal from "./pages/CitizenPortal";
+import CommunityNetworkPage from "./pages/CommunityNetworkPage";
+import DuplicateDetectionPage from "./pages/DuplicateDetectionPage";
+import OfflineReportsPage from "./pages/OfflineReportsPage";
 import OptimizationWorkspace from "./pages/OptimizationWorkspace";
 import OverviewDashboard from "./pages/OverviewDashboard";
+import PerformanceIntelligencePage from "./pages/PerformanceIntelligencePage";
 import ResponderDashboard from "./pages/ResponderDashboard";
 import SettingsView from "./pages/SettingsView";
+import VoiceReportingPage from "./pages/VoiceReportingPage";
 import { api } from "./services/api";
 
 export default function App() {
@@ -175,6 +180,33 @@ export default function App() {
               />
             </div>
           )}
+
+          {activeTab === "voice" && (
+            <VoiceReportingPage
+              onIncidentCreated={() => loadDashboardData()}
+              onRequireAuth={() => setAuthOpen(true)}
+            />
+          )}
+
+          {activeTab === "duplicates" && (
+            <DuplicateDetectionPage
+              onIncidentUpdated={() => loadDashboardData()}
+              onRequireAuth={() => setAuthOpen(true)}
+            />
+          )}
+
+          {activeTab === "community" && (
+            <CommunityNetworkPage onRequireAuth={() => setAuthOpen(true)} />
+          )}
+
+          {activeTab === "offline" && (
+            <OfflineReportsPage
+              onIncidentCreated={() => loadDashboardData()}
+              onRequireAuth={() => setAuthOpen(true)}
+            />
+          )}
+
+          {activeTab === "performance" && <PerformanceIntelligencePage />}
 
           {activeTab === "map" && (
             <div className="glass-panel rounded-2xl p-4 animate-page-enter">

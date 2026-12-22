@@ -1,7 +1,8 @@
 """Incident reporting, AI classification, automation engine, and responder workflow endpoints."""
 
-from typing import List, Optional
+from typing import List, Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from pydantic import BaseModel
 
 from app.auth import get_current_user, require_roles
 from app.schemas import (
@@ -32,7 +33,12 @@ def create_incident(
     payload: IncidentCreateRequest,
     current_user: AuthUser = Depends(get_current_user),
 ):
-    """Event-driven incident creation: validate -> AI/visual classify -> duplicate check -> save -> optimize -> notify."""
+    """Event-driven incident creation with offline idempotency, AI triage, duplicate check, and OR-Tools optimization."""
+    if payload.client_report_id:
+        existing_by_client = firebase_service.get_incident_by_client_id(payload.client_report_id)
+        if existing_by_client:
+            return IncidentResponse(**existing_by_client)
+
     effective_description = payload.description
     if not effective_description and payload.visual_analysis:
         effective_description = payload.visual_analysis.generated_description
@@ -80,6 +86,10 @@ def create_incident(
         "visual_analysis": payload.visual_analysis.model_dump() if payload.visual_analysis else None,
         "potential_duplicate_of": dup_id,
         "duplicate_similarity": dup_sim,
+        "duplicate_status": "FLAGGED" if dup_id else None,
+        "merged_into": None,
+        "client_report_id": payload.client_report_id,
+        "submitted_offline": payload.submitted_offline,
         "is_simulated": payload.is_simulated,
         "reporter_uid": current_user.uid,
         "reporter_name": payload.reporter_name or current_user.name,
@@ -123,6 +133,49 @@ def list_incidents(
     """List incidents sorted by urgency and recency with optional filters."""
     items = firebase_service.list_incidents(status=status_filter, category=category, priority=priority)
     return [IncidentResponse(**item) for item in items]
+
+
+class DuplicateActionRequest(BaseModel):
+    action: Literal["confirm_duplicate", "keep_separate", "merge_reports"]
+    notes: Optional[str] = None
+
+
+@router.get("/duplicates", response_model=List[IncidentResponse])
+def list_duplicate_candidates():
+    """List incidents flagged as potential duplicates for operator review."""
+    items = firebase_service.list_incidents()
+    flagged = [i for i in items if i.get("potential_duplicate_of")]
+    return [IncidentResponse(**i) for i in flagged]
+
+
+@router.post("/{incident_id}/duplicate-action", response_model=IncidentResponse)
+def resolve_duplicate_action(
+    incident_id: str,
+    payload: DuplicateActionRequest,
+    current_user: AuthUser = Depends(require_roles("responder", "admin")),
+):
+    """Operator action on a flagged duplicate (Confirm Duplicate, Keep Separate, or Merge Reports)."""
+    existing = firebase_service.get_incident(incident_id)
+    if existing is None:
+        raise HTTPException(status_code=404, detail=f"Incident {incident_id} not found.")
+
+    updates: dict = {
+        "responder_notes": (payload.notes or f"Duplicate review by {current_user.name}: {payload.action}").strip()
+    }
+    if payload.action == "confirm_duplicate":
+        updates["duplicate_status"] = "CONFIRMED_DUPLICATE"
+        updates["human_verified"] = True
+    elif payload.action == "keep_separate":
+        updates["duplicate_status"] = "KEPT_SEPARATE"
+        updates["potential_duplicate_of"] = None
+    elif payload.action == "merge_reports":
+        updates["duplicate_status"] = "MERGED"
+        updates["merged_into"] = existing.get("potential_duplicate_of")
+        updates["status"] = "CLOSED"
+        updates["human_verified"] = True
+
+    updated = firebase_service.update_incident(incident_id, updates)
+    return IncidentResponse(**updated)  # type: ignore[arg-type]
 
 
 @router.get("/{incident_id}", response_model=IncidentResponse)

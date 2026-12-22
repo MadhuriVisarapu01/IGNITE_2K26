@@ -17,6 +17,8 @@ from app.routers import (
     resources,
     simulation,
     stream,
+    voice,
+    volunteers,
 )
 from app.services.ai_service import initialize_ai_model
 from app.services.firebase_service import firebase_service
@@ -82,3 +84,9 @@ app.include_router(simulation.router, prefix="/simulation")
 
 app.include_router(stream.router, prefix="/api/stream")
 app.include_router(stream.router, prefix="/stream")
+
+app.include_router(voice.router, prefix="/api/voice")
+app.include_router(voice.router, prefix="/voice")
+
+app.include_router(volunteers.router, prefix="/api/volunteers")
+app.include_router(volunteers.router, prefix="/volunteers")

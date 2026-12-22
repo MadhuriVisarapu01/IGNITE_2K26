@@ -124,4 +124,51 @@ export const api = {
     request("/api/simulation/reset", {
       method: "POST",
     }),
+
+  // Feature 1: Multilingual Voice Reporting
+  interpretVoice: (transcript, language) =>
+    request("/api/voice/interpret", {
+      method: "POST",
+      body: JSON.stringify({ transcript, language }),
+    }),
+
+  // Feature 2: Duplicate Detection
+  listDuplicates: () => request("/api/incidents/duplicates"),
+  resolveDuplicate: (incidentId, action, notes = "") =>
+    request(`/api/incidents/${incidentId}/duplicate-action`, {
+      method: "POST",
+      body: JSON.stringify({ action, notes }),
+    }),
+
+  // Feature 3: Community Responder Network
+  listVolunteers: () => request("/api/volunteers"),
+  registerVolunteer: (payload) =>
+    request("/api/volunteers/register", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  verifyVolunteer: (volunteerId) =>
+    request(`/api/volunteers/${volunteerId}/verify`, {
+      method: "POST",
+    }),
+  updateVolunteer: (volunteerId, payload) =>
+    request(`/api/volunteers/${volunteerId}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
+  getVolunteerRequests: (volunteerId) =>
+    request(`/api/volunteers/${volunteerId}/requests`),
+  respondVolunteerTask: (volunteerId, incident_id, action) =>
+    request(`/api/volunteers/${volunteerId}/respond`, {
+      method: "POST",
+      body: JSON.stringify({ incident_id, action }),
+    }),
+
+  // Feature 5: Performance Intelligence
+  getPerformanceAnalytics: (range = "30d", startDate = "", endDate = "") => {
+    const params = new URLSearchParams({ range });
+    if (startDate) params.set("start_date", startDate);
+    if (endDate) params.set("end_date", endDate);
+    return request(`/api/analytics/performance?${params.toString()}`);
+  },
 };
