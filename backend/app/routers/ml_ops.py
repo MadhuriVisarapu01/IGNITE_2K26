@@ -1,15 +1,20 @@
 """ML Models, 20-Dataset Manifest, and Demand Forecasting API endpoints."""
 
 import json
+import sys
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 import joblib
 import numpy as np
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[3]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from ml.training.train_from_csv import train_model_from_csv  # noqa: E402
 MANIFEST_PATH = ROOT / "ml" / "dataset_manifest" / "datasets_manifest.json"
 REPORT_PATH = ROOT / "ml" / "evaluation" / "model_evaluation_report.json"
 DEMAND_MODEL_PATH = ROOT / "ml" / "models" / "model_d_demand.joblib"
@@ -58,3 +63,18 @@ def forecast_24h_demand(payload: DemandForecastRequest):
         "disclaimer": "ML Forecast (Model D) — predicted demand only, not actual confirmed incidents.",
         "hourly_forecast": forecasts,
     }
+
+
+@router.post("/train-csv")
+async def train_from_uploaded_csv(
+    file: UploadFile = File(...),
+    target_column: Optional[str] = Form(default=None),
+):
+    """Train a Scikit-learn model directly from an uploaded CSV dataset."""
+    if not (file.filename or "").lower().endswith(".csv"):
+        raise HTTPException(status_code=400, detail="Please upload a .csv file.")
+    content = await file.read()
+    try:
+        return train_model_from_csv(content, target_column=target_column)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
