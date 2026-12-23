@@ -146,6 +146,30 @@ export default function AIIntelligenceWorkspace({ incidents = [], optimization, 
                   </div>
 
                   {/* Factor Breakdown & Missing Factors */}
+                  {(selected.incident_conditions || []).length > 0 && (
+                    <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-2 text-xs">
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-slate-300 uppercase">Reported Incident Conditions</span>
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            selected.conditions_medically_verified
+                              ? "bg-emerald-500/20 text-emerald-300"
+                              : "bg-amber-500/20 text-amber-300"
+                          }`}
+                        >
+                          {selected.conditions_medically_verified ? "Medically Verified" : "Citizen-Reported (Unverified)"}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {selected.incident_conditions.map((c) => (
+                          <span key={c} className="px-2.5 py-1 rounded-full bg-white/[0.06] text-white font-semibold">
+                            {c}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {selected.urgency_factors && Object.keys(selected.urgency_factors).length > 0 && (
                     <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-2 text-xs">
                       <div className="font-bold text-slate-300 uppercase">Urgency Factor Breakdown</div>

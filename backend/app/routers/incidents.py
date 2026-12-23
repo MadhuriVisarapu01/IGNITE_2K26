@@ -13,6 +13,7 @@ from app.schemas import (
     AuthUser,
     ClassifyPreviewRequest,
     IncidentCreateRequest,
+    IncidentCondition,
     IncidentResponse,
     IncidentStatusUpdateRequest,
     PriorityLevel,
@@ -66,6 +67,9 @@ def create_incident(
         weights=active_weights,
         people_affected=payload.people_affected,
         visual_indicators=visual_indicators,
+        verified_critical_condition=payload.verified_critical_condition,
+        incident_conditions=list(payload.incident_conditions),
+        conditions_medically_verified=False,
     )
     priority = urg["priority"]
     urgency_score = urg["urgency_score"]
@@ -91,6 +95,8 @@ def create_incident(
         "missing_factors": urg["missing_factors"],
         "people_affected": payload.people_affected,
         "verified_critical_condition": payload.verified_critical_condition,
+        "incident_conditions": list(payload.incident_conditions),
+        "conditions_medically_verified": False,
         "latitude": payload.latitude,
         "longitude": payload.longitude,
         "location_address": payload.location_address,
@@ -213,6 +219,8 @@ class IncidentEditRequest(BaseModel):
     priority: Optional[PriorityLevel] = None
     people_affected: Optional[int] = None
     verified_critical_condition: Optional[bool] = None
+    incident_conditions: Optional[List[IncidentCondition]] = None
+    conditions_medically_verified: Optional[bool] = None
 
 
 @router.post("/import")
@@ -297,11 +305,17 @@ def edit_incident(
         updates["people_affected"] = payload.people_affected
     if payload.verified_critical_condition is not None:
         updates["verified_critical_condition"] = payload.verified_critical_condition
+    if payload.incident_conditions is not None:
+        updates["incident_conditions"] = list(payload.incident_conditions)
+    if payload.conditions_medically_verified is not None:
+        updates["conditions_medically_verified"] = payload.conditions_medically_verified
 
     # Recalculate urgency score & priority when affected people, condition, or description changes
     if (
         payload.people_affected is not None
         or payload.verified_critical_condition is not None
+        or payload.incident_conditions is not None
+        or payload.conditions_medically_verified is not None
         or payload.description is not None
     ):
         active_cfg = firebase_service.get_active_urgency_weights()
@@ -314,6 +328,10 @@ def edit_incident(
             people_affected=updates.get("people_affected", existing.get("people_affected", 1)),
             verified_critical_condition=updates.get(
                 "verified_critical_condition", existing.get("verified_critical_condition", False)
+            ),
+            incident_conditions=updates.get("incident_conditions", existing.get("incident_conditions", [])),
+            conditions_medically_verified=updates.get(
+                "conditions_medically_verified", existing.get("conditions_medically_verified", False)
             ),
         )
         updates["urgency_score"] = urg["urgency_score"]

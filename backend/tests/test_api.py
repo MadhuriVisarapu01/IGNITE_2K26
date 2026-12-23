@@ -56,11 +56,15 @@ def test_raksha_2_full_workflow():
                 "latitude": 12.9716,
                 "longitude": 77.5946,
                 "location_address": "MG Road, Bengaluru",
+                "people_affected": 2,
+                "incident_conditions": ["Serious Injuries", "Unconscious Person"],
             },
         )
         assert created.status_code == 201
         inc = created.json()
         assert inc["priority"] in ("CRITICAL", "HIGH")
+        assert inc["incident_conditions"] == ["Serious Injuries", "Unconscious Person"]
+        assert inc["conditions_medically_verified"] is False
         assert inc["status"] == "REPORTED"
         inc_id = inc["incident_id"]
 

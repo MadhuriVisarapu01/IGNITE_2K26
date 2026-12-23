@@ -51,6 +51,8 @@ def compute_weighted_urgency(
     accessibility_score: Optional[float] = None,
     visual_indicators: Optional[List[str]] = None,
     verified_critical_condition: bool = False,
+    incident_conditions: Optional[List[str]] = None,
+    conditions_medically_verified: bool = False,
 ) -> Dict[str, Any]:
     """Compute Urgency Score = Sum(Factor Score * Factor Weight), normalized 0-100.
 
@@ -85,6 +87,19 @@ def compute_weighted_urgency(
         severity_score = min(100.0, severity_score + 8.0)
         indicators.append("Visual hazard indicator confirmed in image")
 
+    # Apply Incident Condition indicators (distinguishing citizen-reported vs medically verified)
+    conds = incident_conditions or []
+    if conds:
+        source_label = "Medically verified" if conditions_medically_verified else "Citizen-reported (unverified)"
+        indicators.append(f"{source_label} conditions: {', '.join(conds)}")
+        if "Unconscious Person" in conds or "Critical Condition" in conds:
+            boost = 28.0 if conditions_medically_verified else 18.0
+            severity_score = min(100.0, max(severity_score, 72.0) + boost * 0.6)
+        elif "Serious Injuries" in conds:
+            severity_score = min(100.0, severity_score + (16.0 if conditions_medically_verified else 10.0))
+        elif "Minor Injuries" in conds:
+            severity_score = min(100.0, severity_score + 4.0)
+
     # 2. People affected (0-100) — never invent if unknown
     if people_affected is not None and people_affected >= 1:
         people_score = min(100.0, 35.0 + people_affected * 10.0)
@@ -94,9 +109,11 @@ def compute_weighted_urgency(
         missing_factors.append("people_affected (not reported; neutral baseline 35/100 used)")
 
     # 3. Time sensitivity (0-100)
-    if verified_critical_condition or matched_crit:
-        time_score = 98.0
-    elif cat_up in ("MEDICAL", "FIRE"):
+    if verified_critical_condition or matched_crit or (
+        conds and ("Unconscious Person" in conds or "Critical Condition" in conds)
+    ):
+        time_score = 98.0 if (verified_critical_condition or conditions_medically_verified or matched_crit) else 86.0
+    elif cat_up in ("MEDICAL", "FIRE") or (conds and "Serious Injuries" in conds):
         time_score = 88.0
     elif cat_up in ("ACCIDENT", "FLOOD"):
         time_score = 70.0

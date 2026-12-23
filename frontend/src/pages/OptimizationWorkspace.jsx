@@ -225,8 +225,38 @@ export default function OptimizationWorkspace({
                     return (
                       <tr key={incId} className="hover:bg-white/[0.03]">
                         <td className="py-2.5 pr-2 font-mono font-bold text-white">{incId}</td>
-                        <td className="py-2.5 pr-2 text-slate-300 line-clamp-1">
-                          {inc.location_address || inc.title}
+                        <td className="py-2.5 pr-2 text-slate-300">
+                          <div className="line-clamp-1">{inc.location_address || inc.title}</div>
+                          {(inc.incident_conditions || []).length > 0 && (
+                            <div className="flex flex-wrap items-center gap-1 mt-1">
+                              {inc.incident_conditions.map((c) => (
+                                <span
+                                  key={c}
+                                  className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                                    inc.conditions_medically_verified
+                                      ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                      : "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                                  }`}
+                                >
+                                  {c}
+                                </span>
+                              ))}
+                              <button
+                                type="button"
+                                disabled={!canOperate || busy}
+                                onClick={() =>
+                                  exec(() =>
+                                    api.editIncident(incId, {
+                                      conditions_medically_verified: !inc.conditions_medically_verified,
+                                    })
+                                  )
+                                }
+                                className="text-[10px] underline text-blue-400 hover:text-blue-300"
+                              >
+                                {inc.conditions_medically_verified ? "Medically Verified" : "Citizen-Reported (Verify)"}
+                              </button>
+                            </div>
+                          )}
                         </td>
                         <td className="py-2.5 pr-2">
                           <input

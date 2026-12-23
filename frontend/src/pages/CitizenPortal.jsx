@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   Camera,
   CheckCircle2,
+  ChevronDown,
   Cpu,
   Crosshair,
   Image as ImageIcon,
@@ -20,11 +21,20 @@ import { auth, isFirebaseConfigured, storage } from "../config/firebase";
 import { getDownloadURL, ref as storageRef, uploadBytes } from "firebase/storage";
 import { api } from "../services/api";
 
+const CONDITION_OPTIONS = [
+  "Minor Injuries",
+  "Serious Injuries",
+  "Critical Condition",
+  "Unconscious Person",
+];
+
 export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
   const { user } = useAuth();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [peopleAffected, setPeopleAffected] = useState("1");
+  const [incidentConditions, setIncidentConditions] = useState([]);
+  const [conditionDropdownOpen, setConditionDropdownOpen] = useState(false);
   const [latitude, setLatitude] = useState("12.9716");
   const [longitude, setLongitude] = useState("77.5946");
   const [locationAddress, setLocationAddress] = useState("");
@@ -211,6 +221,7 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
         reporter_name: user.name,
         reporter_phone: reporterPhone.trim() || null,
         people_affected: Number(peopleAffected),
+        incident_conditions: incidentConditions,
         category_override: categoryOverride || null,
         image_urls: uploadedUrls,
         visual_analysis: visualAnalysis,
@@ -220,6 +231,9 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
       setPreview(created.ai_classification);
       setTitle("");
       setDescription("");
+      setPeopleAffected("1");
+      setIncidentConditions([]);
+      setConditionDropdownOpen(false);
       setLocationAddress("");
       setReporterPhone("");
       setCategoryOverride("");
@@ -428,6 +442,79 @@ export default function CitizenPortal({ onIncidentCreated, onRequireAuth }) {
             />
             {errors.peopleAffected && (
               <p className="mt-1 text-xs text-red-700 font-medium">{errors.peopleAffected}</p>
+            )}
+          </div>
+
+          {/* Incident Condition (Optional) Multi-Select Dropdown */}
+          <div className="relative">
+            <label
+              htmlFor="inc-conditions-btn"
+              className="block text-sm font-semibold text-slate-800 mb-1.5"
+            >
+              Incident Condition (Optional)
+            </label>
+            <button
+              id="inc-conditions-btn"
+              type="button"
+              aria-expanded={conditionDropdownOpen}
+              onClick={() => setConditionDropdownOpen((o) => !o)}
+              className="w-full flex items-center justify-between rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-slate-900 bg-white min-h-[48px] text-left"
+            >
+              <span className={incidentConditions.length === 0 ? "text-slate-400" : "text-slate-900 font-medium"}>
+                {incidentConditions.length === 0
+                  ? "Select one or more conditions (optional)..."
+                  : incidentConditions.join(", ")}
+              </span>
+              <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
+            </button>
+
+            {conditionDropdownOpen && (
+              <div className="absolute z-30 mt-1.5 w-full rounded-xl border border-slate-200 bg-white shadow-xl p-2 space-y-1">
+                {CONDITION_OPTIONS.map((opt) => {
+                  const checked = incidentConditions.includes(opt);
+                  return (
+                    <label
+                      key={opt}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-slate-50 cursor-pointer text-sm text-slate-800"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() =>
+                          setIncidentConditions((prev) =>
+                            checked ? prev.filter((c) => c !== opt) : [...prev, opt]
+                          )
+                        }
+                        className="rounded border-slate-300 text-red-600 focus:ring-red-500"
+                      />
+                      <span>{opt}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            )}
+
+            {incidentConditions.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mt-2">
+                {incidentConditions.map((cond) => (
+                  <span
+                    key={cond}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300"
+                  >
+                    {cond}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setIncidentConditions((prev) => prev.filter((c) => c !== cond))
+                      }
+                      aria-label={`Remove ${cond}`}
+                      className="ml-0.5 text-amber-700 hover:text-red-700 font-bold"
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
             )}
           </div>
 

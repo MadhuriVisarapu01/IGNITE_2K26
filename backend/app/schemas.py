@@ -8,6 +8,12 @@ from pydantic import BaseModel, Field, field_validator
 # Support both 1.0 lowercase and 2.0 uppercase categories/statuses cleanly
 IncidentCategory = Literal["accident", "fire", "medical", "traffic", "flood"]
 PriorityLevel = Literal["CRITICAL", "HIGH", "MEDIUM", "LOW"]
+IncidentCondition = Literal[
+    "Minor Injuries",
+    "Serious Injuries",
+    "Critical Condition",
+    "Unconscious Person",
+]
 IncidentStatus = Literal[
     "REPORTED",
     "UNDER_REVIEW",
@@ -69,6 +75,7 @@ class IncidentCreateRequest(BaseModel):
     submitted_offline: bool = False
     people_affected: Optional[int] = Field(default=1, ge=1, le=10000)
     verified_critical_condition: bool = False
+    incident_conditions: List[IncidentCondition] = Field(default_factory=list)
 
     @field_validator("title")
     @classmethod
@@ -112,6 +119,8 @@ class IncidentResponse(BaseModel):
     missing_factors: List[str] = Field(default_factory=list)
     people_affected: Optional[int] = 1
     verified_critical_condition: bool = False
+    incident_conditions: List[IncidentCondition] = Field(default_factory=list)
+    conditions_medically_verified: bool = False
     latitude: float
     longitude: float
     location_address: Optional[str] = None
