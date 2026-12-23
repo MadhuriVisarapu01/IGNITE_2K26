@@ -1,114 +1,186 @@
 {
-  "generated_at": "2026-12-22T18:36:23.526735+00:00",
+  "generated_at": "2026-12-23T03:17:22.012601+00:00",
   "random_seed": 42,
   "models": [
     {
       "model_id": "Model A",
       "task": "Emergency Text Classification",
       "dataset_id": "DS-01",
-      "dataset_records": 140,
+      "dataset_records": 1022,
       "selected_model": "TF-IDF + LogisticRegression",
       "artifact": "ml\\models\\model_a_classifier.joblib",
       "metrics": {
-        "accuracy": 0.8929,
-        "precision_macro": 0.9018,
-        "recall_macro": 0.8929,
-        "f1_macro": 0.8951,
-        "roc_auc_ovr": 0.9473,
-        "cv_5fold_accuracy": 0.8071,
+        "accuracy": 0.9756,
+        "precision_macro": 0.9453,
+        "recall_macro": 0.9453,
+        "f1_macro": 0.9453,
+        "roc_auc_ovr": 0.9984,
+        "cv_5fold_accuracy": 0.9481,
         "confusion_matrix": [
           [
-            6,
-            0,
+            70,
             1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            68,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            29,
+            0,
+            0,
             0
           ],
           [
+            0,
+            0,
             0,
             7,
             0,
             0
           ],
           [
-            1,
             0,
-            6,
+            0,
+            0,
+            0,
+            21,
             0
           ],
           [
             1,
+            1,
             0,
             0,
-            6
+            0,
+            5
           ]
         ]
       },
       "model_comparison": {
         "TF-IDF + LogisticRegression": {
-          "accuracy": 0.8929,
-          "precision_macro": 0.9018,
-          "recall_macro": 0.8929,
-          "f1_macro": 0.8951,
-          "roc_auc_ovr": 0.9473,
-          "cv_5fold_accuracy": 0.8071,
+          "accuracy": 0.9756,
+          "precision_macro": 0.9453,
+          "recall_macro": 0.9453,
+          "f1_macro": 0.9453,
+          "roc_auc_ovr": 0.9984,
+          "cv_5fold_accuracy": 0.9481,
           "confusion_matrix": [
             [
-              6,
-              0,
+              70,
               1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              68,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              29,
+              0,
+              0,
               0
             ],
             [
+              0,
+              0,
               0,
               7,
               0,
               0
             ],
             [
-              1,
               0,
-              6,
+              0,
+              0,
+              0,
+              21,
               0
             ],
             [
               1,
+              1,
               0,
               0,
-              6
+              0,
+              5
             ]
           ]
         },
         "TF-IDF + CalibratedLinearSVC": {
-          "accuracy": 0.8929,
-          "precision_macro": 0.9018,
-          "recall_macro": 0.8929,
-          "f1_macro": 0.8951,
-          "roc_auc_ovr": 0.9456,
-          "cv_5fold_accuracy": 0.8,
+          "accuracy": 0.9659,
+          "precision_macro": 0.9528,
+          "recall_macro": 0.8977,
+          "f1_macro": 0.9211,
+          "roc_auc_ovr": 0.9984,
+          "cv_5fold_accuracy": 0.9628,
           "confusion_matrix": [
             [
+              70,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              68,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              29,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
               6,
               0,
-              1,
               0
             ],
             [
               0,
-              7,
               0,
+              0,
+              0,
+              21,
               0
             ],
             [
-              1,
-              0,
-              6,
-              0
-            ],
-            [
+              2,
               1,
               0,
               0,
-              6
+              0,
+              4
             ]
           ]
         }

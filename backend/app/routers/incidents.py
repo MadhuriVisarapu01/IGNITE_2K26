@@ -223,6 +223,95 @@ class IncidentEditRequest(BaseModel):
     conditions_medically_verified: Optional[bool] = None
 
 
+_AP_DISTRICT_COORDS = {
+    "krishna": (16.2160, 81.1498),
+    "vizianagaram": (18.1067, 83.3956),
+    "guntur": (16.3067, 80.4365),
+    "srikakulam": (18.2949, 83.8938),
+    "kakinada": (16.9891, 82.2475),
+    "prakasam": (15.5057, 80.0499),
+    "ntr": (16.5062, 80.6480),
+    "visakhapatnam": (17.6868, 83.2185),
+    "east godavari": (17.0005, 81.8040),
+    "anakapalli": (17.6913, 83.0039),
+}
+
+
+def _parse_ap_or_standard_csv(raw: str) -> List[dict]:
+    """Parse standard incident CSVs as well as multi-section AP emergency CSVs (FA/RA/DM)."""
+    lines = raw.lstrip("\ufeff").splitlines()
+    if not lines:
+        return []
+
+    first_row = next(csv.reader([lines[0]]), [])
+    is_ap_format = bool(first_row and first_row[0].strip() in {"Incident_ID", "Accident_ID", "Disaster_ID", "Time"})
+    if not is_ap_format:
+        return list(csv.DictReader(io.StringIO(raw.lstrip("\ufeff"))))
+
+    normalized: List[dict] = []
+    current_headers: List[str] = []
+    current_section = ""
+
+    for line in lines:
+        stripped = line.strip()
+        if not stripped or stripped.replace(",", "") == "":
+            continue
+        row = next(csv.reader([line]), [])
+        if not row:
+            continue
+        first = row[0].strip()
+        if first == "Incident_ID":
+            current_headers, current_section = row, "fire"
+            continue
+        if first == "Time":
+            current_headers, current_section = row, ""
+            continue
+        if first == "Accident_ID":
+            current_headers, current_section = row, "accident"
+            continue
+        if first == "Disaster_ID":
+            current_headers, current_section = row, "disaster"
+            continue
+        if not current_section or len(row) != len(current_headers):
+            continue
+
+        item = dict(zip(current_headers, row))
+        district = str(item.get("District") or "").strip()
+        city = str(item.get("City_Town") or "").strip()
+        coords = _AP_DISTRICT_COORDS.get(district.lower(), (16.5062, 80.6480))
+        if current_section == "fire":
+            title = f"Fire at {item.get('Location_Type', 'premises')} ({item.get('Incident_ID', '')})"
+            desc = (
+                f"Fire emergency at {item.get('Location_Type', 'premises')} in {city}, {district} "
+                f"caused by {item.get('Probable_Cause', 'unknown cause')} (Severity: {item.get('Severity', 'Medium')})."
+            )
+            people = max(1, int(float(item.get("Injuries") or 0)) + int(float(item.get("Fatalities") or 0)) or 1)
+        elif current_section == "accident":
+            title = f"{item.get('Accident_Type', 'Road Accident')} ({item.get('Accident_ID', '')})"
+            desc = (
+                f"{item.get('Accident_Type', 'Road accident')} on {item.get('Road_Type', 'road')} in {city}, {district} "
+                f"involving {item.get('Primary_Vehicle_Type', 'vehicle')} due to {item.get('Probable_Cause', 'unknown')}."
+            )
+            people = max(1, int(float(item.get("Injured_Persons") or 0)) + int(float(item.get("Fatalities") or 0)) or 1)
+        else:
+            title = f"{item.get('Disaster_Type', 'Disaster')} ({item.get('Disaster_ID', '')})"
+            desc = (
+                f"{item.get('Disaster_Type', 'Disaster')} in {city}, {district} affecting "
+                f"{item.get('Infrastructure_Affected', 'area')} under {item.get('Weather_Conditions', 'adverse')} conditions."
+            )
+            people = max(1, int(float(item.get("People_Affected") or 1)))
+
+        normalized.append({
+            "title": title,
+            "description": desc,
+            "latitude": coords[0],
+            "longitude": coords[1],
+            "location_address": f"{city}, {district}, Andhra Pradesh".strip(", "),
+            "people_affected": people,
+        })
+    return normalized
+
+
 @router.post("/import")
 async def import_incidents(
     file: UploadFile = File(...),
@@ -241,8 +330,7 @@ async def import_incidents(
         except Exception as exc:
             raise HTTPException(status_code=400, detail=f"Invalid JSON: {exc}") from exc
     elif filename.endswith(".csv"):
-        reader = csv.DictReader(io.StringIO(raw))
-        records = list(reader)
+        records = _parse_ap_or_standard_csv(raw)
     else:
         raise HTTPException(status_code=400, detail="Only .csv and .json files are supported.")
 

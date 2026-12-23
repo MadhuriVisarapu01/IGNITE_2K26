@@ -1,0 +1,903 @@
+﻿Incident_ID,Incident_DateTime,District,City_Town,Location_Type,Probable_Cause,Severity,Response_Time_Min,Fire_Duration_Min,Injuries,Fatalities,Estimated_Property_Damage_INR,Fire_Tenders_Dispatched,Firefighters_Deployed,Area_Affected_SqM,Weather_Conditions,Reported_Through,Incident_Outcome
+FA-0001,2024-01-04 23:07,Krishna,Machilipatnam,Vehicle,Electrical Short Circuit,Critical,10,111,1,0,218895,4,12,203,Humid,Automatic Alarm,Extinguished
+FA-0002,2024-01-06 04:08,Vizianagaram,Vizianagaram,Industrial Unit,Electrical Short Circuit,High,16,104,0,1,90214,2,8,10,Clear,Emergency Call,Extinguished
+FA-0003,2024-01-13 02:28,Vizianagaram,Vizianagaram,Residential Building,Open Burning,High,22,142,0,0,181783,4,20,265,Humid,Emergency Call,Contained
+FA-0004,2024-01-13 21:33,Guntur,Tenali,Residential Building,Industrial Equipment Failure,Critical,7,19,1,0,1052546,1,4,52,Humid,Emergency Call,Extinguished
+FA-0005,2024-01-16 22:29,Srikakulam,Srikakulam,Warehouse,LPG Leak,Moderate,4,39,0,0,52787,2,6,41,Hot and Dry,Emergency Call,Extinguished
+FA-0006,2024-01-17 12:11,Srikakulam,Palasa,Commercial Shop,Open Burning,Low,10,33,1,0,39010,2,6,19,Hot and Dry,Emergency Call,Reignited
+FA-0007,2024-01-19 14:47,Kakinada,Pithapuram,Market,Open Burning,Moderate,4,40,0,0,143437,1,3,117,Clear,Police Referral,Spread to Adjacent Property
+FA-0008,2024-01-29 03:15,Guntur,Mangalagiri,Agricultural Land,Electrical Short Circuit,High,17,94,0,0,111244,2,8,230,Humid,Emergency Call,Contained
+FA-0009,2024-01-29 06:55,Prakasam,Ongole,Educational Institution,Unknown,Moderate,9,13,0,0,88818,1,4,25,Clear,Public Report,Extinguished
+FA-0010,2024-01-29 20:28,Srikakulam,Tekkali,Agricultural Land,Cooking Accident,Low,13,22,0,0,72100,4,12,36,Clear,Emergency Call,Extinguished
+FA-0011,2024-02-02 09:50,Srikakulam,Palasa,Agricultural Land,Electrical Short Circuit,High,16,50,2,0,131156,4,12,148,Rainy,Police Referral,Spread to Adjacent Property
+FA-0012,2024-02-02 23:25,Vizianagaram,Nellimarla,Commercial Shop,Unknown,Low,6,20,0,0,17655,2,6,10,Windy,Public Report,Extinguished
+FA-0013,2024-02-05 13:37,Prakasam,Ongole,Industrial Unit,Open Burning,Moderate,23,109,0,0,217621,2,8,33,Hot and Dry,Emergency Call,Extinguished
+FA-0014,2024-02-06 02:31,NTR,Jaggayyapeta,Residential Building,Electrical Short Circuit,Moderate,12,8,0,0,393126,1,4,13,Hot and Dry,Emergency Call,Extinguished
+FA-0015,2024-02-14 07:35,NTR,Nandigama,Vehicle,Open Burning,High,23,60,0,0,584040,1,4,35,Clear,Public Report,Contained
+FA-0016,2024-02-17 15:39,NTR,Jaggayyapeta,Residential Building,Open Burning,Low,6,85,1,0,29767,2,6,10,Humid,Automatic Alarm,Extinguished
+FA-0017,2024-02-18 14:06,NTR,Jaggayyapeta,Warehouse,Cooking Accident,Moderate,19,31,0,0,28455,2,10,26,Clear,Automatic Alarm,Extinguished
+FA-0018,2024-02-18 18:47,Guntur,Mangalagiri,Residential Building,Unknown,Low,9,8,0,0,5000,2,10,7,Clear,Public Report,Extinguished
+FA-0019,2024-02-19 21:27,Vizianagaram,Vizianagaram,Industrial Unit,Chemical Reaction,Low,15,25,0,0,26859,6,30,18,Clear,Police Referral,Extinguished
+FA-0020,2024-02-21 05:12,Kakinada,Samalkot,Restaurant,Industrial Equipment Failure,Low,23,35,0,0,50076,1,5,9,Rainy,Emergency Call,Extinguished
+FA-0021,2024-02-22 10:32,Guntur,Guntur,Residential Building,Electrical Short Circuit,Low,14,9,0,0,19662,1,3,37,Hot and Dry,Fire Watch,Reignited
+FA-0022,2024-02-22 10:49,Visakhapatnam,Gajuwaka,Residential Building,Electrical Short Circuit,Moderate,28,23,0,0,220131,4,12,37,Hot and Dry,Police Referral,Extinguished
+FA-0023,2024-02-23 23:14,Srikakulam,Amadalavalasa,Residential Building,Lightning,Moderate,10,17,0,0,393858,3,15,15,Clear,Police Referral,Extinguished
+FA-0024,2024-02-24 17:58,East Godavari,Amalapuram,Residential Building,Open Burning,Moderate,18,45,0,0,40658,1,5,16,Clear,Emergency Call,Extinguished
+FA-0025,2024-03-06 17:38,Prakasam,Ongole,Residential Building,LPG Leak,Moderate,11,37,0,0,48424,1,3,13,Hot and Dry,Emergency Call,Extinguished
+FA-0026,2024-03-10 00:36,Visakhapatnam,Gajuwaka,Vehicle,Cigarette/Smoking,Moderate,23,45,0,0,52309,1,5,242,Windy,Public Report,Extinguished
+FA-0027,2024-03-10 02:05,Krishna,Machilipatnam,Commercial Shop,Industrial Equipment Failure,Critical,4,88,0,0,129526,4,16,71,Humid,Emergency Call,Extinguished
+FA-0028,2024-03-11 03:35,Kakinada,Kakinada,Agricultural Land,LPG Leak,High,7,31,0,0,121451,3,15,47,Hot and Dry,Emergency Call,Extinguished
+FA-0029,2024-03-11 15:06,Guntur,Sattenapalle,Industrial Unit,Electrical Short Circuit,High,17,104,0,0,75716,4,12,23,Rainy,Emergency Call,Extinguished
+FA-0030,2024-03-17 00:44,Visakhapatnam,Visakhapatnam,Industrial Unit,Electrical Short Circuit,Moderate,9,13,0,0,42717,2,10,99,Hot and Dry,Police Referral,Extinguished
+FA-0031,2024-03-17 15:14,Krishna,Vijayawada,Commercial Shop,Cooking Accident,Moderate,15,49,1,0,44797,3,12,33,Windy,Public Report,Extinguished
+FA-0032,2024-03-18 15:55,Vizianagaram,Vizianagaram,Commercial Shop,Unknown,Moderate,12,59,0,0,74568,2,6,81,Humid,Emergency Call,Extinguished
+FA-0033,2024-03-20 00:31,East Godavari,Mandapeta,Agricultural Land,Unknown,Moderate,15,43,0,0,82695,2,10,7,Clear,Emergency Call,Extinguished
+FA-0034,2024-03-26 08:54,Anakapalli,Narsipatnam,Agricultural Land,Chemical Reaction,Critical,15,92,0,0,96745,3,12,44,Humid,Emergency Call,Extinguished
+FA-0035,2024-03-26 11:39,NTR,Jaggayyapeta,Educational Institution,Electrical Short Circuit,Moderate,10,41,0,0,110097,5,25,113,Humid,Emergency Call,Contained
+FA-0036,2024-03-26 18:14,Guntur,Guntur,Agricultural Land,Cooking Accident,High,17,227,0,0,244593,4,20,72,Clear,Emergency Call,Extinguished
+FA-0037,2024-03-27 17:51,Prakasam,Kandukur,Commercial Shop,Cooking Accident,High,21,45,2,0,86484,2,10,54,Clear,Public Report,Extinguished
+FA-0038,2024-04-02 20:59,Kakinada,Pithapuram,Commercial Shop,Unknown,Critical,12,166,0,0,417016,5,20,212,Rainy,Emergency Call,Extinguished
+FA-0039,2024-04-06 18:08,NTR,Nandigama,Residential Building,Unknown,High,11,39,0,0,46637,2,6,29,Humid,Automatic Alarm,Extinguished
+FA-0040,2024-04-08 18:08,Krishna,Machilipatnam,Restaurant,Cooking Accident,Moderate,14,26,0,0,243263,3,15,19,Hot and Dry,Emergency Call,Extinguished
+FA-0041,2024-04-10 07:23,Anakapalli,Yelamanchili,Warehouse,LPG Leak,High,8,102,0,0,289650,2,10,24,Rainy,Public Report,Contained
+FA-0042,2024-04-12 01:04,Guntur,Mangalagiri,Vehicle,Cooking Accident,Critical,12,63,1,0,136596,1,4,74,Hot and Dry,Emergency Call,Extinguished
+FA-0043,2024-04-14 09:29,Vizianagaram,Nellimarla,Residential Building,Open Burning,High,20,33,0,0,31450,2,10,156,Hot and Dry,Police Referral,Extinguished
+FA-0044,2024-04-15 01:05,Vizianagaram,Bobbili,Educational Institution,Electrical Short Circuit,Low,22,19,0,0,182443,3,12,29,Clear,Emergency Call,Extinguished
+FA-0045,2024-04-19 09:04,Prakasam,Kandukur,Industrial Unit,Open Burning,High,21,10,1,0,109279,2,6,40,Hot and Dry,Automatic Alarm,Extinguished
+FA-0046,2024-04-19 22:09,Kakinada,Kakinada,Vehicle,Industrial Equipment Failure,Low,9,12,0,0,34777,2,8,36,Hot and Dry,Emergency Call,Extinguished
+FA-0047,2024-04-21 18:19,Krishna,Vijayawada,Warehouse,Electrical Short Circuit,Moderate,13,52,0,0,17598,2,6,28,Humid,Emergency Call,Contained
+FA-0048,2024-05-04 09:15,Visakhapatnam,Bheemunipatnam,Market,Cigarette/Smoking,Low,20,16,1,0,51272,4,16,28,Windy,Emergency Call,Extinguished
+FA-0049,2024-05-07 09:53,Prakasam,Chirala,Commercial Shop,Cooking Accident,Moderate,19,49,0,0,72018,1,3,29,Hot and Dry,Police Referral,Extinguished
+FA-0050,2024-05-07 23:42,Krishna,Machilipatnam,Commercial Shop,LPG Leak,Moderate,11,31,0,0,33703,2,8,33,Rainy,Emergency Call,Extinguished
+FA-0051,2024-05-08 13:56,Visakhapatnam,Gajuwaka,Industrial Unit,Unknown,Low,23,70,0,0,22473,1,4,20,Rainy,Emergency Call,Extinguished
+FA-0052,2024-05-11 10:16,Guntur,Tenali,Residential Building,Lightning,Moderate,12,56,0,0,65896,2,10,9,Clear,Police Referral,Spread to Adjacent Property
+FA-0053,2024-05-13 19:44,Krishna,Vijayawada,Residential Building,Electrical Short Circuit,High,10,35,0,0,73483,2,10,40,Humid,Emergency Call,Spread to Adjacent Property
+FA-0054,2024-05-17 14:04,Visakhapatnam,Visakhapatnam,Industrial Unit,Cooking Accident,High,10,38,0,0,348202,2,8,14,Clear,Police Referral,Extinguished
+FA-0055,2024-05-17 23:53,Visakhapatnam,Bheemunipatnam,Agricultural Land,Electrical Short Circuit,High,11,20,1,0,41286,1,3,45,Windy,Emergency Call,Extinguished
+FA-0056,2024-05-18 05:38,Guntur,Sattenapalle,Residential Building,Electrical Short Circuit,High,16,45,0,0,110974,2,10,85,Windy,Emergency Call,Contained
+FA-0057,2024-05-18 07:32,Guntur,Tenali,Market,Cigarette/Smoking,High,12,87,0,0,944672,3,15,57,Hot and Dry,Emergency Call,Extinguished
+FA-0058,2024-05-20 21:29,Vizianagaram,Nellimarla,Warehouse,Cooking Accident,Moderate,9,22,0,0,132564,2,10,16,Clear,Public Report,Spread to Adjacent Property
+FA-0059,2024-05-21 01:00,Srikakulam,Srikakulam,Commercial Shop,LPG Leak,Critical,16,148,2,1,274456,3,9,363,Rainy,Public Report,Extinguished
+FA-0060,2024-05-22 10:34,Guntur,Tenali,Educational Institution,Industrial Equipment Failure,Low,16,32,2,0,46451,1,3,39,Windy,Emergency Call,Extinguished
+FA-0061,2024-05-23 14:55,Srikakulam,Tekkali,Residential Building,Unknown,Moderate,22,31,0,0,175255,3,9,35,Hot and Dry,Emergency Call,Extinguished
+FA-0062,2024-05-23 18:43,Guntur,Sattenapalle,Agricultural Land,Cigarette/Smoking,Low,11,72,0,0,23631,1,3,19,Humid,Emergency Call,Extinguished
+FA-0063,2024-05-27 18:08,Kakinada,Tuni,Vehicle,Open Burning,Moderate,11,53,0,0,220805,2,6,44,Hot and Dry,Public Report,Extinguished
+FA-0064,2024-05-27 22:54,Vizianagaram,Nellimarla,Residential Building,Cooking Accident,High,11,92,0,0,174033,6,24,28,Hot and Dry,Police Referral,Extinguished
+FA-0065,2024-05-30 20:09,Krishna,Gudivada,Residential Building,LPG Leak,Low,13,32,0,0,97498,1,3,11,Clear,Emergency Call,Extinguished
+FA-0066,2024-05-31 20:07,Anakapalli,Narsipatnam,Commercial Shop,Cooking Accident,Low,12,27,0,0,56649,2,6,20,Rainy,Emergency Call,Extinguished
+FA-0067,2024-06-03 23:05,Kakinada,Tuni,Vehicle,Industrial Equipment Failure,Moderate,15,44,0,0,145558,1,3,27,Humid,Emergency Call,Contained
+FA-0068,2024-06-08 17:58,East Godavari,Mandapeta,Commercial Shop,Electrical Short Circuit,Moderate,9,41,0,0,139746,3,12,62,Rainy,Automatic Alarm,Extinguished
+FA-0069,2024-06-12 05:18,Srikakulam,Tekkali,Residential Building,Cooking Accident,Moderate,8,38,0,0,43682,2,10,10,Hot and Dry,Emergency Call,Contained
+FA-0070,2024-06-13 00:33,Srikakulam,Palasa,Residential Building,Electrical Short Circuit,Moderate,16,38,1,0,81978,2,10,8,Hot and Dry,Emergency Call,Extinguished
+FA-0071,2024-06-15 04:49,Visakhapatnam,Visakhapatnam,Commercial Shop,LPG Leak,High,11,54,0,0,116175,2,6,269,Clear,Fire Watch,Extinguished
+FA-0072,2024-06-15 18:12,Srikakulam,Palasa,Residential Building,Open Burning,Low,14,22,0,0,93033,1,3,12,Hot and Dry,Emergency Call,Extinguished
+FA-0073,2024-06-17 01:20,Anakapalli,Yelamanchili,Commercial Shop,Electrical Short Circuit,High,14,53,0,0,146163,3,15,29,Hot and Dry,Emergency Call,Contained
+FA-0074,2024-06-25 03:49,Visakhapatnam,Gajuwaka,Industrial Unit,Electrical Short Circuit,High,21,77,1,0,68726,3,15,105,Hot and Dry,Police Referral,Extinguished
+FA-0075,2024-06-25 17:11,Anakapalli,Narsipatnam,Commercial Shop,Electrical Short Circuit,Critical,10,22,1,0,121688,6,30,215,Humid,Emergency Call,Extinguished
+FA-0076,2024-06-26 00:17,East Godavari,Rajamahendravaram,Residential Building,Chemical Reaction,Low,12,8,0,0,23171,1,4,6,Humid,Emergency Call,Extinguished
+FA-0077,2024-06-26 12:18,Anakapalli,Narsipatnam,Warehouse,Electrical Short Circuit,Low,13,20,0,0,19416,1,3,27,Hot and Dry,Emergency Call,Extinguished
+FA-0078,2024-06-27 04:57,Srikakulam,Amadalavalasa,Residential Building,Unknown,Moderate,13,68,1,0,52461,3,15,104,Clear,Public Report,Reignited
+FA-0079,2024-06-30 13:03,Prakasam,Ongole,Industrial Unit,Cooking Accident,High,8,11,0,0,247777,2,6,102,Rainy,Emergency Call,Extinguished
+FA-0080,2024-07-02 02:56,Anakapalli,Chodavaram,Residential Building,Cooking Accident,High,16,78,0,0,121583,2,10,9,Clear,Police Referral,Extinguished
+FA-0081,2024-07-07 04:48,Srikakulam,Tekkali,Commercial Shop,Electrical Short Circuit,High,16,27,1,0,1222677,3,9,89,Hot and Dry,Emergency Call,Contained
+FA-0082,2024-07-07 20:43,East Godavari,Amalapuram,Agricultural Land,Electrical Short Circuit,Low,16,31,0,0,10064,2,6,55,Humid,Emergency Call,Extinguished
+FA-0083,2024-07-12 02:44,Srikakulam,Srikakulam,Vehicle,Industrial Equipment Failure,High,16,14,1,0,90157,2,8,26,Clear,Emergency Call,Extinguished
+FA-0084,2024-07-12 11:10,Prakasam,Chirala,Residential Building,Electrical Short Circuit,Moderate,10,35,1,0,19388,3,9,37,Hot and Dry,Emergency Call,Extinguished
+FA-0085,2024-07-13 20:40,Kakinada,Pithapuram,Restaurant,Open Burning,High,16,98,0,0,119110,4,16,300,Humid,Emergency Call,Contained
+FA-0086,2024-07-14 16:51,Guntur,Guntur,Industrial Unit,Cooking Accident,Moderate,15,63,0,0,160692,5,25,104,Windy,Emergency Call,Extinguished
+FA-0087,2024-07-15 14:39,Krishna,Nuzvid,Residential Building,Electrical Short Circuit,Low,11,10,0,0,15841,1,5,7,Rainy,Public Report,Extinguished
+FA-0088,2024-07-16 15:41,Kakinada,Tuni,Residential Building,Vehicle Mechanical Fault,Critical,14,204,0,0,805780,4,12,199,Windy,Public Report,Extinguished
+FA-0089,2024-07-17 02:43,Srikakulam,Amadalavalasa,Commercial Shop,Industrial Equipment Failure,High,7,193,1,0,110727,3,9,175,Hot and Dry,Emergency Call,Contained
+FA-0090,2024-07-18 09:42,Srikakulam,Palasa,Industrial Unit,Industrial Equipment Failure,Moderate,18,40,0,0,40715,1,3,26,Rainy,Public Report,Extinguished
+FA-0091,2024-07-18 19:13,Krishna,Vijayawada,Commercial Shop,Cigarette/Smoking,High,9,116,1,0,608189,4,20,105,Clear,Emergency Call,Extinguished
+FA-0092,2024-07-19 04:30,Anakapalli,Narsipatnam,Market,Cigarette/Smoking,Moderate,17,102,0,0,58174,1,5,100,Clear,Emergency Call,Extinguished
+FA-0093,2024-07-25 23:17,East Godavari,Mandapeta,Warehouse,Electrical Short Circuit,Moderate,21,22,0,0,88854,1,3,45,Windy,Emergency Call,Extinguished
+FA-0094,2024-07-26 16:51,Krishna,Gudivada,Residential Building,Industrial Equipment Failure,Low,3,67,0,0,37022,4,20,15,Humid,Public Report,Extinguished
+FA-0095,2024-07-26 18:44,Krishna,Machilipatnam,Residential Building,Unknown,Moderate,17,76,0,0,21028,2,8,13,Hot and Dry,Emergency Call,Extinguished
+FA-0096,2024-07-31 16:05,Visakhapatnam,Anakapalle,Commercial Shop,Electrical Short Circuit,High,14,125,2,0,44339,1,4,98,Windy,Automatic Alarm,Extinguished
+FA-0097,2024-08-05 02:39,East Godavari,Kakinada,Residential Building,Electrical Short Circuit,Low,17,33,0,0,20175,1,5,59,Windy,Public Report,Spread to Adjacent Property
+FA-0098,2024-08-05 11:27,Kakinada,Kakinada,Residential Building,Cooking Accident,Low,20,21,0,0,28685,2,8,11,Humid,Automatic Alarm,Extinguished
+FA-0099,2024-08-12 03:32,Kakinada,Pithapuram,Vehicle,Cooking Accident,Critical,3,85,1,0,583942,6,18,48,Clear,Emergency Call,Contained
+FA-0100,2024-08-14 07:14,Guntur,Mangalagiri,Residential Building,LPG Leak,High,15,179,0,0,70320,3,15,14,Rainy,Automatic Alarm,Extinguished
+FA-0101,2024-08-17 17:19,East Godavari,Rajamahendravaram,Residential Building,LPG Leak,High,16,11,0,0,364581,2,6,64,Windy,Emergency Call,Extinguished
+FA-0102,2024-08-22 03:15,Guntur,Guntur,Vehicle,Industrial Equipment Failure,High,20,143,0,0,349291,3,12,72,Humid,Emergency Call,Extinguished
+FA-0103,2024-08-23 10:03,Prakasam,Kandukur,Agricultural Land,Cooking Accident,Moderate,13,8,1,0,165632,2,6,46,Rainy,Emergency Call,Extinguished
+FA-0104,2024-08-23 23:55,Srikakulam,Tekkali,Warehouse,Open Burning,Moderate,19,49,0,0,41101,3,15,24,Rainy,Police Referral,Extinguished
+FA-0105,2024-08-27 16:53,Krishna,Gudivada,Residential Building,Electrical Short Circuit,Moderate,15,96,0,0,80682,4,20,49,Rainy,Public Report,Contained
+FA-0106,2024-08-28 14:11,Guntur,Guntur,Commercial Shop,Open Burning,Moderate,19,44,0,0,87282,3,9,35,Humid,Emergency Call,Contained
+FA-0107,2024-09-04 11:41,Prakasam,Kandukur,Warehouse,Industrial Equipment Failure,High,10,23,0,0,980852,2,10,223,Clear,Emergency Call,Contained
+FA-0108,2024-09-06 14:33,Krishna,Gudivada,Residential Building,Chemical Reaction,Moderate,26,24,0,0,72328,1,5,10,Rainy,Fire Watch,Extinguished
+FA-0109,2024-09-13 09:25,Guntur,Sattenapalle,Residential Building,Cooking Accident,Critical,16,133,0,0,168547,3,9,96,Rainy,Emergency Call,Contained
+FA-0110,2024-09-13 17:49,Anakapalli,Anakapalli,Residential Building,Lightning,High,16,33,1,0,90050,1,4,147,Rainy,Public Report,Extinguished
+FA-0111,2024-09-20 23:12,East Godavari,Mandapeta,Vehicle,Unknown,High,5,59,0,0,195974,4,12,67,Clear,Emergency Call,Contained
+FA-0112,2024-10-04 09:34,Guntur,Tenali,Residential Building,Electrical Short Circuit,Moderate,13,20,2,0,147070,1,5,44,Hot and Dry,Public Report,Extinguished
+FA-0113,2024-10-14 23:18,Kakinada,Kakinada,Commercial Shop,Vehicle Mechanical Fault,Low,12,64,0,0,25836,2,8,63,Clear,Automatic Alarm,Extinguished
+FA-0114,2024-10-17 21:15,Krishna,Gudivada,Residential Building,Electrical Short Circuit,Moderate,12,18,0,0,114888,2,6,18,Hot and Dry,Fire Watch,Extinguished
+FA-0115,2024-10-19 01:09,Prakasam,Chirala,Agricultural Land,Cigarette/Smoking,High,6,53,2,0,80963,4,12,58,Clear,Emergency Call,Contained
+FA-0116,2024-10-24 22:54,Guntur,Mangalagiri,Commercial Shop,Unknown,Moderate,20,30,0,0,94992,2,10,58,Clear,Emergency Call,Extinguished
+FA-0117,2024-10-25 22:28,Visakhapatnam,Bheemunipatnam,Commercial Shop,Vehicle Mechanical Fault,Low,16,21,0,0,22180,3,12,11,Hot and Dry,Automatic Alarm,Spread to Adjacent Property
+FA-0118,2024-10-29 05:44,Anakapalli,Yelamanchili,Residential Building,Vehicle Mechanical Fault,High,14,48,0,1,401850,4,16,113,Clear,Emergency Call,Extinguished
+FA-0119,2024-10-29 08:23,East Godavari,Kakinada,Vehicle,LPG Leak,Critical,4,262,0,0,491448,5,25,156,Hot and Dry,Emergency Call,Extinguished
+FA-0120,2024-10-30 12:56,Guntur,Guntur,Commercial Shop,Industrial Equipment Failure,Low,6,23,0,0,215590,1,5,27,Hot and Dry,Emergency Call,Extinguished
+FA-0121,2024-11-04 15:27,Kakinada,Tuni,Residential Building,Electrical Short Circuit,Moderate,16,83,0,0,69948,2,6,331,Windy,Fire Watch,Extinguished
+FA-0122,2024-11-05 06:26,East Godavari,Rajamahendravaram,Commercial Shop,Chemical Reaction,Moderate,7,98,0,0,328434,2,8,51,Hot and Dry,Fire Watch,Extinguished
+FA-0123,2024-11-08 08:42,Guntur,Sattenapalle,Commercial Shop,Open Burning,Moderate,20,26,1,0,57570,1,4,27,Hot and Dry,Automatic Alarm,Extinguished
+FA-0124,2024-11-08 17:26,NTR,Vijayawada,Commercial Shop,Electrical Short Circuit,Low,3,8,0,0,157878,2,10,30,Rainy,Emergency Call,Extinguished
+FA-0125,2024-11-11 10:13,Kakinada,Tuni,Educational Institution,Electrical Short Circuit,Moderate,16,34,0,0,28667,1,3,45,Windy,Emergency Call,Extinguished
+FA-0126,2024-11-12 08:42,East Godavari,Amalapuram,Residential Building,Open Burning,Low,15,42,0,0,100523,1,3,33,Humid,Public Report,Extinguished
+FA-0127,2024-11-13 05:32,East Godavari,Rajamahendravaram,Agricultural Land,Chemical Reaction,High,9,87,0,0,73221,5,25,66,Clear,Fire Watch,Extinguished
+FA-0128,2024-11-14 19:17,Anakapalli,Yelamanchili,Residential Building,Electrical Short Circuit,Moderate,18,8,0,0,155585,1,4,69,Hot and Dry,Police Referral,Extinguished
+FA-0129,2024-11-19 04:48,Visakhapatnam,Anakapalle,Residential Building,Cooking Accident,Low,13,17,0,0,31336,2,6,56,Windy,Emergency Call,Extinguished
+FA-0130,2024-11-20 19:18,Visakhapatnam,Bheemunipatnam,Educational Institution,Electrical Short Circuit,Moderate,14,44,0,0,558179,1,4,49,Clear,Emergency Call,Reignited
+FA-0131,2024-11-23 05:15,Srikakulam,Amadalavalasa,Commercial Shop,Open Burning,High,12,64,0,0,270025,6,24,44,Clear,Automatic Alarm,Extinguished
+FA-0132,2024-11-24 00:48,NTR,Vijayawada,Agricultural Land,Cooking Accident,Moderate,11,31,0,0,36415,5,25,29,Clear,Police Referral,Extinguished
+FA-0133,2024-11-24 05:33,Srikakulam,Srikakulam,Warehouse,Cooking Accident,Critical,9,41,1,0,378088,4,20,136,Humid,Fire Watch,Extinguished
+FA-0134,2024-11-27 03:19,Anakapalli,Yelamanchili,Electrical Substation,Cigarette/Smoking,Moderate,4,67,0,0,62953,3,12,81,Windy,Police Referral,Spread to Adjacent Property
+FA-0135,2024-12-04 15:55,Anakapalli,Anakapalli,Agricultural Land,Electrical Short Circuit,High,4,125,0,1,64444,2,10,31,Humid,Emergency Call,Contained
+FA-0136,2024-12-10 23:49,Anakapalli,Yelamanchili,Industrial Unit,Electrical Short Circuit,High,14,295,0,0,209190,3,12,73,Windy,Emergency Call,Extinguished
+FA-0137,2024-12-12 23:21,Krishna,Machilipatnam,Vehicle,Electrical Short Circuit,Moderate,7,35,1,0,44849,1,4,36,Clear,Emergency Call,Contained
+FA-0138,2024-12-14 09:07,Vizianagaram,Vizianagaram,Vehicle,Cigarette/Smoking,Low,12,34,0,0,34272,4,20,71,Clear,Emergency Call,Extinguished
+FA-0139,2024-12-15 22:33,Kakinada,Samalkot,Commercial Shop,Cigarette/Smoking,High,15,29,0,0,357912,5,20,63,Windy,Public Report,Spread to Adjacent Property
+FA-0140,2024-12-22 22:51,Vizianagaram,Vizianagaram,Residential Building,Electrical Short Circuit,Critical,16,159,2,0,92863,7,35,142,Rainy,Emergency Call,Extinguished
+FA-0141,2024-12-27 19:51,Vizianagaram,Bobbili,Market,Electrical Short Circuit,Low,12,13,0,0,47445,1,5,14,Hot and Dry,Emergency Call,Contained
+FA-0142,2024-12-28 14:50,Guntur,Tenali,Vehicle,Electrical Short Circuit,High,22,108,1,0,291452,6,30,27,Clear,Emergency Call,Spread to Adjacent Property
+FA-0143,2024-12-28 21:01,Prakasam,Kandukur,Commercial Shop,Lightning,Low,21,26,0,0,47833,2,8,24,Hot and Dry,Public Report,Extinguished
+FA-0144,2025-01-02 04:28,Krishna,Vijayawada,Residential Building,LPG Leak,Moderate,12,36,0,0,56022,1,5,27,Rainy,Public Report,Contained
+FA-0145,2025-01-02 05:21,Krishna,Vijayawada,Industrial Unit,Cooking Accident,High,14,219,0,0,165469,1,3,19,Humid,Automatic Alarm,Extinguished
+FA-0146,2025-01-03 07:17,NTR,Vijayawada,Restaurant,Electrical Short Circuit,Moderate,13,9,0,0,53017,3,15,35,Rainy,Emergency Call,Extinguished
+FA-0147,2025-01-05 15:03,Srikakulam,Palasa,Vehicle,Open Burning,Moderate,10,20,1,0,51349,3,15,46,Hot and Dry,Emergency Call,Extinguished
+FA-0148,2025-01-10 16:18,Visakhapatnam,Gajuwaka,Residential Building,Electrical Short Circuit,Moderate,6,45,0,0,104381,3,15,21,Clear,Emergency Call,Contained
+FA-0149,2025-01-13 15:39,Guntur,Mangalagiri,Industrial Unit,LPG Leak,Moderate,10,32,1,0,242216,2,8,69,Humid,Emergency Call,Extinguished
+FA-0150,2025-01-14 19:13,East Godavari,Rajamahendravaram,Industrial Unit,Industrial Equipment Failure,High,12,69,1,0,153826,5,25,33,Clear,Automatic Alarm,Extinguished
+FA-0151,2025-01-16 20:32,NTR,Nandigama,Vehicle,Open Burning,Moderate,17,8,0,0,73024,4,12,9,Rainy,Fire Watch,Extinguished
+FA-0152,2025-01-18 02:41,Kakinada,Samalkot,Warehouse,Unknown,Critical,15,35,1,0,237103,4,16,44,Windy,Emergency Call,Extinguished
+FA-0153,2025-01-18 10:57,Vizianagaram,Nellimarla,Residential Building,Electrical Short Circuit,High,14,58,1,0,78453,4,20,99,Clear,Emergency Call,Extinguished
+FA-0154,2025-01-20 19:34,East Godavari,Kakinada,Vehicle,Industrial Equipment Failure,Moderate,4,13,1,0,58879,2,6,190,Hot and Dry,Public Report,Extinguished
+FA-0155,2025-01-21 04:46,Prakasam,Chirala,Industrial Unit,Lightning,Low,22,8,0,0,32223,1,3,22,Clear,Emergency Call,Extinguished
+FA-0156,2025-01-26 07:54,Prakasam,Ongole,Residential Building,Industrial Equipment Failure,Moderate,10,12,0,0,19293,7,35,39,Rainy,Emergency Call,Extinguished
+FA-0157,2025-01-28 00:39,Prakasam,Kandukur,Commercial Shop,Electrical Short Circuit,Moderate,6,28,0,0,34882,3,9,12,Hot and Dry,Emergency Call,Extinguished
+FA-0158,2025-02-06 01:17,Prakasam,Chirala,Agricultural Land,Electrical Short Circuit,Low,15,28,0,0,16500,1,5,26,Clear,Public Report,Extinguished
+FA-0159,2025-02-08 00:07,Guntur,Tenali,Industrial Unit,Electrical Short Circuit,Low,20,59,0,0,31347,1,3,8,Humid,Emergency Call,Extinguished
+FA-0160,2025-02-08 05:54,Srikakulam,Tekkali,Residential Building,Open Burning,High,7,80,1,0,93788,3,12,138,Clear,Police Referral,Extinguished
+FA-0161,2025-02-08 08:54,Visakhapatnam,Anakapalle,Warehouse,Electrical Short Circuit,Moderate,24,8,0,0,49178,3,12,59,Clear,Emergency Call,Extinguished
+FA-0162,2025-02-08 20:19,Visakhapatnam,Bheemunipatnam,Commercial Shop,Chemical Reaction,High,4,19,1,0,323088,4,12,29,Rainy,Public Report,Contained
+FA-0163,2025-02-09 11:41,East Godavari,Kakinada,Residential Building,Open Burning,High,11,12,1,1,187888,3,9,37,Windy,Automatic Alarm,Extinguished
+FA-0164,2025-02-11 00:51,Prakasam,Markapur,Agricultural Land,Open Burning,Moderate,18,26,0,0,168477,1,4,35,Rainy,Emergency Call,Extinguished
+FA-0165,2025-02-14 06:24,Krishna,Gudivada,Agricultural Land,LPG Leak,Moderate,19,26,1,0,166415,2,8,35,Humid,Emergency Call,Extinguished
+FA-0166,2025-02-15 14:52,Visakhapatnam,Bheemunipatnam,Market,Chemical Reaction,Low,15,38,0,0,41659,1,4,12,Clear,Public Report,Contained
+FA-0167,2025-02-17 00:38,Prakasam,Chirala,Restaurant,LPG Leak,High,17,88,0,0,149399,1,4,88,Rainy,Emergency Call,Spread to Adjacent Property
+FA-0168,2025-02-18 07:28,Visakhapatnam,Bheemunipatnam,Residential Building,Industrial Equipment Failure,High,14,88,0,0,76945,2,8,35,Humid,Emergency Call,Spread to Adjacent Property
+FA-0169,2025-02-19 12:35,Kakinada,Tuni,Residential Building,Cooking Accident,High,14,88,1,0,303807,2,6,27,Rainy,Emergency Call,Contained
+FA-0170,2025-02-20 02:06,Anakapalli,Narsipatnam,Market,Cooking Accident,Low,19,8,0,0,11444,1,3,20,Windy,Emergency Call,Extinguished
+FA-0171,2025-02-23 14:51,Vizianagaram,Nellimarla,Commercial Shop,Lightning,Moderate,4,66,1,0,231542,3,15,9,Humid,Emergency Call,Extinguished
+FA-0172,2025-02-25 22:51,Visakhapatnam,Anakapalle,Residential Building,Cigarette/Smoking,High,18,37,1,0,130266,3,12,147,Humid,Police Referral,Extinguished
+FA-0173,2025-02-28 01:34,Guntur,Mangalagiri,Market,Electrical Short Circuit,Low,10,8,0,0,64794,1,3,9,Clear,Emergency Call,Extinguished
+FA-0174,2025-03-02 08:47,Krishna,Machilipatnam,Industrial Unit,Industrial Equipment Failure,Low,9,8,0,0,20824,1,5,10,Rainy,Emergency Call,Extinguished
+FA-0175,2025-03-03 03:47,Vizianagaram,Bobbili,Residential Building,Electrical Short Circuit,Low,18,8,0,0,106184,2,6,7,Clear,Emergency Call,Extinguished
+FA-0176,2025-03-05 11:07,Srikakulam,Tekkali,Commercial Shop,Cooking Accident,Low,14,24,0,0,54048,2,10,9,Clear,Emergency Call,Extinguished
+FA-0177,2025-03-08 06:10,Anakapalli,Anakapalli,Agricultural Land,Chemical Reaction,Low,15,21,0,1,112304,1,5,19,Hot and Dry,Emergency Call,Extinguished
+FA-0178,2025-03-10 17:56,Kakinada,Samalkot,Commercial Shop,Cooking Accident,Low,14,29,0,0,47082,1,5,14,Hot and Dry,Police Referral,Extinguished
+FA-0179,2025-03-10 23:25,Guntur,Mangalagiri,Agricultural Land,Cooking Accident,Critical,13,306,3,0,181072,4,16,53,Clear,Emergency Call,Contained
+FA-0180,2025-03-14 14:43,Visakhapatnam,Visakhapatnam,Residential Building,Chemical Reaction,Low,12,29,0,0,41537,3,9,6,Hot and Dry,Fire Watch,Reignited
+FA-0181,2025-03-22 14:02,Krishna,Machilipatnam,Electrical Substation,Cooking Accident,Moderate,3,28,0,0,30241,4,16,69,Humid,Police Referral,Extinguished
+FA-0182,2025-03-24 23:13,Kakinada,Pithapuram,Residential Building,Electrical Short Circuit,Moderate,17,18,0,0,38871,2,8,31,Humid,Public Report,Extinguished
+FA-0183,2025-04-03 06:13,Srikakulam,Tekkali,Warehouse,Unknown,High,18,56,0,0,194457,4,16,44,Clear,Public Report,Extinguished
+FA-0184,2025-04-06 02:15,East Godavari,Amalapuram,Vehicle,Open Burning,Critical,15,161,1,0,1017332,4,20,144,Clear,Emergency Call,Extinguished
+FA-0185,2025-04-12 12:29,Kakinada,Kakinada,Industrial Unit,Vehicle Mechanical Fault,Low,5,25,0,0,7654,2,6,51,Windy,Automatic Alarm,Extinguished
+FA-0186,2025-04-16 21:24,East Godavari,Kakinada,Market,Cooking Accident,Low,10,19,0,0,17415,4,20,54,Windy,Emergency Call,Extinguished
+FA-0187,2025-04-18 02:36,Prakasam,Markapur,Commercial Shop,Electrical Short Circuit,Moderate,12,43,0,0,104159,2,6,21,Hot and Dry,Emergency Call,Extinguished
+FA-0188,2025-04-21 15:11,Kakinada,Tuni,Agricultural Land,Cooking Accident,Moderate,20,22,1,0,166472,1,4,24,Hot and Dry,Emergency Call,Extinguished
+FA-0189,2025-04-22 02:01,Anakapalli,Chodavaram,Commercial Shop,LPG Leak,Low,11,22,0,0,131374,3,15,39,Hot and Dry,Police Referral,Spread to Adjacent Property
+FA-0190,2025-04-22 05:19,East Godavari,Rajamahendravaram,Residential Building,Electrical Short Circuit,High,14,18,0,0,339292,2,10,40,Rainy,Emergency Call,Extinguished
+FA-0191,2025-04-25 21:27,Visakhapatnam,Anakapalle,Residential Building,Electrical Short Circuit,Low,12,13,0,0,69699,3,12,11,Clear,Police Referral,Extinguished
+FA-0192,2025-04-30 03:26,Krishna,Gudivada,Commercial Shop,Cooking Accident,Low,20,9,0,0,81700,3,9,11,Windy,Emergency Call,Contained
+FA-0193,2025-05-05 02:59,Srikakulam,Palasa,Industrial Unit,Cooking Accident,Moderate,10,93,1,0,53166,2,10,33,Hot and Dry,Police Referral,Extinguished
+FA-0194,2025-05-09 17:27,Krishna,Machilipatnam,Residential Building,Electrical Short Circuit,Low,11,16,0,0,106449,3,9,9,Clear,Emergency Call,Spread to Adjacent Property
+FA-0195,2025-05-11 10:12,Prakasam,Markapur,Electrical Substation,Cooking Accident,Low,3,25,1,0,39428,1,5,50,Humid,Emergency Call,Extinguished
+FA-0196,2025-05-13 01:42,Guntur,Mangalagiri,Industrial Unit,Industrial Equipment Failure,High,15,98,0,0,77069,4,12,233,Clear,Automatic Alarm,Extinguished
+FA-0197,2025-05-15 03:24,Prakasam,Kandukur,Commercial Shop,Open Burning,Low,19,82,0,0,131348,1,3,14,Rainy,Emergency Call,Extinguished
+FA-0198,2025-05-20 17:21,Prakasam,Markapur,Industrial Unit,Cooking Accident,Moderate,13,57,0,0,214801,3,12,54,Clear,Emergency Call,Extinguished
+FA-0199,2025-05-21 06:49,Prakasam,Kandukur,Commercial Shop,Electrical Short Circuit,High,10,35,0,0,654512,2,6,33,Humid,Emergency Call,Extinguished
+FA-0200,2025-05-24 16:17,NTR,Jaggayyapeta,Residential Building,Electrical Short Circuit,Low,9,10,0,0,23004,1,5,10,Clear,Emergency Call,Extinguished
+FA-0201,2025-05-30 05:33,Kakinada,Tuni,Market,Electrical Short Circuit,Moderate,27,28,0,0,54322,2,6,72,Windy,Emergency Call,Spread to Adjacent Property
+FA-0202,2025-06-02 00:32,Guntur,Sattenapalle,Agricultural Land,Unknown,High,9,132,2,0,132251,5,20,58,Windy,Police Referral,Extinguished
+FA-0203,2025-06-02 05:54,Kakinada,Samalkot,Residential Building,Electrical Short Circuit,High,10,46,0,0,164638,4,20,45,Rainy,Emergency Call,Extinguished
+FA-0204,2025-06-07 10:10,Krishna,Gudivada,Residential Building,Unknown,Low,21,26,0,0,74262,1,3,22,Rainy,Emergency Call,Extinguished
+FA-0205,2025-06-09 16:51,Srikakulam,Tekkali,Residential Building,Cigarette/Smoking,Low,12,16,0,0,108858,1,5,12,Clear,Automatic Alarm,Extinguished
+FA-0206,2025-06-13 18:24,Anakapalli,Yelamanchili,Residential Building,Open Burning,High,14,190,0,1,46638,3,9,68,Clear,Public Report,Extinguished
+FA-0207,2025-06-15 07:48,NTR,Vijayawada,Vehicle,LPG Leak,High,11,17,0,0,92181,6,30,137,Clear,Emergency Call,Extinguished
+FA-0208,2025-06-16 08:49,Guntur,Tenali,Warehouse,Cooking Accident,Low,15,18,0,0,32562,1,3,11,Hot and Dry,Police Referral,Extinguished
+FA-0209,2025-06-16 12:45,Guntur,Sattenapalle,Residential Building,LPG Leak,Critical,9,28,0,0,66448,1,5,45,Humid,Emergency Call,Extinguished
+FA-0210,2025-06-17 21:37,Srikakulam,Srikakulam,Residential Building,Electrical Short Circuit,High,12,72,0,0,201655,3,12,46,Clear,Emergency Call,Spread to Adjacent Property
+FA-0211,2025-06-18 02:06,Prakasam,Chirala,Warehouse,Electrical Short Circuit,Low,15,52,0,0,421389,2,6,43,Clear,Fire Watch,Contained
+FA-0212,2025-06-18 14:13,Kakinada,Samalkot,Residential Building,Electrical Short Circuit,Moderate,12,28,0,0,114429,2,8,41,Clear,Emergency Call,Extinguished
+FA-0213,2025-06-18 15:53,Visakhapatnam,Gajuwaka,Residential Building,Electrical Short Circuit,Critical,16,115,0,0,118690,9,36,40,Hot and Dry,Public Report,Spread to Adjacent Property
+FA-0214,2025-06-24 19:04,Prakasam,Ongole,Electrical Substation,Electrical Short Circuit,Moderate,11,40,0,0,36074,1,3,24,Clear,Emergency Call,Contained
+FA-0215,2025-06-25 06:08,Srikakulam,Amadalavalasa,Vehicle,Chemical Reaction,Moderate,22,48,0,0,121343,1,3,20,Windy,Emergency Call,Spread to Adjacent Property
+FA-0216,2025-06-29 09:22,Srikakulam,Palasa,Agricultural Land,Cooking Accident,Moderate,9,52,1,0,30013,1,5,36,Rainy,Police Referral,Extinguished
+FA-0217,2025-07-01 06:50,NTR,Vijayawada,Residential Building,Open Burning,Moderate,20,20,1,0,178528,1,4,30,Rainy,Automatic Alarm,Contained
+FA-0218,2025-07-01 19:44,Anakapalli,Anakapalli,Warehouse,Vehicle Mechanical Fault,High,10,90,0,0,45036,1,5,78,Rainy,Emergency Call,Extinguished
+FA-0219,2025-07-08 05:54,East Godavari,Rajamahendravaram,Agricultural Land,Electrical Short Circuit,High,14,69,0,0,86697,3,9,40,Hot and Dry,Public Report,Reignited
+FA-0220,2025-07-14 09:25,Kakinada,Samalkot,Electrical Substation,Electrical Short Circuit,Critical,12,17,0,0,185964,3,15,117,Humid,Emergency Call,Extinguished
+FA-0221,2025-07-15 23:32,Kakinada,Tuni,Residential Building,Cooking Accident,High,13,77,0,0,55614,3,9,27,Windy,Emergency Call,Contained
+FA-0222,2025-07-16 05:47,Prakasam,Kandukur,Market,LPG Leak,Moderate,22,72,0,0,108019,4,12,9,Humid,Public Report,Contained
+FA-0223,2025-07-17 13:39,Srikakulam,Amadalavalasa,Commercial Shop,Unknown,Moderate,13,32,0,0,29990,6,18,25,Hot and Dry,Emergency Call,Contained
+FA-0224,2025-07-18 23:25,Kakinada,Kakinada,Commercial Shop,LPG Leak,Moderate,9,44,0,0,202693,3,9,40,Rainy,Police Referral,Extinguished
+FA-0225,2025-07-19 07:48,NTR,Jaggayyapeta,Commercial Shop,Cooking Accident,Moderate,7,26,1,0,44733,2,8,19,Clear,Emergency Call,Contained
+FA-0226,2025-07-19 16:23,East Godavari,Kakinada,Industrial Unit,Cooking Accident,Low,15,8,0,0,63823,1,4,4,Hot and Dry,Fire Watch,Spread to Adjacent Property
+FA-0227,2025-07-20 23:35,NTR,Vijayawada,Residential Building,Unknown,Low,11,11,0,0,104730,2,6,25,Windy,Emergency Call,Extinguished
+FA-0228,2025-07-22 18:30,Guntur,Tenali,Commercial Shop,Cigarette/Smoking,Moderate,3,14,0,0,82024,2,8,22,Clear,Emergency Call,Extinguished
+FA-0229,2025-07-28 10:54,NTR,Tiruvuru,Vehicle,Open Burning,Moderate,10,39,0,0,102791,1,5,57,Humid,Automatic Alarm,Extinguished
+FA-0230,2025-07-28 11:12,Prakasam,Kandukur,Agricultural Land,Electrical Short Circuit,Moderate,17,63,0,0,59099,1,3,50,Hot and Dry,Emergency Call,Extinguished
+FA-0231,2025-07-30 01:46,Vizianagaram,Bobbili,Commercial Shop,Open Burning,Critical,18,61,2,1,208036,5,15,126,Humid,Police Referral,Extinguished
+FA-0232,2025-08-02 22:32,Vizianagaram,Vizianagaram,Warehouse,Unknown,Moderate,8,39,0,0,93345,2,6,45,Hot and Dry,Emergency Call,Extinguished
+FA-0233,2025-08-03 04:01,Guntur,Sattenapalle,Residential Building,Industrial Equipment Failure,High,3,91,0,1,65593,3,15,36,Clear,Emergency Call,Contained
+FA-0234,2025-08-03 08:52,Kakinada,Pithapuram,Commercial Shop,Unknown,Moderate,17,160,0,0,45822,1,5,30,Humid,Public Report,Extinguished
+FA-0235,2025-08-03 17:36,Krishna,Vijayawada,Residential Building,Electrical Short Circuit,High,11,128,2,0,100861,3,9,296,Hot and Dry,Fire Watch,Extinguished
+FA-0236,2025-08-03 22:27,Prakasam,Ongole,Commercial Shop,Electrical Short Circuit,High,18,91,1,0,361261,8,24,38,Humid,Emergency Call,Extinguished
+FA-0237,2025-08-05 13:39,Kakinada,Pithapuram,Warehouse,Cooking Accident,High,4,87,0,0,154154,4,20,56,Rainy,Emergency Call,Extinguished
+FA-0238,2025-08-10 03:11,Visakhapatnam,Anakapalle,Market,Cooking Accident,High,15,10,0,0,252701,2,8,132,Humid,Emergency Call,Extinguished
+FA-0239,2025-08-12 01:17,Prakasam,Ongole,Commercial Shop,Unknown,Low,7,18,0,0,51002,5,15,9,Clear,Emergency Call,Extinguished
+FA-0240,2025-08-22 00:09,Prakasam,Ongole,Commercial Shop,Cooking Accident,Low,14,13,0,0,40906,4,16,13,Hot and Dry,Emergency Call,Extinguished
+FA-0241,2025-08-28 11:35,East Godavari,Mandapeta,Residential Building,Electrical Short Circuit,Moderate,26,104,1,0,111153,1,3,20,Clear,Emergency Call,Extinguished
+FA-0242,2025-09-06 17:04,Srikakulam,Amadalavalasa,Warehouse,Cooking Accident,High,11,110,0,0,168188,1,5,22,Humid,Police Referral,Extinguished
+FA-0243,2025-09-07 19:40,Srikakulam,Palasa,Residential Building,Electrical Short Circuit,High,16,14,0,0,19991,1,5,76,Humid,Public Report,Contained
+FA-0244,2025-09-08 10:02,Prakasam,Ongole,Commercial Shop,Industrial Equipment Failure,Moderate,11,47,0,0,130975,1,3,93,Rainy,Emergency Call,Contained
+FA-0245,2025-09-09 10:21,Prakasam,Ongole,Residential Building,LPG Leak,High,13,71,2,0,440822,1,5,32,Hot and Dry,Emergency Call,Extinguished
+FA-0246,2025-09-11 14:29,Anakapalli,Yelamanchili,Warehouse,LPG Leak,Low,8,44,0,0,83447,4,12,21,Clear,Police Referral,Extinguished
+FA-0247,2025-09-11 14:50,East Godavari,Kakinada,Industrial Unit,Electrical Short Circuit,Moderate,10,39,0,0,47205,1,3,47,Humid,Emergency Call,Extinguished
+FA-0248,2025-09-12 08:18,Anakapalli,Chodavaram,Residential Building,Lightning,Low,17,8,0,0,79998,2,6,58,Humid,Emergency Call,Extinguished
+FA-0249,2025-09-12 16:58,Prakasam,Markapur,Residential Building,Open Burning,Low,12,18,0,0,41096,1,3,42,Hot and Dry,Public Report,Extinguished
+FA-0250,2025-09-13 22:25,Kakinada,Tuni,Residential Building,Industrial Equipment Failure,Low,9,18,1,0,17079,2,6,70,Hot and Dry,Emergency Call,Extinguished
+FA-0251,2025-09-14 05:44,Kakinada,Kakinada,Commercial Shop,Electrical Short Circuit,Moderate,11,29,0,0,18240,1,3,33,Rainy,Emergency Call,Reignited
+FA-0252,2025-09-16 20:27,East Godavari,Kakinada,Industrial Unit,Cooking Accident,High,6,20,1,0,232724,2,10,12,Clear,Automatic Alarm,Extinguished
+FA-0253,2025-09-17 07:11,Visakhapatnam,Anakapalle,Residential Building,Electrical Short Circuit,Low,17,29,0,1,17620,1,4,30,Hot and Dry,Emergency Call,Extinguished
+FA-0254,2025-09-19 04:48,Vizianagaram,Vizianagaram,Vehicle,Electrical Short Circuit,High,12,51,1,0,168477,2,8,111,Clear,Emergency Call,Extinguished
+FA-0255,2025-09-19 18:41,East Godavari,Amalapuram,Warehouse,Cooking Accident,High,4,84,3,0,152077,5,25,116,Clear,Emergency Call,Contained
+FA-0256,2025-09-22 19:44,Vizianagaram,Gajapathinagaram,Commercial Shop,Vehicle Mechanical Fault,High,16,42,0,0,242672,3,15,306,Humid,Emergency Call,Contained
+FA-0257,2025-09-24 21:56,Visakhapatnam,Anakapalle,Warehouse,Open Burning,Low,10,65,1,0,91331,1,3,52,Clear,Emergency Call,Spread to Adjacent Property
+FA-0258,2025-09-28 05:07,Krishna,Gudivada,Commercial Shop,Industrial Equipment Failure,Moderate,15,61,1,0,106853,3,15,15,Clear,Public Report,Extinguished
+FA-0259,2025-09-29 21:44,Visakhapatnam,Gajuwaka,Residential Building,Electrical Short Circuit,Moderate,6,112,0,0,84915,1,5,28,Clear,Emergency Call,Extinguished
+FA-0260,2025-09-29 22:31,Visakhapatnam,Bheemunipatnam,Industrial Unit,Industrial Equipment Failure,Low,10,8,0,0,49778,1,5,23,Humid,Public Report,Extinguished
+FA-0261,2025-09-30 13:35,Kakinada,Kakinada,Residential Building,Cooking Accident,Moderate,13,22,1,0,91088,5,15,48,Humid,Public Report,Extinguished
+FA-0262,2025-10-02 12:31,Visakhapatnam,Bheemunipatnam,Residential Building,Cooking Accident,Moderate,7,32,0,0,79255,2,10,9,Clear,Emergency Call,Extinguished
+FA-0263,2025-10-05 19:00,Anakapalli,Anakapalli,Residential Building,Open Burning,Low,6,33,0,0,18974,1,5,35,Hot and Dry,Emergency Call,Extinguished
+FA-0264,2025-10-09 04:29,Vizianagaram,Vizianagaram,Residential Building,Electrical Short Circuit,Critical,10,337,0,0,248422,8,24,361,Humid,Automatic Alarm,Extinguished
+FA-0265,2025-10-11 10:46,Guntur,Mangalagiri,Agricultural Land,Industrial Equipment Failure,High,7,47,0,0,189689,1,5,45,Humid,Emergency Call,Spread to Adjacent Property
+FA-0266,2025-10-11 12:56,Vizianagaram,Bobbili,Residential Building,Open Burning,Moderate,14,35,0,0,20341,6,24,30,Rainy,Emergency Call,Extinguished
+FA-0267,2025-10-19 04:52,Srikakulam,Palasa,Industrial Unit,Cooking Accident,Low,19,16,1,0,50114,1,3,3,Clear,Public Report,Extinguished
+FA-0268,2025-10-20 17:31,Kakinada,Samalkot,Residential Building,Electrical Short Circuit,Critical,12,39,0,0,499110,3,12,139,Windy,Public Report,Extinguished
+FA-0269,2025-10-21 21:36,Kakinada,Kakinada,Residential Building,Chemical Reaction,High,8,8,1,0,429447,3,15,34,Rainy,Emergency Call,Extinguished
+FA-0270,2025-10-24 06:05,East Godavari,Amalapuram,Residential Building,Open Burning,Critical,13,59,0,0,195406,3,12,110,Rainy,Emergency Call,Extinguished
+FA-0271,2025-10-24 14:49,Visakhapatnam,Anakapalle,Residential Building,LPG Leak,Moderate,13,44,0,0,177433,2,8,81,Hot and Dry,Emergency Call,Extinguished
+FA-0272,2025-10-30 16:46,Visakhapatnam,Anakapalle,Electrical Substation,Electrical Short Circuit,Low,5,8,0,0,67148,1,5,41,Windy,Fire Watch,Extinguished
+FA-0273,2025-11-01 11:06,Srikakulam,Srikakulam,Vehicle,Industrial Equipment Failure,Low,22,15,0,0,19067,2,8,28,Clear,Fire Watch,Contained
+FA-0274,2025-11-01 22:48,East Godavari,Rajamahendravaram,Residential Building,Cooking Accident,Low,20,8,0,0,40488,4,20,45,Clear,Emergency Call,Spread to Adjacent Property
+FA-0275,2025-11-05 00:15,NTR,Vijayawada,Residential Building,LPG Leak,High,14,50,0,0,66340,1,5,66,Hot and Dry,Public Report,Extinguished
+FA-0276,2025-11-05 01:02,Vizianagaram,Nellimarla,Commercial Shop,Electrical Short Circuit,Low,11,8,0,0,76183,1,3,80,Humid,Automatic Alarm,Extinguished
+FA-0277,2025-11-11 10:37,Anakapalli,Yelamanchili,Electrical Substation,Electrical Short Circuit,Low,15,8,1,0,201032,1,5,22,Hot and Dry,Police Referral,Extinguished
+FA-0278,2025-11-14 05:37,Anakapalli,Yelamanchili,Educational Institution,Industrial Equipment Failure,Low,13,43,0,0,83450,3,9,39,Clear,Emergency Call,Extinguished
+FA-0279,2025-11-15 14:43,Krishna,Vijayawada,Industrial Unit,Electrical Short Circuit,Critical,12,29,0,1,107557,3,12,47,Hot and Dry,Emergency Call,Extinguished
+FA-0280,2025-11-16 02:43,Guntur,Mangalagiri,Agricultural Land,Electrical Short Circuit,High,19,8,0,0,54246,3,9,15,Hot and Dry,Police Referral,Extinguished
+FA-0281,2025-11-23 02:32,Prakasam,Kandukur,Residential Building,LPG Leak,High,14,161,2,0,159185,3,12,93,Clear,Fire Watch,Extinguished
+FA-0282,2025-11-25 06:18,NTR,Nandigama,Agricultural Land,Cigarette/Smoking,Moderate,21,63,0,0,115606,3,15,58,Windy,Emergency Call,Reignited
+FA-0283,2025-11-26 21:25,NTR,Tiruvuru,Educational Institution,Cooking Accident,High,18,120,1,0,201660,3,15,205,Clear,Public Report,Contained
+FA-0284,2025-11-28 14:31,NTR,Vijayawada,Industrial Unit,Open Burning,Moderate,9,26,0,0,56323,2,6,30,Windy,Emergency Call,Extinguished
+FA-0285,2025-11-28 18:40,Guntur,Guntur,Residential Building,Electrical Short Circuit,High,8,79,0,0,382831,4,20,17,Humid,Emergency Call,Extinguished
+FA-0286,2025-11-30 09:46,NTR,Nandigama,Residential Building,Electrical Short Circuit,Moderate,17,33,0,0,139657,5,15,17,Rainy,Emergency Call,Extinguished
+FA-0287,2025-12-01 02:08,Guntur,Guntur,Residential Building,Electrical Short Circuit,Low,7,16,0,0,55737,1,4,40,Humid,Emergency Call,Extinguished
+FA-0288,2025-12-02 05:29,Anakapalli,Chodavaram,Commercial Shop,Cigarette/Smoking,Moderate,12,47,1,0,600223,3,15,17,Hot and Dry,Automatic Alarm,Extinguished
+FA-0289,2025-12-11 05:55,Visakhapatnam,Gajuwaka,Industrial Unit,Cooking Accident,Low,14,11,0,0,92697,3,9,84,Hot and Dry,Public Report,Extinguished
+FA-0290,2025-12-11 11:26,Prakasam,Chirala,Residential Building,LPG Leak,Moderate,7,23,0,0,23993,2,6,126,Clear,Public Report,Extinguished
+FA-0291,2025-12-12 09:15,Vizianagaram,Bobbili,Industrial Unit,Electrical Short Circuit,Low,17,9,0,0,283635,2,8,49,Humid,Emergency Call,Extinguished
+FA-0292,2025-12-15 22:16,Vizianagaram,Nellimarla,Residential Building,Unknown,Low,19,27,0,0,25463,1,4,34,Clear,Emergency Call,Extinguished
+FA-0293,2025-12-18 23:18,Visakhapatnam,Anakapalle,Restaurant,Industrial Equipment Failure,Moderate,10,73,2,0,87868,2,8,20,Hot and Dry,Emergency Call,Extinguished
+FA-0294,2025-12-22 04:41,Guntur,Sattenapalle,Commercial Shop,Chemical Reaction,Moderate,20,33,0,0,929764,4,12,107,Windy,Automatic Alarm,Extinguished
+FA-0295,2025-12-22 16:20,Prakasam,Kandukur,Residential Building,Industrial Equipment Failure,Low,13,40,1,0,153258,2,10,30,Humid,Emergency Call,Extinguished
+FA-0296,2025-12-24 07:58,Prakasam,Chirala,Restaurant,LPG Leak,Moderate,14,27,0,0,84403,1,3,27,Windy,Police Referral,Extinguished
+FA-0297,2025-12-26 03:48,Prakasam,Kandukur,Commercial Shop,Electrical Short Circuit,Moderate,11,124,1,0,36257,1,4,28,Clear,Emergency Call,Extinguished
+FA-0298,2025-12-28 02:11,East Godavari,Amalapuram,Restaurant,Electrical Short Circuit,Low,19,25,0,0,55444,1,4,11,Rainy,Public Report,Contained
+FA-0299,2025-12-30 07:10,Prakasam,Ongole,Agricultural Land,LPG Leak,Critical,9,138,1,0,114182,1,4,80,Clear,Fire Watch,Extinguished
+FA-0300,2025-12-30 14:32,Kakinada,Samalkot,Residential Building,Industrial Equipment Failure,High,6,79,1,0,68530,3,12,30,Clear,Emergency Call,Extinguished
+Accident_ID,Accident_DateTime,District,City_Town,Road_Type,Accident_Type,Primary_Vehicle_Type,Vehicles_Involved,Probable_Cause,Severity,Speed_Limit_Kmph,Estimated_Vehicle_Speed_Kmph,Injured_Persons,Fatalities,Emergency_Response_Time_Min,Road_Clearance_Time_Min,Estimated_Property_Damage_INR,Road_Condition,Weather_Conditions,Lighting_Conditions,Helmet_Used,Seatbelt_Used,Reported_Through,Responding_Unit,Reported_Driver_Age
+RA-0001,2024-01-01 01:02,Prakasam,Ongole,Urban Road,Car Collision,Multiple Vehicles,2,Distracted Driving,Moderate,100,99,0,0,8,9,47105,Fair,Rainy,Daylight,Not Applicable,Not Applicable,Emergency Call,Police,31
+RA-0002,2024-01-02 14:59,Prakasam,Ongole,Major District Road,Collision - Two Wheeler and Car,Car,1,Signal Violation,Moderate,60,26,1,0,16,54,125508,Fair,Hot and Dry,Night - Unlit Road,Not Applicable,Yes,Police Patrol,108 Ambulance,59
+RA-0003,2024-01-04 18:32,East Godavari,Mandapeta,Rural Road,Multi-Vehicle Collision,Two Wheeler,1,Wrong-Side Driving,Minor,30,12,0,0,29,18,23549,Good,Hot and Dry,Night - Unlit Road,Yes,Not Applicable,Emergency Call,Police,61
+RA-0004,2024-01-07 06:27,Visakhapatnam,Anakapalle,State Highway,Collision - Two Wheeler and Heavy Vehicle,Auto Rickshaw,1,Unknown,Fatal,40,42,2,0,9,14,510223,Good,Clear,Night - Lit Road,Not Applicable,Not Applicable,Hospital Referral,Ambulance and Police,36
+RA-0005,2024-01-09 00:27,Guntur,Mangalagiri,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Auto Rickshaw,1,Over-Speeding,Moderate,60,60,0,0,29,28,102376,Good,Rainy,Night - Unlit Road,Not Applicable,Not Applicable,Emergency Call,Police,53
+RA-0006,2024-01-09 02:24,Anakapalli,Yelamanchili,National Highway,Collision - Two Wheeler and Car,Truck,4,Wrong-Side Driving,Severe,50,63,4,0,14,142,100779,Fair,Foggy,Night - Lit Road,Not Applicable,Not Applicable,Public Report,Ambulance and Police,36
+RA-0007,2024-01-09 12:10,Kakinada,Samalkot,State Highway,Pedestrian Collision,Auto Rickshaw,3,Poor Road Condition,Severe,40,59,2,0,13,41,82644,Fair,Overcast,Dawn,Not Applicable,Not Applicable,Public Report,Ambulance and Police,43
+RA-0008,2024-01-10 03:11,Prakasam,Markapur,State Highway,Collision - Two Wheeler and Car,Two Wheeler,2,Over-Speeding,Moderate,40,40,1,0,16,41,72830,Good,Overcast,Daylight,No,Not Applicable,Police Patrol,Highway Patrol,34
+RA-0009,2024-01-15 11:07,Prakasam,Markapur,National Highway,Multi-Vehicle Collision,Two Wheeler,1,Over-Speeding,Severe,50,50,0,0,12,73,135712,Fair,Overcast,Daylight,Yes,Not Applicable,Hospital Referral,Police,19
+RA-0010,2024-01-15 13:33,Anakapalli,Anakapalli,Urban Road,Vehicle Rollover,Two Wheeler,1,Drunk Driving,Moderate,30,34,2,0,19,35,50376,Poor,Clear,Daylight,Yes,Not Applicable,Highway Patrol,108 Ambulance,63
+RA-0011,2024-01-15 14:57,Kakinada,Kakinada,State Highway,Head-On Collision,Tractor,1,Over-Speeding,Minor,30,35,1,0,9,8,19988,Good,Clear,Night - Lit Road,Not Applicable,Not Applicable,Emergency Call,Highway Patrol,30
+RA-0012,2024-01-19 06:22,Krishna,Gudivada,Major District Road,Vehicle Rollover,Tractor,1,Poor Road Condition,Moderate,60,50,0,0,24,33,59804,Good,Rainy,Daylight,Not Applicable,Not Applicable,Public Report,Highway Patrol,37
+RA-0013,2024-01-20 07:41,NTR,Nandigama,Village Road,Head-On Collision,Car,2,Distracted Driving,Severe,50,41,0,0,20,46,51771,Under Repair,Clear,Daylight,Not Applicable,No,Emergency Call,Ambulance and Police,70
+RA-0014,2024-01-24 16:52,Kakinada,Pithapuram,State Highway,Pedestrian Collision,Multiple Vehicles,2,Poor Road Condition,Severe,80,85,0,0,15,133,114996,Good,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,75
+RA-0015,2024-01-26 00:00,Krishna,Vijayawada,Village Road,Hit and Run,Two Wheeler,1,Distracted Driving,Moderate,80,78,1,0,17,38,26196,Fair,Rainy,Daylight,Yes,Not Applicable,Public Report,Ambulance and Police,32
+RA-0016,2024-01-26 17:53,Guntur,Sattenapalle,State Highway,Collision - Two Wheeler and Heavy Vehicle,Auto Rickshaw,2,Over-Speeding,Moderate,60,76,1,0,13,55,18782,Good,Clear,Night - Unlit Road,Not Applicable,Not Applicable,Hospital Referral,Police,23
+RA-0017,2024-01-26 21:18,Kakinada,Pithapuram,National Highway,Collision - Two Wheeler and Heavy Vehicle,Truck,1,Bad Weather,Moderate,40,31,1,0,12,6,76764,Poor,Clear,Night - Lit Road,Not Applicable,Not Applicable,Emergency Call,Highway Patrol,60
+RA-0018,2024-02-01 05:10,Anakapalli,Chodavaram,State Highway,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,1,Bad Weather,Minor,60,35,0,0,23,23,54875,Good,Clear,Dawn,No,Not Applicable,Emergency Call,Police,26
+RA-0019,2024-02-04 04:48,Visakhapatnam,Anakapalle,State Highway,Collision - Two Wheeler and Car,Multiple Vehicles,5,Over-Speeding,Moderate,80,95,0,0,23,25,30821,Fair,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,Highway Patrol,25
+RA-0020,2024-02-05 04:08,Krishna,Machilipatnam,Urban Road,Collision - Two Wheeler and Car,Multiple Vehicles,4,Poor Road Condition,Moderate,30,10,0,0,17,10,92410,Fair,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,32
+RA-0021,2024-02-16 19:31,Prakasam,Kandukur,National Highway,Collision - Two Wheeler and Heavy Vehicle,Multiple Vehicles,2,Over-Speeding,Moderate,30,38,1,0,17,5,37620,Fair,Rainy,Daylight,Not Applicable,Not Applicable,Public Report,108 Ambulance,55
+RA-0022,2024-02-24 03:26,Vizianagaram,Gajapathinagaram,Urban Road,Vehicle Rollover,Two Wheeler,1,Drunk Driving,Severe,100,110,3,0,24,98,118707,Under Repair,Clear,Daylight,Yes,Not Applicable,Emergency Call,108 Ambulance,21
+RA-0023,2024-02-29 23:42,Vizianagaram,Vizianagaram,Rural Road,Car Collision,Bus,1,Unknown,Minor,30,10,2,0,9,10,23181,Fair,Clear,Dawn,Not Applicable,Not Applicable,Public Report,108 Ambulance,48
+RA-0024,2024-03-01 14:01,Srikakulam,Tekkali,Major District Road,Car Collision,Auto Rickshaw,1,Bad Weather,Minor,100,86,1,0,12,7,11429,Good,Foggy,Daylight,Not Applicable,Not Applicable,Emergency Call,Highway Patrol,24
+RA-0025,2024-03-02 07:21,Srikakulam,Amadalavalasa,Rural Road,Single Vehicle Crash,Car,1,Bad Weather,Minor,100,96,0,0,18,8,5845,Under Repair,Clear,Night - Unlit Road,Not Applicable,No,Hospital Referral,Ambulance and Police,41
+RA-0026,2024-03-04 17:34,Prakasam,Ongole,State Highway,Car Collision,Car,3,Unknown,Moderate,50,11,1,1,14,37,105186,Under Repair,Overcast,Daylight,Not Applicable,No,Emergency Call,108 Ambulance,42
+RA-0027,2024-03-09 05:47,Prakasam,Chirala,Urban Road,Single Vehicle Crash,Truck,1,Bad Weather,Minor,80,68,1,0,6,26,8937,Good,Foggy,Daylight,Not Applicable,Not Applicable,Police Patrol,108 Ambulance,31
+RA-0028,2024-03-10 03:58,Krishna,Machilipatnam,National Highway,Collision - Two Wheeler and Car,Two Wheeler,3,Distracted Driving,Severe,30,14,1,0,20,63,5931,Poor,Clear,Daylight,No,Not Applicable,Emergency Call,Ambulance and Police,45
+RA-0029,2024-03-11 02:12,Prakasam,Kandukur,Urban Road,Head-On Collision,Two Wheeler,1,Wrong-Side Driving,Moderate,80,76,0,0,15,27,31588,Good,Rainy,Daylight,Yes,Not Applicable,Public Report,108 Ambulance,23
+RA-0030,2024-03-12 15:48,Guntur,Tenali,Major District Road,Collision - Two Wheeler and Heavy Vehicle,Car,2,Wrong-Side Driving,Minor,30,30,0,0,20,17,16767,Good,Hot and Dry,Dawn,Not Applicable,No,Emergency Call,108 Ambulance,69
+RA-0031,2024-03-20 11:17,Visakhapatnam,Bheemunipatnam,National Highway,Collision - Two Wheeler and Heavy Vehicle,Truck,1,Over-Speeding,Moderate,80,80,0,0,18,39,25121,Fair,Clear,Daylight,Not Applicable,Not Applicable,Police Patrol,Ambulance and Police,34
+RA-0032,2024-03-21 23:04,Prakasam,Ongole,National Highway,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,4,Over-Speeding,Severe,100,76,1,0,19,213,181769,Fair,Clear,Night - Lit Road,Yes,Not Applicable,Public Report,Police,26
+RA-0033,2024-03-22 14:02,Kakinada,Samalkot,State Highway,Single Vehicle Crash,Two Wheeler,1,Poor Road Condition,Minor,80,58,1,0,18,6,12499,Fair,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,69
+RA-0034,2024-03-26 02:28,Kakinada,Kakinada,Urban Road,Multi-Vehicle Collision,Car,2,Over-Speeding,Minor,80,106,0,0,8,10,5335,Fair,Clear,Daylight,Not Applicable,No,Emergency Call,108 Ambulance,46
+RA-0035,2024-03-29 10:11,NTR,Nandigama,State Highway,Hit and Run,Two Wheeler,2,Distracted Driving,Moderate,30,39,0,0,22,30,46866,Fair,Clear,Night - Lit Road,Yes,Not Applicable,Hospital Referral,Ambulance and Police,38
+RA-0036,2024-03-29 19:22,Krishna,Vijayawada,National Highway,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,2,Signal Violation,Severe,80,53,0,0,3,27,109860,Fair,Clear,Dusk,No,Not Applicable,Public Report,108 Ambulance,29
+RA-0037,2024-04-04 20:01,Visakhapatnam,Bheemunipatnam,National Highway,Head-On Collision,Two Wheeler,5,Over-Speeding,Minor,30,12,0,0,22,16,62135,Fair,Clear,Daylight,Not Applicable,Not Applicable,Hospital Referral,108 Ambulance,37
+RA-0038,2024-04-06 05:57,Guntur,Tenali,State Highway,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,1,Over-Speeding,Severe,50,90,1,0,24,219,107652,Good,Clear,Night - Lit Road,Yes,Not Applicable,Hospital Referral,Ambulance and Police,65
+RA-0039,2024-04-10 22:07,Srikakulam,Srikakulam,State Highway,Vehicle Rollover,Two Wheeler,1,Over-Speeding,Severe,50,26,1,0,15,132,31460,Fair,Clear,Night - Lit Road,Yes,Not Applicable,Public Report,108 Ambulance,22
+RA-0040,2024-04-12 04:39,Anakapalli,Yelamanchili,National Highway,Car Collision,Two Wheeler,3,Unknown,Moderate,80,73,2,0,3,46,59383,Poor,Clear,Daylight,No,Not Applicable,Emergency Call,108 Ambulance,58
+RA-0041,2024-04-12 06:48,Vizianagaram,Vizianagaram,Rural Road,Collision - Two Wheeler and Heavy Vehicle,Multiple Vehicles,2,Fatigue,Moderate,50,16,1,0,21,39,15848,Good,Clear,Night - Lit Road,Not Applicable,Not Applicable,Public Report,Highway Patrol,42
+RA-0042,2024-04-12 22:02,Kakinada,Pithapuram,State Highway,Collision - Two Wheeler and Car,Two Wheeler,2,Fatigue,Fatal,50,67,0,0,26,60,78677,Good,Foggy,Daylight,Not Applicable,Not Applicable,Police Patrol,Highway Patrol,42
+RA-0043,2024-04-17 23:17,Vizianagaram,Nellimarla,National Highway,Pedestrian Collision,Car,1,Fatigue,Minor,50,48,0,0,21,13,3781,Good,Rainy,Daylight,Not Applicable,Yes,Emergency Call,108 Ambulance,22
+RA-0044,2024-04-23 19:04,Prakasam,Chirala,Urban Road,Hit and Run,Multiple Vehicles,2,Drunk Driving,Minor,60,14,0,0,17,24,18073,Under Repair,Foggy,Dusk,Not Applicable,Not Applicable,Police Patrol,108 Ambulance,67
+RA-0045,2024-04-24 03:49,Srikakulam,Tekkali,Major District Road,Pedestrian Collision,Car,3,Over-Speeding,Severe,100,98,2,0,13,65,557571,Fair,Clear,Night - Lit Road,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,65
+RA-0046,2024-04-25 13:57,Anakapalli,Narsipatnam,Rural Road,Car Collision,Auto Rickshaw,1,Wrong-Side Driving,Minor,40,22,0,0,18,20,71508,Good,Clear,Night - Lit Road,Not Applicable,Not Applicable,Emergency Call,Police,56
+RA-0047,2024-04-25 17:31,Krishna,Gudivada,National Highway,Rear-End Collision,Auto Rickshaw,1,Fatigue,Moderate,50,56,0,0,12,141,36919,Good,Clear,Daylight,Not Applicable,Not Applicable,Hospital Referral,108 Ambulance,72
+RA-0048,2024-05-01 07:36,Kakinada,Samalkot,Urban Road,Head-On Collision,Multiple Vehicles,1,Over-Speeding,Fatal,30,10,0,0,12,49,144366,Poor,Clear,Night - Lit Road,Not Applicable,Not Applicable,Police Patrol,Police,44
+RA-0049,2024-05-02 01:37,Srikakulam,Amadalavalasa,State Highway,Pedestrian Collision,Truck,1,Signal Violation,Moderate,40,67,0,0,34,16,215020,Poor,Clear,Daylight,Not Applicable,Not Applicable,Police Patrol,108 Ambulance,65
+RA-0050,2024-05-04 11:05,Vizianagaram,Vizianagaram,Urban Road,Rear-End Collision,Multiple Vehicles,3,Wrong-Side Driving,Minor,50,44,0,0,7,11,24263,Good,Clear,Daylight,Not Applicable,Not Applicable,Public Report,108 Ambulance,45
+RA-0051,2024-05-06 13:50,Krishna,Gudivada,Village Road,Vehicle Rollover,Two Wheeler,1,Distracted Driving,Minor,100,76,0,0,20,7,94849,Fair,Clear,Night - Unlit Road,Not Applicable,Not Applicable,Hospital Referral,Police,44
+RA-0052,2024-05-07 04:29,Krishna,Vijayawada,Rural Road,Car Collision,Two Wheeler,2,Wrong-Side Driving,Moderate,100,74,0,0,26,18,30032,Good,Rainy,Night - Lit Road,Yes,Not Applicable,Public Report,Police,70
+RA-0053,2024-05-11 06:56,Prakasam,Chirala,State Highway,Collision - Two Wheeler and Heavy Vehicle,Multiple Vehicles,3,Over-Speeding,Minor,100,114,0,0,10,37,19528,Good,Foggy,Daylight,Not Applicable,Not Applicable,Highway Patrol,108 Ambulance,52
+RA-0054,2024-05-11 12:26,Krishna,Nuzvid,State Highway,Collision - Two Wheeler and Heavy Vehicle,Car,3,Signal Violation,Minor,30,20,0,0,26,13,167743,Fair,Clear,Daylight,Not Applicable,No,Highway Patrol,108 Ambulance,53
+RA-0055,2024-05-17 07:44,East Godavari,Mandapeta,Rural Road,Rear-End Collision,Two Wheeler,3,Over-Speeding,Minor,50,30,0,0,27,35,17336,Fair,Clear,Night - Lit Road,Yes,Not Applicable,Emergency Call,Police,47
+RA-0056,2024-05-21 03:33,East Godavari,Rajamahendravaram,Urban Road,Single Vehicle Crash,Auto Rickshaw,1,Bad Weather,Moderate,30,10,0,0,20,5,40611,Good,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,Police,49
+RA-0057,2024-05-22 03:40,Kakinada,Tuni,Urban Road,Pedestrian Collision,Two Wheeler,3,Wrong-Side Driving,Minor,40,10,0,0,22,14,13710,Good,Clear,Night - Lit Road,No,Not Applicable,Public Report,Police,38
+RA-0058,2024-05-25 04:51,Prakasam,Kandukur,State Highway,Car Collision,Two Wheeler,1,Distracted Driving,Moderate,30,41,1,0,16,61,31707,Fair,Clear,Dusk,No,Not Applicable,Highway Patrol,Police,24
+RA-0059,2024-05-25 11:11,Vizianagaram,Gajapathinagaram,Major District Road,Head-On Collision,Two Wheeler,2,Over-Speeding,Minor,50,45,0,0,20,5,55764,Under Repair,Clear,Daylight,Not Applicable,Not Applicable,Public Report,Ambulance and Police,72
+RA-0060,2024-05-28 08:21,NTR,Jaggayyapeta,National Highway,Multi-Vehicle Collision,Two Wheeler,4,Over-Speeding,Moderate,100,100,0,0,16,45,60310,Fair,Clear,Night - Unlit Road,Yes,Not Applicable,Emergency Call,Ambulance and Police,64
+RA-0061,2024-05-30 01:14,Guntur,Tenali,Urban Road,Collision - Two Wheeler and Car,Bus,1,Bad Weather,Severe,60,69,1,1,13,19,308669,Good,Clear,Night - Unlit Road,Not Applicable,Not Applicable,Police Patrol,Ambulance and Police,44
+RA-0062,2024-05-30 04:28,Srikakulam,Amadalavalasa,National Highway,Collision - Two Wheeler and Car,Two Wheeler,3,Poor Road Condition,Moderate,60,69,3,0,16,66,29691,Fair,Clear,Dawn,No,Not Applicable,Public Report,Highway Patrol,33
+RA-0063,2024-05-30 10:46,East Godavari,Rajamahendravaram,Major District Road,Rear-End Collision,Two Wheeler,1,Signal Violation,Minor,40,31,1,0,3,29,19861,Fair,Clear,Daylight,Yes,Not Applicable,Emergency Call,Police,36
+RA-0064,2024-06-02 04:22,Srikakulam,Amadalavalasa,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Multiple Vehicles,1,Poor Road Condition,Severe,60,50,2,0,10,236,68109,Good,Overcast,Dusk,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,74
+RA-0065,2024-06-02 13:15,East Godavari,Rajamahendravaram,State Highway,Collision - Two Wheeler and Car,Two Wheeler,1,Distracted Driving,Minor,40,16,0,0,19,15,104675,Good,Clear,Night - Unlit Road,No,Not Applicable,Emergency Call,Ambulance and Police,60
+RA-0066,2024-06-02 22:23,Anakapalli,Narsipatnam,State Highway,Hit and Run,Truck,1,Fatigue,Minor,60,99,1,0,25,20,16335,Good,Rainy,Daylight,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,53
+RA-0067,2024-06-02 23:40,Visakhapatnam,Anakapalle,State Highway,Collision - Two Wheeler and Car,Two Wheeler,1,Over-Speeding,Moderate,100,137,0,0,12,64,53864,Under Repair,Clear,Night - Lit Road,No,Not Applicable,Emergency Call,108 Ambulance,20
+RA-0068,2024-06-03 19:26,Krishna,Nuzvid,Urban Road,Single Vehicle Crash,Bus,1,Fatigue,Minor,30,51,0,0,16,11,24999,Fair,Hot and Dry,Daylight,Not Applicable,Not Applicable,Hospital Referral,Ambulance and Police,20
+RA-0069,2024-06-12 12:41,Kakinada,Samalkot,Major District Road,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,1,Wrong-Side Driving,Minor,30,56,0,0,19,38,14242,Fair,Rainy,Daylight,Yes,Not Applicable,Police Patrol,108 Ambulance,61
+RA-0070,2024-06-12 13:38,East Godavari,Kakinada,National Highway,Hit and Run,Multiple Vehicles,1,Wrong-Side Driving,Moderate,60,41,0,0,19,39,35593,Fair,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,52
+RA-0071,2024-06-12 14:55,NTR,Jaggayyapeta,National Highway,Collision - Two Wheeler and Car,Two Wheeler,3,Fatigue,Severe,60,60,0,0,7,24,115837,Good,Clear,Daylight,No,Not Applicable,Public Report,Police,25
+RA-0072,2024-06-14 20:53,East Godavari,Rajamahendravaram,State Highway,Collision - Two Wheeler and Car,Multiple Vehicles,1,Distracted Driving,Moderate,60,59,0,0,12,11,57464,Fair,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,68
+RA-0073,2024-06-18 10:56,Visakhapatnam,Bheemunipatnam,State Highway,Pedestrian Collision,Tractor,3,Distracted Driving,Moderate,50,65,1,0,21,42,17121,Fair,Rainy,Daylight,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,51
+RA-0074,2024-06-20 08:11,Anakapalli,Anakapalli,Rural Road,Head-On Collision,Two Wheeler,4,Over-Speeding,Severe,30,29,0,0,19,156,112874,Good,Clear,Night - Lit Road,Yes,Not Applicable,Emergency Call,Ambulance and Police,62
+RA-0075,2024-06-20 13:18,Visakhapatnam,Visakhapatnam,Urban Road,Collision - Two Wheeler and Car,Car,2,Over-Speeding,Moderate,30,29,0,0,13,77,23461,Fair,Clear,Daylight,Not Applicable,Yes,Emergency Call,108 Ambulance,48
+RA-0076,2024-06-20 15:06,Anakapalli,Anakapalli,National Highway,Collision - Two Wheeler and Car,Two Wheeler,1,Poor Road Condition,Moderate,60,54,2,0,16,64,167147,Poor,Clear,Daylight,Yes,Not Applicable,Police Patrol,Ambulance and Police,65
+RA-0077,2024-06-23 19:29,Prakasam,Kandukur,National Highway,Single Vehicle Crash,Car,1,Poor Road Condition,Minor,100,114,0,0,21,6,16072,Good,Clear,Daylight,Not Applicable,No,Hospital Referral,Police,66
+RA-0078,2024-06-25 19:56,Anakapalli,Yelamanchili,State Highway,Head-On Collision,Car,2,Distracted Driving,Moderate,80,56,2,0,9,5,215819,Fair,Clear,Daylight,Not Applicable,Yes,Highway Patrol,Police,29
+RA-0079,2024-06-25 21:30,Krishna,Vijayawada,Urban Road,Pedestrian Collision,Two Wheeler,2,Wrong-Side Driving,Moderate,60,53,0,0,25,31,40190,Good,Foggy,Daylight,Yes,Not Applicable,Police Patrol,108 Ambulance,26
+RA-0080,2024-06-28 23:04,Krishna,Vijayawada,State Highway,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,3,Wrong-Side Driving,Minor,100,67,0,0,15,15,43586,Good,Clear,Daylight,No,Not Applicable,Public Report,Police,57
+RA-0081,2024-06-29 17:52,Vizianagaram,Vizianagaram,State Highway,Hit and Run,Auto Rickshaw,1,Vehicle Failure,Severe,30,37,0,0,15,58,20424,Fair,Hot and Dry,Dawn,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,51
+RA-0082,2024-06-29 23:05,Vizianagaram,Vizianagaram,Urban Road,Collision - Two Wheeler and Car,Multiple Vehicles,2,Over-Speeding,Minor,50,31,0,0,20,11,19166,Fair,Rainy,Daylight,Not Applicable,Not Applicable,Police Patrol,108 Ambulance,23
+RA-0083,2024-06-30 09:25,Guntur,Guntur,Major District Road,Car Collision,Car,1,Distracted Driving,Fatal,60,38,2,0,21,181,40768,Poor,Clear,Night - Lit Road,Not Applicable,No,Hospital Referral,Ambulance and Police,35
+RA-0084,2024-07-01 10:40,Guntur,Sattenapalle,State Highway,Collision - Two Wheeler and Car,Multiple Vehicles,2,Vehicle Failure,Severe,80,56,1,0,20,41,440760,Fair,Foggy,Daylight,Not Applicable,Not Applicable,Public Report,Police,37
+RA-0085,2024-07-01 18:25,Prakasam,Markapur,Rural Road,Pedestrian Collision,Tractor,2,Signal Violation,Moderate,30,18,1,0,14,13,33063,Fair,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,63
+RA-0086,2024-07-02 10:01,Krishna,Nuzvid,Rural Road,Multi-Vehicle Collision,Car,3,Poor Road Condition,Minor,30,38,0,0,16,9,33344,Good,Clear,Daylight,Not Applicable,No,Emergency Call,Highway Patrol,51
+RA-0087,2024-07-03 06:25,East Godavari,Rajamahendravaram,Urban Road,Collision - Two Wheeler and Car,Two Wheeler,2,Over-Speeding,Moderate,80,89,0,0,24,34,35607,Fair,Rainy,Dawn,No,Not Applicable,Police Patrol,108 Ambulance,60
+RA-0088,2024-07-03 10:23,Kakinada,Pithapuram,Urban Road,Collision - Two Wheeler and Car,Car,5,Poor Road Condition,Moderate,30,19,0,0,3,12,39420,Poor,Overcast,Daylight,Not Applicable,No,Police Patrol,Police,21
+RA-0089,2024-07-04 18:24,Prakasam,Chirala,Major District Road,Collision - Two Wheeler and Heavy Vehicle,Multiple Vehicles,3,Poor Road Condition,Minor,60,22,0,0,21,17,25199,Good,Clear,Dusk,Not Applicable,Not Applicable,Police Patrol,Police,72
+RA-0090,2024-07-06 03:20,Guntur,Mangalagiri,National Highway,Hit and Run,Tractor,1,Distracted Driving,Minor,80,77,0,0,12,7,8489,Fair,Hot and Dry,Night - Lit Road,Not Applicable,Not Applicable,Emergency Call,Police,22
+RA-0091,2024-07-13 07:06,Vizianagaram,Nellimarla,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Car,1,Fatigue,Fatal,100,69,4,0,29,53,270403,Good,Hot and Dry,Daylight,Not Applicable,Yes,Public Report,108 Ambulance,30
+RA-0092,2024-07-16 01:09,Kakinada,Kakinada,Urban Road,Single Vehicle Crash,Two Wheeler,5,Over-Speeding,Moderate,80,84,1,0,9,38,57106,Good,Foggy,Daylight,Yes,Not Applicable,Emergency Call,Police,52
+RA-0093,2024-07-16 23:54,Anakapalli,Anakapalli,Village Road,Collision - Two Wheeler and Car,Car,2,Wrong-Side Driving,Moderate,40,38,1,0,28,41,42362,Good,Clear,Daylight,Not Applicable,No,Police Patrol,Police,19
+RA-0094,2024-07-17 22:00,Kakinada,Tuni,Urban Road,Car Collision,Truck,1,Drunk Driving,Moderate,40,60,0,0,15,60,18312,Poor,Clear,Daylight,Not Applicable,Not Applicable,Police Patrol,Ambulance and Police,58
+RA-0095,2024-07-23 09:40,Srikakulam,Amadalavalasa,State Highway,Single Vehicle Crash,Two Wheeler,1,Over-Speeding,Moderate,80,96,0,0,12,12,60140,Under Repair,Clear,Daylight,Yes,Not Applicable,Emergency Call,Ambulance and Police,63
+RA-0096,2024-07-28 04:54,Visakhapatnam,Gajuwaka,Rural Road,Hit and Run,Two Wheeler,2,Over-Speeding,Moderate,80,91,0,0,23,42,25106,Good,Clear,Night - Lit Road,Yes,Not Applicable,Hospital Referral,108 Ambulance,31
+RA-0097,2024-07-28 12:13,Vizianagaram,Gajapathinagaram,Urban Road,Car Collision,Truck,2,Poor Road Condition,Moderate,60,59,0,0,10,42,85132,Poor,Rainy,Night - Lit Road,Not Applicable,Not Applicable,Police Patrol,Highway Patrol,37
+RA-0098,2024-07-28 15:13,NTR,Nandigama,Urban Road,Rear-End Collision,Auto Rickshaw,2,Distracted Driving,Severe,30,32,1,0,12,55,330757,Poor,Clear,Daylight,Not Applicable,Not Applicable,Police Patrol,108 Ambulance,71
+RA-0099,2024-07-29 10:07,Guntur,Guntur,Village Road,Collision - Two Wheeler and Car,Tractor,3,Wrong-Side Driving,Severe,100,73,0,0,19,51,74503,Poor,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,Police,21
+RA-0100,2024-07-29 15:58,Srikakulam,Amadalavalasa,State Highway,Pedestrian Collision,Auto Rickshaw,1,Bad Weather,Minor,60,40,0,0,3,24,9300,Good,Rainy,Night - Unlit Road,Not Applicable,Not Applicable,Emergency Call,Police,19
+RA-0101,2024-07-31 01:10,Guntur,Tenali,State Highway,Rear-End Collision,Two Wheeler,2,Signal Violation,Moderate,60,54,0,0,7,6,39425,Good,Clear,Daylight,Yes,Not Applicable,Emergency Call,108 Ambulance,27
+RA-0102,2024-07-31 17:25,Srikakulam,Srikakulam,National Highway,Single Vehicle Crash,Car,1,Distracted Driving,Moderate,40,55,0,0,26,99,88158,Fair,Clear,Dawn,Not Applicable,Yes,Emergency Call,Police,39
+RA-0103,2024-08-11 20:48,Kakinada,Samalkot,Major District Road,Car Collision,Tractor,2,Poor Road Condition,Minor,40,63,1,0,13,12,6353,Fair,Clear,Night - Unlit Road,Not Applicable,Not Applicable,Police Patrol,Police,23
+RA-0104,2024-08-12 07:27,Guntur,Tenali,Urban Road,Pedestrian Collision,Multiple Vehicles,1,Distracted Driving,Fatal,100,81,1,0,6,74,64763,Good,Clear,Dusk,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,74
+RA-0105,2024-08-12 22:33,Guntur,Mangalagiri,National Highway,Car Collision,Two Wheeler,1,Unknown,Moderate,40,10,0,0,17,14,54273,Good,Foggy,Daylight,No,Not Applicable,Emergency Call,Ambulance and Police,20
+RA-0106,2024-08-13 05:56,Guntur,Mangalagiri,Rural Road,Collision - Two Wheeler and Car,Two Wheeler,3,Bad Weather,Moderate,40,54,2,0,18,30,14422,Fair,Clear,Night - Lit Road,Yes,Not Applicable,Emergency Call,Highway Patrol,69
+RA-0107,2024-08-14 22:06,Guntur,Sattenapalle,Rural Road,Multi-Vehicle Collision,Two Wheeler,3,Wrong-Side Driving,Minor,40,38,1,0,14,24,22566,Poor,Clear,Daylight,Yes,Not Applicable,Emergency Call,Police,21
+RA-0108,2024-08-20 10:52,Vizianagaram,Bobbili,Major District Road,Car Collision,Two Wheeler,3,Poor Road Condition,Minor,60,46,0,0,13,54,105800,Fair,Clear,Dusk,Yes,Not Applicable,Public Report,108 Ambulance,39
+RA-0109,2024-08-24 02:06,NTR,Nandigama,National Highway,Rear-End Collision,Multiple Vehicles,2,Over-Speeding,Minor,50,21,0,0,20,32,15532,Good,Overcast,Daylight,Not Applicable,Not Applicable,Emergency Call,Police,70
+RA-0110,2024-08-26 05:17,Kakinada,Samalkot,State Highway,Pedestrian Collision,Two Wheeler,2,Drunk Driving,Severe,30,28,0,0,9,42,78401,Good,Clear,Daylight,Yes,Not Applicable,Emergency Call,Ambulance and Police,60
+RA-0111,2024-08-28 08:52,Srikakulam,Amadalavalasa,State Highway,Car Collision,Bus,1,Drunk Driving,Moderate,100,64,0,0,16,14,44656,Poor,Clear,Daylight,Not Applicable,Not Applicable,Highway Patrol,Highway Patrol,72
+RA-0112,2024-08-29 21:59,Krishna,Gudivada,National Highway,Single Vehicle Crash,Multiple Vehicles,1,Distracted Driving,Minor,60,77,0,0,25,22,401675,Poor,Clear,Dusk,Not Applicable,Not Applicable,Emergency Call,Police,64
+RA-0113,2024-08-31 04:18,Anakapalli,Yelamanchili,Urban Road,Car Collision,Car,2,Over-Speeding,Moderate,50,47,0,0,14,5,39693,Fair,Clear,Daylight,Not Applicable,Yes,Police Patrol,Ambulance and Police,43
+RA-0114,2024-08-31 14:22,Kakinada,Samalkot,State Highway,Car Collision,Truck,2,Wrong-Side Driving,Moderate,30,47,0,0,16,98,23299,Fair,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,Police,52
+RA-0115,2024-09-01 18:55,Visakhapatnam,Visakhapatnam,National Highway,Collision - Two Wheeler and Car,Car,1,Over-Speeding,Moderate,40,51,0,0,27,8,28780,Good,Clear,Daylight,Not Applicable,No,Emergency Call,Ambulance and Police,39
+RA-0116,2024-09-15 03:34,Srikakulam,Palasa,Urban Road,Hit and Run,Truck,1,Distracted Driving,Moderate,60,58,1,0,12,14,18064,Good,Clear,Dusk,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,70
+RA-0117,2024-09-15 09:19,Visakhapatnam,Bheemunipatnam,Village Road,Single Vehicle Crash,Car,2,Unknown,Minor,50,54,0,0,19,5,4394,Fair,Clear,Night - Lit Road,Not Applicable,Yes,Hospital Referral,108 Ambulance,49
+RA-0118,2024-09-17 03:28,Krishna,Nuzvid,State Highway,Collision - Two Wheeler and Car,Two Wheeler,1,Unknown,Severe,80,41,0,0,13,47,123219,Good,Clear,Night - Unlit Road,Yes,Not Applicable,Emergency Call,Police,35
+RA-0119,2024-09-17 05:37,Anakapalli,Chodavaram,State Highway,Head-On Collision,Two Wheeler,3,Over-Speeding,Moderate,50,39,0,0,13,24,268840,Good,Overcast,Dusk,Yes,Not Applicable,Public Report,108 Ambulance,24
+RA-0120,2024-09-20 17:18,Prakasam,Chirala,State Highway,Car Collision,Car,1,Over-Speeding,Moderate,30,32,1,0,21,93,153032,Under Repair,Rainy,Daylight,Not Applicable,No,Public Report,Police,56
+RA-0121,2024-09-21 18:19,Srikakulam,Tekkali,State Highway,Pedestrian Collision,Two Wheeler,1,Unknown,Minor,50,47,0,0,18,25,34331,Fair,Overcast,Night - Unlit Road,Yes,Not Applicable,Hospital Referral,Police,20
+RA-0122,2024-09-27 08:38,Vizianagaram,Bobbili,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Car,2,Fatigue,Moderate,100,77,0,0,9,74,39177,Good,Overcast,Daylight,Not Applicable,Yes,Emergency Call,Ambulance and Police,44
+RA-0123,2024-09-27 11:09,Krishna,Nuzvid,Urban Road,Vehicle Rollover,Car,1,Drunk Driving,Moderate,60,35,0,0,14,10,13023,Good,Clear,Daylight,Not Applicable,No,Police Patrol,108 Ambulance,65
+RA-0124,2024-09-27 20:03,Prakasam,Markapur,Urban Road,Collision - Two Wheeler and Car,Multiple Vehicles,3,Over-Speeding,Severe,100,100,3,0,21,62,41381,Good,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,56
+RA-0125,2024-09-28 05:23,East Godavari,Amalapuram,National Highway,Head-On Collision,Two Wheeler,4,Distracted Driving,Moderate,100,55,0,0,19,42,39810,Poor,Hot and Dry,Dusk,No,Not Applicable,Public Report,108 Ambulance,60
+RA-0126,2024-09-28 12:03,Vizianagaram,Bobbili,Urban Road,Rear-End Collision,Two Wheeler,1,Poor Road Condition,Moderate,50,24,0,0,22,14,46010,Fair,Rainy,Dawn,Yes,Not Applicable,Highway Patrol,Highway Patrol,49
+RA-0127,2024-09-29 19:35,NTR,Vijayawada,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,3,Unknown,Fatal,60,61,2,0,9,170,59556,Fair,Clear,Daylight,Not Applicable,Not Applicable,Police Patrol,108 Ambulance,31
+RA-0128,2024-10-12 00:31,Vizianagaram,Gajapathinagaram,Rural Road,Vehicle Rollover,Auto Rickshaw,1,Over-Speeding,Minor,40,46,0,0,19,8,8595,Poor,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,48
+RA-0129,2024-10-13 20:06,Vizianagaram,Nellimarla,Rural Road,Rear-End Collision,Multiple Vehicles,3,Over-Speeding,Moderate,30,25,0,0,18,26,25082,Good,Rainy,Daylight,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,48
+RA-0130,2024-10-14 01:11,Vizianagaram,Bobbili,Urban Road,Collision - Two Wheeler and Car,Multiple Vehicles,1,Over-Speeding,Minor,50,38,0,0,13,20,7949,Under Repair,Clear,Dusk,Not Applicable,Not Applicable,Emergency Call,Police,29
+RA-0131,2024-10-14 10:20,Vizianagaram,Nellimarla,Urban Road,Collision - Two Wheeler and Car,Auto Rickshaw,2,Over-Speeding,Minor,40,29,0,0,22,50,157783,Fair,Clear,Daylight,Not Applicable,Not Applicable,Hospital Referral,Police,34
+RA-0132,2024-10-15 02:50,Anakapalli,Anakapalli,Major District Road,Single Vehicle Crash,Two Wheeler,1,Drunk Driving,Minor,100,65,0,0,7,16,42995,Good,Clear,Night - Lit Road,No,Not Applicable,Emergency Call,108 Ambulance,21
+RA-0133,2024-10-17 09:34,NTR,Tiruvuru,Rural Road,Single Vehicle Crash,Car,1,Over-Speeding,Severe,30,10,2,0,17,77,66665,Fair,Clear,Night - Lit Road,Not Applicable,No,Emergency Call,Highway Patrol,27
+RA-0134,2024-10-18 23:55,Visakhapatnam,Gajuwaka,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,2,Unknown,Severe,50,46,1,0,21,51,85626,Fair,Clear,Daylight,Yes,Not Applicable,Emergency Call,Ambulance and Police,49
+RA-0135,2024-10-19 19:06,Srikakulam,Palasa,Rural Road,Collision - Two Wheeler and Heavy Vehicle,Auto Rickshaw,1,Bad Weather,Severe,100,62,2,0,29,38,146242,Poor,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,68
+RA-0136,2024-10-21 05:22,Visakhapatnam,Gajuwaka,Urban Road,Multi-Vehicle Collision,Two Wheeler,2,Vehicle Failure,Minor,60,31,0,0,22,5,39999,Good,Clear,Night - Lit Road,No,Not Applicable,Public Report,108 Ambulance,30
+RA-0137,2024-10-23 02:41,East Godavari,Amalapuram,Rural Road,Vehicle Rollover,Truck,3,Over-Speeding,Moderate,80,87,0,0,31,29,89648,Poor,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,Highway Patrol,64
+RA-0138,2024-10-27 11:46,Guntur,Tenali,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,2,Vehicle Failure,Moderate,100,76,0,1,21,24,80800,Fair,Clear,Daylight,Yes,Not Applicable,Public Report,Ambulance and Police,56
+RA-0139,2024-10-29 03:46,Prakasam,Kandukur,Urban Road,Pedestrian Collision,Multiple Vehicles,3,Unknown,Moderate,50,41,0,0,18,26,67072,Good,Clear,Night - Unlit Road,Not Applicable,Not Applicable,Public Report,Highway Patrol,59
+RA-0140,2024-10-30 06:54,East Godavari,Mandapeta,Urban Road,Single Vehicle Crash,Car,2,Over-Speeding,Moderate,40,38,1,0,21,40,55905,Good,Clear,Daylight,Not Applicable,No,Emergency Call,108 Ambulance,56
+RA-0141,2024-10-30 08:04,Srikakulam,Amadalavalasa,Major District Road,Pedestrian Collision,Bus,2,Vehicle Failure,Severe,30,28,0,0,14,71,171811,Good,Hot and Dry,Night - Unlit Road,Not Applicable,Not Applicable,Emergency Call,Highway Patrol,20
+RA-0142,2024-10-31 12:07,East Godavari,Mandapeta,National Highway,Single Vehicle Crash,Multiple Vehicles,3,Vehicle Failure,Minor,80,99,1,0,16,18,11371,Fair,Clear,Daylight,Not Applicable,Not Applicable,Public Report,Ambulance and Police,39
+RA-0143,2024-11-01 04:30,Guntur,Mangalagiri,National Highway,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,1,Poor Road Condition,Moderate,50,20,0,0,10,47,39757,Fair,Clear,Daylight,Yes,Not Applicable,Emergency Call,108 Ambulance,40
+RA-0144,2024-11-10 09:30,Visakhapatnam,Anakapalle,National Highway,Single Vehicle Crash,Truck,1,Wrong-Side Driving,Minor,100,75,0,0,8,6,7912,Good,Clear,Night - Unlit Road,Not Applicable,Not Applicable,Hospital Referral,108 Ambulance,40
+RA-0145,2024-11-16 00:00,Krishna,Vijayawada,Urban Road,Vehicle Rollover,Multiple Vehicles,1,Bad Weather,Severe,60,41,1,0,27,74,182899,Good,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,Highway Patrol,43
+RA-0146,2024-11-16 21:45,East Godavari,Mandapeta,National Highway,Rear-End Collision,Car,5,Over-Speeding,Minor,40,68,0,0,15,22,14077,Fair,Foggy,Night - Lit Road,Not Applicable,Yes,Public Report,Police,44
+RA-0147,2024-11-23 08:42,Visakhapatnam,Bheemunipatnam,Urban Road,Hit and Run,Car,5,Distracted Driving,Severe,40,10,0,0,17,27,149526,Good,Clear,Dusk,Not Applicable,Yes,Emergency Call,Highway Patrol,24
+RA-0148,2024-11-29 08:02,East Godavari,Rajamahendravaram,Urban Road,Head-On Collision,Car,2,Distracted Driving,Minor,50,43,1,0,16,26,11845,Good,Overcast,Daylight,Not Applicable,Yes,Public Report,Police,56
+RA-0149,2024-11-30 16:53,East Godavari,Rajamahendravaram,National Highway,Single Vehicle Crash,Car,1,Over-Speeding,Severe,60,72,0,0,26,115,26232,Good,Foggy,Daylight,Not Applicable,Yes,Emergency Call,108 Ambulance,19
+RA-0150,2024-12-01 23:59,Guntur,Guntur,National Highway,Multi-Vehicle Collision,Car,1,Over-Speeding,Moderate,80,95,0,0,18,33,49636,Under Repair,Rainy,Daylight,Not Applicable,Yes,Hospital Referral,Police,63
+RA-0151,2024-12-02 05:13,Guntur,Mangalagiri,Urban Road,Collision - Two Wheeler and Car,Auto Rickshaw,3,Bad Weather,Severe,30,47,0,0,20,94,328978,Poor,Clear,Night - Lit Road,Not Applicable,Not Applicable,Highway Patrol,Highway Patrol,61
+RA-0152,2024-12-02 23:10,Krishna,Vijayawada,National Highway,Pedestrian Collision,Truck,2,Distracted Driving,Severe,100,78,1,0,15,49,60995,Good,Clear,Dusk,Not Applicable,Not Applicable,Hospital Referral,108 Ambulance,30
+RA-0153,2024-12-04 14:04,Anakapalli,Yelamanchili,National Highway,Collision - Two Wheeler and Car,Car,1,Wrong-Side Driving,Severe,60,92,1,0,14,31,79815,Poor,Clear,Daylight,Not Applicable,Yes,Emergency Call,Police,58
+RA-0154,2024-12-08 11:24,Srikakulam,Palasa,National Highway,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,3,Distracted Driving,Severe,50,47,0,0,14,89,63358,Good,Clear,Dawn,No,Not Applicable,Highway Patrol,Ambulance and Police,50
+RA-0155,2024-12-09 15:49,Prakasam,Ongole,Urban Road,Hit and Run,Car,1,Over-Speeding,Moderate,80,56,0,0,17,47,4503,Good,Clear,Daylight,Not Applicable,Yes,Emergency Call,Ambulance and Police,74
+RA-0156,2024-12-10 13:16,Krishna,Gudivada,State Highway,Collision - Two Wheeler and Car,Bus,2,Distracted Driving,Minor,50,42,0,0,22,5,16445,Good,Clear,Daylight,Not Applicable,Not Applicable,Public Report,Highway Patrol,55
+RA-0157,2024-12-10 15:48,Kakinada,Tuni,Rural Road,Car Collision,Truck,3,Over-Speeding,Minor,80,82,0,0,29,11,7494,Good,Clear,Daylight,Not Applicable,Not Applicable,Highway Patrol,Police,23
+RA-0158,2024-12-15 06:45,Guntur,Guntur,Village Road,Single Vehicle Crash,Multiple Vehicles,1,Over-Speeding,Minor,40,14,1,0,18,11,60169,Good,Hot and Dry,Daylight,Not Applicable,Not Applicable,Police Patrol,108 Ambulance,72
+RA-0159,2024-12-21 20:21,Kakinada,Tuni,Rural Road,Vehicle Rollover,Truck,1,Over-Speeding,Severe,30,10,1,0,16,99,101994,Under Repair,Clear,Dawn,Not Applicable,Not Applicable,Public Report,Highway Patrol,24
+RA-0160,2024-12-24 14:51,Prakasam,Ongole,National Highway,Rear-End Collision,Two Wheeler,2,Vehicle Failure,Minor,30,42,1,0,19,19,103868,Fair,Clear,Night - Lit Road,Yes,Not Applicable,Public Report,Police,66
+RA-0161,2024-12-25 01:35,Anakapalli,Anakapalli,Village Road,Head-On Collision,Multiple Vehicles,2,Drunk Driving,Moderate,80,61,2,0,15,5,52145,Fair,Rainy,Night - Lit Road,Not Applicable,Not Applicable,Public Report,Ambulance and Police,34
+RA-0162,2024-12-25 05:47,NTR,Nandigama,Major District Road,Rear-End Collision,Bus,3,Vehicle Failure,Severe,60,41,1,0,19,67,161148,Fair,Rainy,Daylight,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,44
+RA-0163,2024-12-25 13:27,Krishna,Vijayawada,State Highway,Car Collision,Car,1,Vehicle Failure,Moderate,100,66,2,0,11,13,12964,Good,Clear,Daylight,Not Applicable,Yes,Emergency Call,Ambulance and Police,47
+RA-0164,2024-12-30 20:00,Srikakulam,Srikakulam,National Highway,Multi-Vehicle Collision,Truck,3,Poor Road Condition,Severe,30,49,0,0,24,45,116048,Fair,Hot and Dry,Night - Unlit Road,Not Applicable,Not Applicable,Public Report,Police,51
+RA-0165,2024-12-31 06:10,East Godavari,Rajamahendravaram,State Highway,Single Vehicle Crash,Car,1,Poor Road Condition,Minor,40,31,0,0,5,11,40200,Good,Clear,Night - Unlit Road,Not Applicable,Yes,Highway Patrol,Highway Patrol,64
+RA-0166,2025-01-04 05:38,Kakinada,Samalkot,Urban Road,Collision - Two Wheeler and Car,Bus,2,Over-Speeding,Severe,80,89,1,0,18,31,1480198,Under Repair,Clear,Night - Unlit Road,Not Applicable,Not Applicable,Hospital Referral,Police,24
+RA-0167,2025-01-05 13:00,NTR,Jaggayyapeta,Urban Road,Pedestrian Collision,Car,1,Distracted Driving,Moderate,60,50,0,0,17,9,40237,Under Repair,Clear,Daylight,Not Applicable,Yes,Emergency Call,108 Ambulance,69
+RA-0168,2025-01-08 20:21,Vizianagaram,Bobbili,Urban Road,Hit and Run,Multiple Vehicles,1,Distracted Driving,Moderate,40,42,0,0,12,10,69422,Poor,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,53
+RA-0169,2025-01-18 02:10,Guntur,Sattenapalle,Rural Road,Pedestrian Collision,Two Wheeler,1,Over-Speeding,Minor,40,57,0,0,17,9,13421,Fair,Hot and Dry,Night - Lit Road,No,Not Applicable,Emergency Call,Ambulance and Police,72
+RA-0170,2025-01-21 02:57,Srikakulam,Tekkali,National Highway,Collision - Two Wheeler and Car,Two Wheeler,2,Distracted Driving,Severe,40,10,2,0,10,175,179795,Good,Clear,Dusk,Yes,Not Applicable,Hospital Referral,108 Ambulance,59
+RA-0171,2025-01-21 08:33,NTR,Jaggayyapeta,Urban Road,Single Vehicle Crash,Auto Rickshaw,1,Over-Speeding,Moderate,60,45,0,0,20,20,140577,Poor,Overcast,Dawn,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,42
+RA-0172,2025-01-21 11:46,Krishna,Gudivada,National Highway,Pedestrian Collision,Car,1,Fatigue,Fatal,50,43,2,0,15,227,58069,Fair,Foggy,Daylight,Not Applicable,Yes,Police Patrol,108 Ambulance,37
+RA-0173,2025-01-23 05:20,Vizianagaram,Vizianagaram,Major District Road,Single Vehicle Crash,Two Wheeler,1,Poor Road Condition,Severe,60,63,1,0,16,10,56005,Good,Rainy,Dawn,No,Not Applicable,Police Patrol,108 Ambulance,67
+RA-0174,2025-01-23 16:48,Vizianagaram,Gajapathinagaram,Major District Road,Collision - Two Wheeler and Car,Two Wheeler,1,Bad Weather,Severe,40,19,1,0,12,74,493909,Good,Clear,Daylight,No,Not Applicable,Emergency Call,Ambulance and Police,64
+RA-0175,2025-01-27 18:07,Anakapalli,Yelamanchili,State Highway,Collision - Two Wheeler and Car,Car,3,Poor Road Condition,Minor,50,27,0,0,15,6,10422,Poor,Clear,Daylight,Not Applicable,Yes,Public Report,108 Ambulance,47
+RA-0176,2025-01-28 09:23,Guntur,Tenali,Urban Road,Pedestrian Collision,Auto Rickshaw,1,Wrong-Side Driving,Moderate,30,53,0,0,22,12,97368,Poor,Hot and Dry,Dusk,Not Applicable,Not Applicable,Highway Patrol,Ambulance and Police,26
+RA-0177,2025-01-28 19:04,NTR,Nandigama,Rural Road,Rear-End Collision,Car,3,Over-Speeding,Minor,50,66,0,0,17,12,116012,Fair,Rainy,Daylight,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,38
+RA-0178,2025-01-29 20:44,East Godavari,Kakinada,Urban Road,Hit and Run,Car,1,Distracted Driving,Minor,60,75,1,0,12,13,11879,Fair,Overcast,Daylight,Not Applicable,Not Applicable,Emergency Call,Police,35
+RA-0179,2025-02-03 00:49,Guntur,Tenali,State Highway,Hit and Run,Bus,3,Vehicle Failure,Moderate,100,110,0,0,11,87,25790,Good,Foggy,Daylight,Not Applicable,Not Applicable,Hospital Referral,108 Ambulance,53
+RA-0180,2025-02-03 08:09,Anakapalli,Yelamanchili,Urban Road,Single Vehicle Crash,Car,1,Wrong-Side Driving,Severe,50,56,1,0,23,30,109904,Good,Foggy,Daylight,Not Applicable,No,Emergency Call,Police,56
+RA-0181,2025-02-03 15:25,Prakasam,Markapur,Urban Road,Head-On Collision,Multiple Vehicles,4,Wrong-Side Driving,Minor,30,14,1,0,15,5,6779,Fair,Clear,Daylight,Not Applicable,Not Applicable,Hospital Referral,Police,40
+RA-0182,2025-02-05 10:17,Prakasam,Ongole,National Highway,Collision - Two Wheeler and Heavy Vehicle,Multiple Vehicles,2,Bad Weather,Moderate,100,59,0,0,18,32,42078,Fair,Rainy,Dusk,Not Applicable,Not Applicable,Emergency Call,Police,43
+RA-0183,2025-02-05 16:21,Kakinada,Tuni,National Highway,Collision - Two Wheeler and Heavy Vehicle,Multiple Vehicles,2,Unknown,Moderate,40,21,1,0,25,41,20297,Under Repair,Rainy,Dawn,Not Applicable,Not Applicable,Hospital Referral,Ambulance and Police,74
+RA-0184,2025-02-08 16:38,Srikakulam,Palasa,Village Road,Car Collision,Truck,1,Signal Violation,Severe,50,55,0,0,22,100,157803,Fair,Hot and Dry,Daylight,Not Applicable,Not Applicable,Emergency Call,Police,58
+RA-0185,2025-02-09 10:24,Anakapalli,Yelamanchili,Urban Road,Collision - Two Wheeler and Car,Two Wheeler,2,Wrong-Side Driving,Moderate,80,52,0,0,21,18,29854,Good,Hot and Dry,Daylight,Not Applicable,Not Applicable,Police Patrol,108 Ambulance,47
+RA-0186,2025-02-14 23:09,Prakasam,Chirala,Major District Road,Single Vehicle Crash,Bus,1,Distracted Driving,Severe,50,42,0,0,3,64,340507,Under Repair,Clear,Dusk,Not Applicable,Not Applicable,Police Patrol,Highway Patrol,41
+RA-0187,2025-02-15 00:38,Visakhapatnam,Anakapalle,State Highway,Head-On Collision,Two Wheeler,1,Poor Road Condition,Minor,60,41,1,0,22,27,114427,Good,Clear,Daylight,Yes,Not Applicable,Emergency Call,108 Ambulance,58
+RA-0188,2025-02-15 21:43,Prakasam,Kandukur,State Highway,Collision - Two Wheeler and Car,Auto Rickshaw,1,Bad Weather,Severe,50,66,0,0,21,51,44058,Good,Clear,Daylight,Not Applicable,Not Applicable,Public Report,Police,29
+RA-0189,2025-02-18 09:42,Vizianagaram,Nellimarla,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,1,Distracted Driving,Severe,40,36,2,0,10,32,230685,Poor,Rainy,Night - Lit Road,Yes,Not Applicable,Emergency Call,Ambulance and Police,68
+RA-0190,2025-02-20 17:16,Anakapalli,Yelamanchili,Major District Road,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,1,Poor Road Condition,Minor,40,56,0,0,20,35,63870,Good,Foggy,Dusk,Yes,Not Applicable,Emergency Call,Police,59
+RA-0191,2025-02-21 00:26,Visakhapatnam,Visakhapatnam,Major District Road,Rear-End Collision,Bus,2,Signal Violation,Severe,60,49,1,0,17,90,189717,Under Repair,Hot and Dry,Daylight,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,34
+RA-0192,2025-02-23 07:56,Kakinada,Pithapuram,National Highway,Rear-End Collision,Bus,1,Fatigue,Minor,30,62,0,0,11,18,21176,Under Repair,Rainy,Daylight,Not Applicable,Not Applicable,Police Patrol,108 Ambulance,58
+RA-0193,2025-02-27 21:00,Prakasam,Chirala,National Highway,Head-On Collision,Car,4,Over-Speeding,Moderate,40,12,2,0,10,9,42943,Good,Hot and Dry,Daylight,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,73
+RA-0194,2025-03-01 17:22,Anakapalli,Chodavaram,Rural Road,Head-On Collision,Two Wheeler,2,Over-Speeding,Moderate,30,10,1,0,19,17,48090,Good,Foggy,Night - Lit Road,Yes,Not Applicable,Emergency Call,Highway Patrol,68
+RA-0195,2025-03-04 00:28,Anakapalli,Anakapalli,Rural Road,Hit and Run,Bus,1,Unknown,Minor,30,22,0,0,9,5,14639,Good,Hot and Dry,Dusk,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,37
+RA-0196,2025-03-12 06:10,Guntur,Guntur,Urban Road,Vehicle Rollover,Auto Rickshaw,1,Fatigue,Moderate,30,10,0,0,28,29,13107,Fair,Clear,Dawn,Not Applicable,Not Applicable,Emergency Call,Police,26
+RA-0197,2025-03-13 13:48,NTR,Tiruvuru,National Highway,Collision - Two Wheeler and Car,Two Wheeler,1,Over-Speeding,Minor,100,113,0,0,11,7,11157,Good,Foggy,Daylight,Yes,Not Applicable,Emergency Call,Police,20
+RA-0198,2025-03-14 16:28,Prakasam,Kandukur,Major District Road,Single Vehicle Crash,Tractor,1,Drunk Driving,Moderate,80,59,0,1,12,5,30030,Good,Hot and Dry,Daylight,Not Applicable,Not Applicable,Public Report,Police,51
+RA-0199,2025-03-14 22:14,Anakapalli,Yelamanchili,State Highway,Hit and Run,Two Wheeler,1,Bad Weather,Moderate,100,68,1,0,16,26,95747,Good,Clear,Daylight,No,Not Applicable,Emergency Call,Police,37
+RA-0200,2025-03-18 21:55,Guntur,Guntur,Urban Road,Car Collision,Multiple Vehicles,2,Wrong-Side Driving,Severe,60,49,1,0,15,34,142220,Good,Clear,Night - Lit Road,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,70
+RA-0201,2025-03-21 09:43,Kakinada,Tuni,National Highway,Rear-End Collision,Multiple Vehicles,4,Wrong-Side Driving,Severe,50,48,2,0,14,170,16365,Good,Clear,Dawn,Not Applicable,Not Applicable,Public Report,Highway Patrol,59
+RA-0202,2025-03-22 18:56,Visakhapatnam,Visakhapatnam,State Highway,Collision - Two Wheeler and Heavy Vehicle,Car,2,Vehicle Failure,Moderate,60,73,0,0,8,40,61351,Fair,Clear,Night - Unlit Road,Not Applicable,Yes,Public Report,Ambulance and Police,62
+RA-0203,2025-03-23 12:23,Kakinada,Samalkot,State Highway,Head-On Collision,Truck,1,Drunk Driving,Moderate,100,105,0,0,13,12,45751,Good,Clear,Dawn,Not Applicable,Not Applicable,Police Patrol,Ambulance and Police,19
+RA-0204,2025-03-27 15:46,Kakinada,Samalkot,State Highway,Collision - Two Wheeler and Car,Auto Rickshaw,2,Unknown,Minor,80,70,0,0,17,15,8847,Good,Clear,Dawn,Not Applicable,Not Applicable,Emergency Call,Police,35
+RA-0205,2025-04-01 04:39,Vizianagaram,Bobbili,Rural Road,Single Vehicle Crash,Two Wheeler,4,Unknown,Minor,100,92,1,0,20,7,10685,Good,Clear,Daylight,Yes,Not Applicable,Highway Patrol,Police,32
+RA-0206,2025-04-01 23:21,Krishna,Vijayawada,State Highway,Multi-Vehicle Collision,Two Wheeler,3,Unknown,Severe,80,75,2,0,7,30,51493,Fair,Clear,Daylight,No,Not Applicable,Emergency Call,Highway Patrol,36
+RA-0207,2025-04-02 08:46,Vizianagaram,Gajapathinagaram,National Highway,Multi-Vehicle Collision,Auto Rickshaw,1,Distracted Driving,Severe,30,10,2,0,8,52,119533,Good,Clear,Night - Lit Road,Not Applicable,Not Applicable,Police Patrol,Highway Patrol,18
+RA-0208,2025-04-02 09:07,Prakasam,Markapur,Urban Road,Collision - Two Wheeler and Car,Two Wheeler,6,Bad Weather,Fatal,40,41,0,0,18,67,147240,Fair,Clear,Dusk,Yes,Not Applicable,Emergency Call,108 Ambulance,21
+RA-0209,2025-04-04 11:51,Srikakulam,Srikakulam,State Highway,Collision - Two Wheeler and Car,Bus,3,Wrong-Side Driving,Severe,30,10,2,0,8,24,82846,Good,Clear,Daylight,Not Applicable,Not Applicable,Public Report,108 Ambulance,50
+RA-0210,2025-04-10 21:59,Anakapalli,Anakapalli,National Highway,Collision - Two Wheeler and Car,Truck,1,Signal Violation,Severe,100,85,1,0,18,197,154004,Under Repair,Clear,Daylight,Not Applicable,Not Applicable,Police Patrol,Police,52
+RA-0211,2025-04-11 13:57,Anakapalli,Anakapalli,National Highway,Collision - Two Wheeler and Car,Truck,3,Unknown,Minor,60,34,1,0,14,14,6981,Good,Clear,Daylight,Not Applicable,Not Applicable,Public Report,Ambulance and Police,54
+RA-0212,2025-04-16 11:12,Prakasam,Markapur,Major District Road,Collision - Two Wheeler and Heavy Vehicle,Car,3,Unknown,Moderate,30,11,2,0,17,17,21144,Poor,Clear,Dawn,Not Applicable,Yes,Emergency Call,Police,24
+RA-0213,2025-04-21 03:01,Visakhapatnam,Anakapalle,Urban Road,Head-On Collision,Two Wheeler,4,Over-Speeding,Severe,100,81,1,0,22,106,68278,Good,Clear,Daylight,No,Not Applicable,Police Patrol,Ambulance and Police,70
+RA-0214,2025-04-22 21:31,NTR,Jaggayyapeta,State Highway,Head-On Collision,Truck,3,Distracted Driving,Moderate,80,96,0,0,24,6,31564,Under Repair,Overcast,Daylight,Not Applicable,Not Applicable,Emergency Call,Police,55
+RA-0215,2025-04-22 23:57,Guntur,Sattenapalle,Urban Road,Collision - Two Wheeler and Car,Two Wheeler,2,Poor Road Condition,Moderate,30,21,1,0,14,63,55684,Fair,Clear,Night - Unlit Road,No,Not Applicable,Emergency Call,108 Ambulance,31
+RA-0216,2025-05-07 04:21,Anakapalli,Chodavaram,Rural Road,Collision - Two Wheeler and Car,Two Wheeler,1,Wrong-Side Driving,Moderate,100,86,1,0,25,73,76063,Fair,Rainy,Daylight,Yes,Not Applicable,Public Report,Ambulance and Police,24
+RA-0217,2025-05-07 07:45,Guntur,Mangalagiri,Major District Road,Collision - Two Wheeler and Car,Bus,1,Wrong-Side Driving,Moderate,30,18,0,0,10,62,18191,Good,Clear,Night - Lit Road,Not Applicable,Not Applicable,Police Patrol,Ambulance and Police,58
+RA-0218,2025-05-10 07:47,Srikakulam,Tekkali,Urban Road,Single Vehicle Crash,Auto Rickshaw,1,Poor Road Condition,Moderate,40,23,0,0,10,53,9627,Fair,Rainy,Night - Lit Road,Not Applicable,Not Applicable,Police Patrol,Police,26
+RA-0219,2025-05-10 12:58,Krishna,Gudivada,Major District Road,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,3,Bad Weather,Moderate,50,53,1,0,10,14,70655,Poor,Clear,Daylight,Yes,Not Applicable,Emergency Call,Ambulance and Police,36
+RA-0220,2025-05-14 05:14,Krishna,Nuzvid,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,1,Poor Road Condition,Severe,80,63,0,0,25,73,116344,Good,Clear,Daylight,Yes,Not Applicable,Emergency Call,108 Ambulance,19
+RA-0221,2025-05-15 06:32,Prakasam,Kandukur,State Highway,Collision - Two Wheeler and Car,Car,1,Vehicle Failure,Severe,30,51,0,0,21,27,104426,Poor,Clear,Daylight,Not Applicable,Yes,Emergency Call,108 Ambulance,64
+RA-0222,2025-05-23 02:36,Krishna,Vijayawada,National Highway,Single Vehicle Crash,Multiple Vehicles,1,Drunk Driving,Moderate,80,61,0,0,18,14,35818,Fair,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,72
+RA-0223,2025-05-27 22:20,NTR,Jaggayyapeta,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,1,Over-Speeding,Moderate,80,74,1,0,14,5,16154,Good,Rainy,Daylight,Yes,Not Applicable,Public Report,108 Ambulance,40
+RA-0224,2025-05-30 21:04,NTR,Tiruvuru,National Highway,Car Collision,Two Wheeler,3,Distracted Driving,Moderate,30,39,0,0,14,13,14860,Fair,Hot and Dry,Daylight,No,Not Applicable,Police Patrol,Police,61
+RA-0225,2025-05-30 22:33,Kakinada,Pithapuram,Rural Road,Collision - Two Wheeler and Car,Two Wheeler,2,Fatigue,Severe,60,46,0,0,18,110,138747,Good,Clear,Dawn,Yes,Not Applicable,Highway Patrol,108 Ambulance,59
+RA-0226,2025-05-31 10:37,NTR,Nandigama,Rural Road,Car Collision,Multiple Vehicles,1,Vehicle Failure,Minor,100,118,0,0,23,11,40449,Fair,Clear,Daylight,Not Applicable,Not Applicable,Public Report,108 Ambulance,21
+RA-0227,2025-06-05 00:00,Krishna,Gudivada,Rural Road,Collision - Two Wheeler and Car,Two Wheeler,1,Bad Weather,Moderate,50,44,0,0,25,16,51245,Good,Rainy,Dusk,Yes,Not Applicable,Emergency Call,Ambulance and Police,20
+RA-0228,2025-06-06 08:10,Vizianagaram,Nellimarla,National Highway,Pedestrian Collision,Two Wheeler,1,Drunk Driving,Minor,50,32,0,0,18,5,58957,Poor,Clear,Night - Lit Road,Yes,Not Applicable,Hospital Referral,108 Ambulance,47
+RA-0229,2025-06-07 18:01,East Godavari,Amalapuram,State Highway,Single Vehicle Crash,Car,2,Poor Road Condition,Minor,80,26,0,0,21,5,3921,Fair,Clear,Daylight,Not Applicable,Yes,Emergency Call,Police,52
+RA-0230,2025-06-08 08:42,Vizianagaram,Vizianagaram,State Highway,Multi-Vehicle Collision,Truck,3,Fatigue,Moderate,100,46,2,0,17,31,37077,Under Repair,Clear,Dusk,Not Applicable,Not Applicable,Hospital Referral,Ambulance and Police,55
+RA-0231,2025-06-12 03:07,NTR,Jaggayyapeta,State Highway,Rear-End Collision,Two Wheeler,4,Distracted Driving,Severe,50,15,0,0,15,88,79275,Under Repair,Overcast,Dawn,Not Applicable,Not Applicable,Highway Patrol,108 Ambulance,49
+RA-0232,2025-06-14 21:22,NTR,Vijayawada,State Highway,Vehicle Rollover,Car,1,Bad Weather,Minor,100,59,0,0,8,15,20110,Good,Overcast,Dusk,Not Applicable,Yes,Emergency Call,Police,61
+RA-0233,2025-06-19 21:50,East Godavari,Mandapeta,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,1,Over-Speeding,Moderate,30,69,1,0,17,49,118176,Good,Hot and Dry,Night - Lit Road,Yes,Not Applicable,Police Patrol,108 Ambulance,52
+RA-0234,2025-06-25 04:34,Guntur,Sattenapalle,National Highway,Car Collision,Auto Rickshaw,2,Fatigue,Moderate,60,43,1,0,7,49,55779,Good,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,49
+RA-0235,2025-06-25 22:55,Srikakulam,Amadalavalasa,National Highway,Collision - Two Wheeler and Car,Two Wheeler,2,Vehicle Failure,Minor,30,53,2,0,15,22,25307,Good,Clear,Daylight,No,Not Applicable,Public Report,Ambulance and Police,55
+RA-0236,2025-07-07 19:33,Prakasam,Chirala,State Highway,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,2,Wrong-Side Driving,Minor,100,91,0,0,3,10,8829,Poor,Hot and Dry,Daylight,Yes,Not Applicable,Hospital Referral,Ambulance and Police,29
+RA-0237,2025-07-09 02:22,Prakasam,Kandukur,Major District Road,Single Vehicle Crash,Two Wheeler,1,Over-Speeding,Moderate,30,10,1,0,26,21,84396,Fair,Overcast,Dawn,No,Not Applicable,Emergency Call,108 Ambulance,63
+RA-0238,2025-07-09 09:20,Srikakulam,Amadalavalasa,Rural Road,Single Vehicle Crash,Car,2,Vehicle Failure,Severe,80,47,1,0,17,12,179421,Poor,Hot and Dry,Daylight,Not Applicable,Yes,Hospital Referral,Ambulance and Police,27
+RA-0239,2025-07-21 05:27,NTR,Nandigama,National Highway,Head-On Collision,Two Wheeler,2,Distracted Driving,Moderate,50,29,0,0,14,88,23632,Good,Clear,Night - Lit Road,No,Not Applicable,Emergency Call,Police,22
+RA-0240,2025-07-27 21:07,Srikakulam,Amadalavalasa,Rural Road,Vehicle Rollover,Bus,1,Fatigue,Severe,30,14,2,0,18,72,99650,Fair,Clear,Dusk,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,20
+RA-0241,2025-07-29 06:53,Guntur,Sattenapalle,Village Road,Collision - Two Wheeler and Car,Car,1,Distracted Driving,Minor,100,89,0,0,17,36,22692,Poor,Clear,Dusk,Not Applicable,No,Police Patrol,Ambulance and Police,25
+RA-0242,2025-08-06 07:19,Anakapalli,Yelamanchili,National Highway,Collision - Two Wheeler and Car,Auto Rickshaw,2,Signal Violation,Moderate,100,62,2,0,4,19,57485,Good,Overcast,Daylight,Not Applicable,Not Applicable,Police Patrol,108 Ambulance,21
+RA-0243,2025-08-07 13:32,Kakinada,Pithapuram,Rural Road,Car Collision,Two Wheeler,4,Signal Violation,Minor,80,38,1,0,20,21,10093,Good,Clear,Night - Lit Road,Yes,Not Applicable,Police Patrol,108 Ambulance,38
+RA-0244,2025-08-11 04:56,East Godavari,Amalapuram,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Car,2,Poor Road Condition,Minor,100,54,2,0,3,57,16876,Good,Rainy,Dawn,Not Applicable,No,Police Patrol,Police,62
+RA-0245,2025-08-13 12:51,Vizianagaram,Vizianagaram,Urban Road,Pedestrian Collision,Two Wheeler,2,Over-Speeding,Minor,40,30,0,0,12,39,23313,Fair,Foggy,Night - Unlit Road,No,Not Applicable,Police Patrol,Ambulance and Police,33
+RA-0246,2025-08-13 16:10,Kakinada,Tuni,National Highway,Multi-Vehicle Collision,Two Wheeler,2,Wrong-Side Driving,Moderate,80,70,0,0,19,31,18430,Fair,Overcast,Daylight,No,Not Applicable,Police Patrol,108 Ambulance,36
+RA-0247,2025-08-14 14:09,Vizianagaram,Bobbili,State Highway,Hit and Run,Car,1,Wrong-Side Driving,Moderate,80,22,1,0,10,14,78198,Poor,Overcast,Daylight,Not Applicable,Not Applicable,Emergency Call,Police,50
+RA-0248,2025-08-20 15:22,NTR,Tiruvuru,Urban Road,Pedestrian Collision,Multiple Vehicles,1,Over-Speeding,Minor,40,54,1,0,6,10,19467,Poor,Clear,Daylight,Not Applicable,Not Applicable,Highway Patrol,108 Ambulance,46
+RA-0249,2025-08-20 16:16,Srikakulam,Amadalavalasa,Urban Road,Head-On Collision,Multiple Vehicles,1,Over-Speeding,Minor,60,47,0,0,21,17,141067,Fair,Clear,Daylight,Not Applicable,Not Applicable,Highway Patrol,Police,46
+RA-0250,2025-08-21 01:46,Krishna,Nuzvid,National Highway,Pedestrian Collision,Two Wheeler,3,Unknown,Severe,80,69,1,0,16,16,70012,Fair,Clear,Dusk,Yes,Not Applicable,Hospital Referral,Ambulance and Police,23
+RA-0251,2025-08-21 17:30,Visakhapatnam,Bheemunipatnam,National Highway,Collision - Two Wheeler and Car,Two Wheeler,3,Fatigue,Minor,30,17,0,0,13,16,9323,Poor,Rainy,Night - Lit Road,Yes,Not Applicable,Emergency Call,108 Ambulance,40
+RA-0252,2025-08-27 12:20,Prakasam,Chirala,Rural Road,Car Collision,Two Wheeler,4,Drunk Driving,Minor,80,70,0,0,21,18,27777,Good,Clear,Dawn,No,Not Applicable,Emergency Call,Ambulance and Police,51
+RA-0253,2025-08-30 03:31,Krishna,Machilipatnam,National Highway,Single Vehicle Crash,Auto Rickshaw,1,Over-Speeding,Moderate,100,118,1,0,24,5,71578,Poor,Clear,Dusk,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,54
+RA-0254,2025-08-31 02:55,Srikakulam,Tekkali,Urban Road,Collision - Two Wheeler and Car,Car,2,Over-Speeding,Minor,50,58,0,0,20,5,27461,Good,Overcast,Daylight,Not Applicable,Yes,Emergency Call,Ambulance and Police,28
+RA-0255,2025-08-31 11:46,Srikakulam,Palasa,State Highway,Collision - Two Wheeler and Car,Car,1,Bad Weather,Severe,40,36,1,0,9,74,140972,Fair,Clear,Dusk,Not Applicable,Not Applicable,Hospital Referral,Police,52
+RA-0256,2025-09-01 03:30,Visakhapatnam,Anakapalle,National Highway,Single Vehicle Crash,Two Wheeler,1,Drunk Driving,Severe,30,11,2,0,19,73,486563,Fair,Clear,Night - Lit Road,Yes,Not Applicable,Emergency Call,Police,34
+RA-0257,2025-09-04 05:30,Krishna,Vijayawada,Major District Road,Car Collision,Two Wheeler,4,Signal Violation,Moderate,100,64,0,0,20,28,160870,Fair,Clear,Night - Unlit Road,Yes,Not Applicable,Emergency Call,108 Ambulance,62
+RA-0258,2025-09-05 19:35,Srikakulam,Srikakulam,Village Road,Collision - Two Wheeler and Car,Multiple Vehicles,2,Signal Violation,Severe,40,54,0,0,20,108,38035,Good,Foggy,Daylight,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,50
+RA-0259,2025-09-06 03:49,Srikakulam,Palasa,National Highway,Collision - Two Wheeler and Heavy Vehicle,Car,3,Fatigue,Severe,80,41,0,0,26,5,31314,Good,Clear,Night - Lit Road,Not Applicable,Yes,Highway Patrol,108 Ambulance,45
+RA-0260,2025-09-07 13:25,Guntur,Tenali,Major District Road,Multi-Vehicle Collision,Truck,2,Over-Speeding,Minor,80,95,0,0,12,16,24562,Good,Clear,Daylight,Not Applicable,Not Applicable,Police Patrol,108 Ambulance,40
+RA-0261,2025-09-08 03:55,Guntur,Tenali,State Highway,Multi-Vehicle Collision,Car,3,Distracted Driving,Moderate,40,37,0,0,15,53,76516,Fair,Clear,Night - Lit Road,Not Applicable,Yes,Emergency Call,108 Ambulance,36
+RA-0262,2025-09-09 06:17,Srikakulam,Tekkali,Rural Road,Hit and Run,Two Wheeler,1,Over-Speeding,Minor,30,43,0,0,20,28,13399,Fair,Clear,Daylight,No,Not Applicable,Police Patrol,108 Ambulance,27
+RA-0263,2025-09-13 06:52,Visakhapatnam,Anakapalle,Rural Road,Collision - Two Wheeler and Car,Car,1,Wrong-Side Driving,Severe,100,75,1,0,20,10,106763,Good,Rainy,Night - Lit Road,Not Applicable,Not Applicable,Emergency Call,Highway Patrol,51
+RA-0264,2025-09-15 19:33,NTR,Tiruvuru,Major District Road,Vehicle Rollover,Bus,1,Signal Violation,Minor,30,31,0,0,19,18,12799,Fair,Clear,Night - Lit Road,Not Applicable,Not Applicable,Hospital Referral,Police,64
+RA-0265,2025-09-18 18:51,Krishna,Vijayawada,Urban Road,Collision - Two Wheeler and Car,Tractor,2,Poor Road Condition,Minor,100,94,0,0,13,13,18714,Good,Rainy,Daylight,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,69
+RA-0266,2025-09-20 07:50,NTR,Vijayawada,National Highway,Collision - Two Wheeler and Car,Auto Rickshaw,1,Wrong-Side Driving,Moderate,40,12,0,0,15,45,35499,Fair,Foggy,Daylight,Not Applicable,Not Applicable,Public Report,Police,37
+RA-0267,2025-09-25 16:54,Visakhapatnam,Gajuwaka,State Highway,Single Vehicle Crash,Auto Rickshaw,1,Over-Speeding,Moderate,30,28,1,1,14,73,18226,Good,Clear,Night - Lit Road,Not Applicable,Not Applicable,Public Report,Police,52
+RA-0268,2025-09-28 06:50,NTR,Vijayawada,Major District Road,Head-On Collision,Multiple Vehicles,3,Distracted Driving,Moderate,100,77,1,0,13,10,20537,Under Repair,Clear,Dawn,Not Applicable,Not Applicable,Public Report,108 Ambulance,69
+RA-0269,2025-10-01 04:36,Vizianagaram,Bobbili,State Highway,Rear-End Collision,Two Wheeler,2,Wrong-Side Driving,Moderate,40,25,0,0,17,25,52444,Good,Clear,Daylight,Yes,Not Applicable,Emergency Call,Police,54
+RA-0270,2025-10-05 23:49,Kakinada,Samalkot,Village Road,Collision - Two Wheeler and Car,Two Wheeler,2,Signal Violation,Minor,80,35,0,0,15,16,15507,Fair,Clear,Daylight,Yes,Not Applicable,Highway Patrol,Ambulance and Police,49
+RA-0271,2025-10-09 13:14,Prakasam,Kandukur,Urban Road,Collision - Two Wheeler and Car,Car,3,Unknown,Minor,30,29,0,0,17,9,23082,Fair,Clear,Dawn,Not Applicable,Yes,Emergency Call,108 Ambulance,65
+RA-0272,2025-10-10 14:09,Anakapalli,Anakapalli,National Highway,Single Vehicle Crash,Bus,1,Bad Weather,Moderate,40,49,1,0,17,48,177768,Fair,Clear,Daylight,Not Applicable,Not Applicable,Public Report,Ambulance and Police,51
+RA-0273,2025-10-12 13:48,Krishna,Nuzvid,Village Road,Collision - Two Wheeler and Heavy Vehicle,Truck,6,Distracted Driving,Severe,30,18,0,0,25,149,180597,Good,Rainy,Daylight,Not Applicable,Not Applicable,Highway Patrol,Police,41
+RA-0274,2025-10-12 22:17,East Godavari,Mandapeta,Rural Road,Car Collision,Multiple Vehicles,2,Poor Road Condition,Minor,50,21,0,0,26,8,11664,Good,Overcast,Night - Unlit Road,Not Applicable,Not Applicable,Emergency Call,108 Ambulance,59
+RA-0275,2025-10-13 21:03,Visakhapatnam,Gajuwaka,National Highway,Pedestrian Collision,Auto Rickshaw,2,Poor Road Condition,Minor,50,42,0,0,23,34,16754,Fair,Overcast,Night - Unlit Road,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,27
+RA-0276,2025-10-15 20:14,Vizianagaram,Nellimarla,Urban Road,Pedestrian Collision,Auto Rickshaw,2,Signal Violation,Moderate,50,44,0,0,19,32,38894,Fair,Clear,Night - Lit Road,Not Applicable,Not Applicable,Emergency Call,Highway Patrol,33
+RA-0277,2025-10-19 01:23,Vizianagaram,Nellimarla,National Highway,Collision - Two Wheeler and Car,Two Wheeler,1,Distracted Driving,Moderate,40,31,0,0,18,27,76009,Under Repair,Clear,Night - Unlit Road,Yes,Not Applicable,Emergency Call,Police,32
+RA-0278,2025-10-22 15:02,Krishna,Gudivada,State Highway,Car Collision,Bus,1,Poor Road Condition,Moderate,50,53,0,0,15,54,126600,Good,Hot and Dry,Daylight,Not Applicable,Not Applicable,Emergency Call,Highway Patrol,23
+RA-0279,2025-10-23 12:26,Prakasam,Kandukur,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Two Wheeler,3,Unknown,Minor,50,60,0,0,13,5,27067,Good,Clear,Night - Lit Road,No,Not Applicable,Emergency Call,Police,52
+RA-0280,2025-10-29 08:03,Srikakulam,Amadalavalasa,National Highway,Car Collision,Tractor,4,Over-Speeding,Severe,80,88,1,0,27,102,210502,Good,Foggy,Daylight,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,29
+RA-0281,2025-10-30 01:29,Vizianagaram,Bobbili,Major District Road,Multi-Vehicle Collision,Tractor,1,Drunk Driving,Severe,40,45,2,0,19,31,81392,Fair,Hot and Dry,Daylight,Not Applicable,Not Applicable,Hospital Referral,108 Ambulance,34
+RA-0282,2025-11-01 14:13,NTR,Tiruvuru,Urban Road,Collision - Two Wheeler and Heavy Vehicle,Truck,2,Unknown,Moderate,40,30,0,0,23,15,86366,Good,Rainy,Night - Unlit Road,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,31
+RA-0283,2025-11-07 05:43,Prakasam,Chirala,Rural Road,Hit and Run,Multiple Vehicles,2,Distracted Driving,Minor,40,37,0,0,17,6,87057,Good,Clear,Daylight,Not Applicable,Not Applicable,Police Patrol,Police,67
+RA-0284,2025-11-09 12:55,NTR,Jaggayyapeta,Urban Road,Hit and Run,Multiple Vehicles,1,Drunk Driving,Severe,60,44,1,0,3,64,22378,Good,Foggy,Night - Unlit Road,Not Applicable,Not Applicable,Public Report,Ambulance and Police,24
+RA-0285,2025-11-11 18:19,Guntur,Mangalagiri,Urban Road,Single Vehicle Crash,Tractor,2,Fatigue,Severe,30,33,0,0,16,13,41130,Fair,Rainy,Night - Lit Road,Not Applicable,Not Applicable,Hospital Referral,Highway Patrol,63
+RA-0286,2025-11-19 00:42,Prakasam,Chirala,Village Road,Single Vehicle Crash,Car,1,Over-Speeding,Minor,30,10,0,0,14,7,22681,Fair,Foggy,Dawn,Not Applicable,Yes,Hospital Referral,Police,33
+RA-0287,2025-11-24 18:47,East Godavari,Rajamahendravaram,Rural Road,Collision - Two Wheeler and Heavy Vehicle,Multiple Vehicles,1,Bad Weather,Fatal,50,10,0,0,31,300,223283,Under Repair,Clear,Dusk,Not Applicable,Not Applicable,Hospital Referral,Police,74
+RA-0288,2025-12-03 12:08,Anakapalli,Narsipatnam,State Highway,Single Vehicle Crash,Truck,2,Distracted Driving,Minor,60,49,0,0,10,12,10997,Good,Clear,Dusk,Not Applicable,Not Applicable,Police Patrol,108 Ambulance,74
+RA-0289,2025-12-05 11:41,Visakhapatnam,Visakhapatnam,State Highway,Collision - Two Wheeler and Car,Multiple Vehicles,3,Unknown,Minor,80,75,1,0,16,7,9809,Good,Overcast,Daylight,Not Applicable,Not Applicable,Public Report,Ambulance and Police,63
+RA-0290,2025-12-10 05:59,East Godavari,Amalapuram,Major District Road,Collision - Two Wheeler and Heavy Vehicle,Auto Rickshaw,1,Unknown,Severe,40,28,4,0,11,24,92422,Fair,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,55
+RA-0291,2025-12-10 08:04,NTR,Nandigama,Urban Road,Collision - Two Wheeler and Car,Two Wheeler,3,Over-Speeding,Severe,100,87,2,0,14,59,219610,Fair,Clear,Night - Unlit Road,Not Applicable,Not Applicable,Emergency Call,Police,64
+RA-0292,2025-12-11 14:19,NTR,Nandigama,Major District Road,Car Collision,Car,4,Drunk Driving,Severe,50,51,1,0,7,135,43890,Fair,Rainy,Daylight,Not Applicable,No,Highway Patrol,Ambulance and Police,55
+RA-0293,2025-12-13 06:12,NTR,Vijayawada,National Highway,Multi-Vehicle Collision,Auto Rickshaw,2,Over-Speeding,Minor,30,50,1,0,13,18,58893,Good,Foggy,Daylight,Not Applicable,Not Applicable,Emergency Call,Police,38
+RA-0294,2025-12-13 18:31,Prakasam,Ongole,State Highway,Pedestrian Collision,Two Wheeler,4,Fatigue,Minor,40,10,0,0,20,25,22791,Good,Overcast,Daylight,No,Not Applicable,Police Patrol,Highway Patrol,50
+RA-0295,2025-12-14 13:45,NTR,Jaggayyapeta,Major District Road,Collision - Two Wheeler and Car,Car,2,Signal Violation,Minor,30,20,0,0,14,15,33929,Fair,Clear,Dusk,Not Applicable,Yes,Public Report,Ambulance and Police,75
+RA-0296,2025-12-17 13:37,East Godavari,Kakinada,National Highway,Collision - Two Wheeler and Car,Two Wheeler,1,Unknown,Severe,60,64,2,0,10,43,114639,Fair,Clear,Daylight,Not Applicable,Not Applicable,Emergency Call,Ambulance and Police,73
+RA-0297,2025-12-17 21:10,Prakasam,Kandukur,State Highway,Multi-Vehicle Collision,Car,1,Unknown,Moderate,40,43,2,0,18,17,50482,Poor,Overcast,Daylight,Not Applicable,Yes,Police Patrol,Ambulance and Police,23
+RA-0298,2025-12-24 18:01,Guntur,Guntur,Major District Road,Car Collision,Bus,3,Over-Speeding,Fatal,100,105,3,0,13,280,145695,Good,Clear,Night - Unlit Road,Not Applicable,Not Applicable,Public Report,Ambulance and Police,68
+RA-0299,2025-12-25 11:22,Prakasam,Kandukur,National Highway,Head-On Collision,Auto Rickshaw,2,Fatigue,Moderate,60,34,1,0,13,7,270297,Fair,Clear,Daylight,Not Applicable,Not Applicable,Hospital Referral,Police,73
+RA-0300,2025-12-26 01:13,Prakasam,Chirala,Urban Road,Multi-Vehicle Collision,Two Wheeler,3,Distracted Driving,Fatal,40,22,0,0,14,80,161510,Fair,Foggy,Daylight,No,Not Applicable,Police Patrol,Police,25
+Disaster_ID,Incident_DateTime,District,City_Town,Disaster_Type,Severity,Weather_Conditions,Warning_Status,Estimated_Area_Affected_SqKm,People_Affected,People_Displaced,Injured_Persons,Fatalities,Emergency_Response_Time_Min,Response_Agencies,Response_Teams_Deployed,Relief_Supplies_Distributed,Estimated_Property_Damage_INR,Infrastructure_Affected,Incident_Duration_Hours,Relief_Operation_Status,Reported_Through
+DM-0001,2024-01-01 23:07,Krishna,Vijayawada,Industrial Accident,Low,Light Rain,Issued,1.17,117,3,0,0,36,Medical Emergency Team,1,54,85052,Public Facilities,7,Pending,Public Report
+DM-0002,2024-01-02 21:43,Vizianagaram,Nellimarla,Drought,Low,Clear,Issued,0.05,5,2,0,0,19,National Disaster Response Force,1,54,30545,Industrial Property,7,Partially Completed,Local Administration
+DM-0003,2024-01-05 13:24,Krishna,Vijayawada,Cyclone,Moderate,Storm,Under Monitoring,0.28,28,4,0,0,22,Medical Emergency Team,4,132,48615,Water Supply,7,In Progress,Weather Department
+DM-0004,2024-01-06 11:52,NTR,Vijayawada,Landslide,High,Light Rain,Issued,0.44,44,25,0,0,12,State Disaster Response Force,6,239,152409,Residential Buildings,68,Completed,Emergency Call
+DM-0005,2024-01-07 01:47,NTR,Tiruvuru,Earthquake,Moderate,Light Rain,Issued,1.59,159,6,0,0,17,State Disaster Response Force,6,144,220166,Public Facilities,14,In Progress,Public Report
+DM-0006,2024-01-07 15:38,East Godavari,Mandapeta,Drought,Moderate,Hot and Dry,Issued,0.94,94,6,1,0,12,Fire and Emergency Services,3,133,271234,Roads,2,Partially Completed,Local Administration
+DM-0007,2024-01-08 07:26,Srikakulam,Amadalavalasa,Flood,Moderate,Storm,Issued,1.8,180,7,0,0,45,Medical Emergency Team,2,132,52825,Water Supply,24,Pending,Weather Department
+DM-0008,2024-01-09 02:26,Guntur,Guntur,Flood,High,Heavy Rain,Issued,0.19,19,14,0,0,18,National Disaster Response Force,4,241,434160,Agricultural Land,63,In Progress,Weather Department
+DM-0009,2024-01-09 07:49,East Godavari,Kakinada,Heavy Rainfall,High,Heavy Rain,Issued,0.93,93,23,0,0,17,National Disaster Response Force,9,249,61666,Power Supply,44,In Progress,Weather Department
+DM-0010,2024-01-09 22:48,Prakasam,Kandukur,Forest Fire,Moderate,Clear,Issued,0.24,24,5,0,0,36,Medical Emergency Team,3,108,144032,Residential Buildings,7,In Progress,Weather Department
+DM-0011,2024-01-11 13:14,Anakapalli,Chodavaram,Cyclone,High,Strong Winds,Not Issued,0.16,16,15,2,0,19,Police Department,5,243,226770,Residential Buildings,23,In Progress,Public Report
+DM-0012,2024-01-15 00:28,Anakapalli,Narsipatnam,Heatwave,Low,Hot and Dry,Under Monitoring,0.33,33,1,0,0,32,Medical Emergency Team,1,56,22628,Public Facilities,5,Completed,Weather Department
+DM-0013,2024-01-20 01:51,Prakasam,Markapur,Cyclone,Moderate,Storm,Issued,0.5,50,9,1,0,20,Multiple Agencies,2,114,308099,Public Facilities,18,In Progress,Police
+DM-0014,2024-01-20 05:12,East Godavari,Rajamahendravaram,Building Collapse,Low,Storm,Issued,0.22,22,2,0,0,28,Municipal Corporation,1,50,151742,Public Facilities,2,Completed,Local Administration
+DM-0015,2024-01-23 22:07,Anakapalli,Anakapalli,Building Collapse,Critical,Heavy Rain,Issued,0.37,37,23,2,0,24,Medical Emergency Team,9,415,238931,Residential Buildings,37,Completed,Local Administration
+DM-0016,2024-01-24 20:57,Anakapalli,Yelamanchili,Forest Fire,High,Hot and Dry,Not Applicable,0.32,32,14,1,0,9,Municipal Corporation,6,249,164970,Agricultural Land,13,Completed,Weather Department
+DM-0017,2024-01-28 00:16,Visakhapatnam,Bheemunipatnam,Drought,Moderate,Humid,Under Monitoring,0.51,51,5,1,0,20,Police Department,2,126,598630,Roads,7,In Progress,Local Administration
+DM-0018,2024-02-03 09:25,Kakinada,Kakinada,Flood,Low,Storm,Not Issued,0.11,11,6,0,0,15,National Disaster Response Force,2,55,56459,Roads,3,Completed,Local Administration
+DM-0019,2024-02-03 23:19,East Godavari,Mandapeta,Industrial Accident,Moderate,Storm,Under Monitoring,0.16,16,10,0,0,32,Police Department,4,108,70069,Roads,14,In Progress,Weather Department
+DM-0020,2024-02-05 10:06,Visakhapatnam,Bheemunipatnam,Heavy Rainfall,High,Heavy Rain,Not Applicable,0.16,16,9,2,0,15,Municipal Corporation,4,251,47654,Roads,39,In Progress,Emergency Call
+DM-0021,2024-02-06 16:39,Vizianagaram,Nellimarla,Cyclone,Moderate,Heavy Rain,Issued,0.77,77,3,0,0,26,Multiple Agencies,2,125,527816,Residential Buildings,29,Partially Completed,Weather Department
+DM-0022,2024-02-09 03:16,NTR,Vijayawada,Heavy Rainfall,Low,Storm,Issued,0.97,97,1,1,0,25,Police Department,1,52,42092,Roads,9,Partially Completed,Public Report
+DM-0023,2024-02-11 15:25,Prakasam,Chirala,Cyclone,Moderate,Heavy Rain,Issued,0.49,49,5,2,0,34,Multiple Agencies,1,135,88734,Public Facilities,12,In Progress,Police
+DM-0024,2024-02-13 08:44,Kakinada,Samalkot,Flood,Moderate,Light Rain,Not Issued,0.19,19,5,1,0,10,Multiple Agencies,6,112,90263,Public Facilities,34,In Progress,Local Administration
+DM-0025,2024-02-17 08:27,Krishna,Vijayawada,Flood,High,Heavy Rain,Not Applicable,0.71,71,17,2,0,29,National Disaster Response Force,6,252,113901,Roads,51,Partially Completed,Police
+DM-0026,2024-02-25 16:20,Prakasam,Chirala,Drought,Moderate,Hot and Dry,Issued,0.11,11,9,1,0,20,Police Department,2,120,80787,Power Supply,39,In Progress,Weather Department
+DM-0027,2024-02-26 14:42,Kakinada,Tuni,Industrial Accident,High,Hot and Dry,Under Monitoring,1.28,128,23,2,0,18,National Disaster Response Force,5,232,1356596,Water Supply,39,Completed,Local Administration
+DM-0028,2024-02-28 04:28,Guntur,Tenali,Drought,Low,Hot and Dry,Under Monitoring,0.04,4,5,0,0,18,State Disaster Response Force,1,43,30879,Water Supply,11,In Progress,Public Report
+DM-0029,2024-02-28 06:35,Prakasam,Ongole,Earthquake,Moderate,Light Rain,Not Issued,0.62,62,13,0,0,35,Fire and Emergency Services,2,118,91416,Agricultural Land,4,In Progress,Public Report
+DM-0030,2024-02-28 09:01,Visakhapatnam,Visakhapatnam,Flood,Critical,Storm,Issued,1.26,126,23,2,0,27,State Disaster Response Force,6,448,611616,Roads,62,In Progress,Public Report
+DM-0031,2024-03-08 02:44,Guntur,Sattenapalle,Flood,High,Light Rain,Issued,1.21,121,13,0,0,28,Municipal Corporation,9,224,85450,Roads,49,Partially Completed,Emergency Call
+DM-0032,2024-03-09 18:12,Vizianagaram,Nellimarla,Flood,Moderate,Heavy Rain,Issued,0.48,48,7,0,0,13,Police Department,1,112,94663,Public Facilities,8,Pending,Local Administration
+DM-0033,2024-03-12 06:06,Krishna,Vijayawada,Cyclone,Moderate,Heavy Rain,Under Monitoring,1.05,105,9,0,0,19,Police Department,1,129,101213,Roads,2,Partially Completed,Weather Department
+DM-0034,2024-03-13 22:50,Prakasam,Chirala,Flood,Critical,Storm,Issued,3.48,348,25,2,0,22,Municipal Corporation,5,424,1141183,Public Facilities,5,In Progress,Emergency Call
+DM-0035,2024-03-23 19:16,NTR,Tiruvuru,Landslide,Moderate,Light Rain,Not Applicable,0.37,37,8,0,0,17,Municipal Corporation,2,124,130692,Power Supply,14,In Progress,Emergency Call
+DM-0036,2024-03-27 17:13,Vizianagaram,Bobbili,Forest Fire,Moderate,Clear,Under Monitoring,0.32,32,6,1,0,25,Medical Emergency Team,3,118,757146,Roads,5,Partially Completed,Emergency Call
+DM-0037,2024-03-29 12:23,Vizianagaram,Bobbili,Heavy Rainfall,Moderate,Strong Winds,Issued,0.75,75,9,2,0,33,Municipal Corporation,5,119,92359,Public Facilities,15,Partially Completed,Weather Department
+DM-0038,2024-03-31 22:45,Krishna,Gudivada,Landslide,Low,Heavy Rain,Issued,0.19,19,6,0,0,33,Fire and Emergency Services,2,55,40214,Water Supply,5,Pending,Local Administration
+DM-0039,2024-04-01 17:49,Prakasam,Markapur,Heavy Rainfall,High,Strong Winds,Not Applicable,0.42,42,17,0,0,23,Fire and Emergency Services,3,215,566870,Residential Buildings,85,Completed,Police
+DM-0040,2024-04-07 16:42,East Godavari,Mandapeta,Heavy Rainfall,Moderate,Strong Winds,Issued,0.18,18,6,0,0,17,Police Department,3,107,38078,Industrial Property,20,Partially Completed,Emergency Call
+DM-0041,2024-04-07 17:58,Kakinada,Samalkot,Heatwave,Low,Hot and Dry,Not Issued,0.19,19,4,0,0,25,Fire and Emergency Services,2,57,146087,Roads,1,In Progress,Weather Department
+DM-0042,2024-04-07 21:49,Guntur,Tenali,Chemical Spill,Low,Storm,Issued,0.2,20,6,0,0,30,Police Department,2,51,16161,Roads,4,In Progress,Emergency Call
+DM-0043,2024-04-14 22:25,Vizianagaram,Nellimarla,Drought,High,Hot and Dry,Under Monitoring,1.09,109,17,1,0,16,Municipal Corporation,10,236,253802,Residential Buildings,66,In Progress,Automated Monitoring
+DM-0044,2024-04-18 15:09,Anakapalli,Anakapalli,Flood,High,Storm,Issued,0.45,45,17,1,0,30,State Disaster Response Force,4,247,168534,Roads,6,In Progress,Public Report
+DM-0045,2024-04-21 18:48,Guntur,Mangalagiri,Cyclone,High,Heavy Rain,Issued,0.36,36,11,0,0,13,Fire and Emergency Services,6,234,881387,Public Facilities,16,Pending,Emergency Call
+DM-0046,2024-04-23 18:26,Anakapalli,Chodavaram,Industrial Accident,Moderate,Light Rain,Not Issued,0.23,23,6,0,0,23,Police Department,6,114,22933,Industrial Property,24,In Progress,Emergency Call
+DM-0047,2024-04-29 02:29,Visakhapatnam,Anakapalle,Chemical Spill,Critical,Clear,Issued,2.69,269,30,1,0,25,Medical Emergency Team,6,404,585220,Residential Buildings,1,In Progress,Automated Monitoring
+DM-0048,2024-05-01 15:17,Anakapalli,Anakapalli,Flood,High,Storm,Not Applicable,1.1,110,13,0,0,24,State Disaster Response Force,7,259,474398,Roads,6,Completed,Local Administration
+DM-0049,2024-05-02 09:26,Prakasam,Kandukur,Industrial Accident,Low,Strong Winds,Issued,0.15,15,3,0,0,38,State Disaster Response Force,2,54,43821,Industrial Property,7,In Progress,Public Report
+DM-0050,2024-05-04 07:29,Krishna,Gudivada,Heatwave,Critical,Hot and Dry,Not Issued,1.14,114,32,0,1,20,Fire and Emergency Services,10,410,549761,Water Supply,85,Pending,Public Report
+DM-0051,2024-05-07 06:13,Kakinada,Tuni,Drought,Critical,Humid,Issued,2.05,205,35,1,0,21,National Disaster Response Force,10,420,1481388,Residential Buildings,3,Completed,Local Administration
+DM-0052,2024-05-08 11:46,Srikakulam,Srikakulam,Flood,Low,Light Rain,Under Monitoring,0.3,30,4,0,0,31,Multiple Agencies,1,74,93212,Agricultural Land,8,In Progress,Weather Department
+DM-0053,2024-05-10 00:04,Guntur,Guntur,Drought,Moderate,Clear,Under Monitoring,0.69,69,10,2,0,30,Fire and Emergency Services,4,121,152917,Water Supply,14,In Progress,Public Report
+DM-0054,2024-05-10 13:27,Guntur,Tenali,Cyclone,Low,Heavy Rain,Issued,1.3,130,4,1,0,24,State Disaster Response Force,5,43,61137,Industrial Property,6,Pending,Local Administration
+DM-0055,2024-05-10 22:58,NTR,Tiruvuru,Chemical Spill,Moderate,Heavy Rain,Issued,0.17,17,10,0,0,42,Medical Emergency Team,3,101,70339,Power Supply,18,In Progress,Local Administration
+DM-0056,2024-05-11 04:54,Guntur,Mangalagiri,Lightning Strike,Critical,Humid,Not Issued,2.36,236,39,2,1,23,National Disaster Response Force,5,452,129670,Power Supply,34,In Progress,Weather Department
+DM-0057,2024-05-12 12:14,Vizianagaram,Vizianagaram,Cyclone,High,Heavy Rain,Issued,0.06,6,22,0,0,19,Police Department,4,233,466626,Roads,17,In Progress,Public Report
+DM-0058,2024-05-12 21:35,Kakinada,Pithapuram,Drought,Moderate,Hot and Dry,Issued,0.3,30,6,1,0,21,National Disaster Response Force,3,124,63275,Residential Buildings,9,In Progress,Emergency Call
+DM-0059,2024-05-14 18:34,Prakasam,Kandukur,Chemical Spill,Low,Hot and Dry,Issued,0.33,33,2,0,0,28,Medical Emergency Team,3,63,63952,Agricultural Land,1,Partially Completed,Emergency Call
+DM-0060,2024-05-15 18:05,East Godavari,Amalapuram,Lightning Strike,Critical,Heavy Rain,Not Issued,0.64,64,36,0,0,26,Medical Emergency Team,4,417,322094,Power Supply,30,Completed,Weather Department
+DM-0061,2024-05-16 18:31,Srikakulam,Palasa,Forest Fire,Moderate,Hot and Dry,Issued,0.09,9,12,0,0,26,Municipal Corporation,3,142,10978,Agricultural Land,16,In Progress,Public Report
+DM-0062,2024-05-17 22:22,Anakapalli,Yelamanchili,Cyclone,Low,Storm,Issued,0.32,32,5,0,0,25,Fire and Emergency Services,1,57,109817,Agricultural Land,9,Completed,Weather Department
+DM-0063,2024-05-24 06:38,Srikakulam,Srikakulam,Flood,Low,Strong Winds,Not Applicable,0.07,7,4,0,0,38,Municipal Corporation,2,59,95870,Water Supply,5,In Progress,Automated Monitoring
+DM-0064,2024-05-24 22:50,NTR,Nandigama,Heavy Rainfall,High,Light Rain,Under Monitoring,2.33,233,22,1,0,43,Police Department,5,244,147706,Residential Buildings,16,Partially Completed,Police
+DM-0065,2024-05-26 13:36,Guntur,Guntur,Flood,Moderate,Heavy Rain,Issued,0.82,82,10,2,0,26,Police Department,1,109,860974,Public Facilities,7,Completed,Emergency Call
+DM-0066,2024-06-03 12:59,Srikakulam,Palasa,Heavy Rainfall,High,Light Rain,Under Monitoring,0.17,17,25,1,0,47,Municipal Corporation,3,229,572735,Public Facilities,26,Partially Completed,Public Report
+DM-0067,2024-06-05 04:13,Visakhapatnam,Bheemunipatnam,Flood,High,Heavy Rain,Not Applicable,0.49,49,12,0,0,22,Medical Emergency Team,5,236,326135,Power Supply,33,Completed,Emergency Call
+DM-0068,2024-06-13 22:33,Guntur,Guntur,Cyclone,Moderate,Storm,Under Monitoring,0.8,80,8,0,0,22,Fire and Emergency Services,1,118,237419,Industrial Property,12,Partially Completed,Weather Department
+DM-0069,2024-06-17 01:22,Anakapalli,Chodavaram,Landslide,High,Strong Winds,Issued,0.67,67,10,2,0,37,Police Department,5,207,385810,Power Supply,17,In Progress,Emergency Call
+DM-0070,2024-06-18 23:44,NTR,Nandigama,Flood,High,Light Rain,Issued,9.58,958,12,1,0,17,State Disaster Response Force,8,269,1938169,Power Supply,25,In Progress,Public Report
+DM-0071,2024-06-21 17:53,Visakhapatnam,Visakhapatnam,Earthquake,Moderate,Heavy Rain,Not Applicable,0.4,40,9,0,0,19,Municipal Corporation,3,138,593775,Power Supply,22,In Progress,Weather Department
+DM-0072,2024-06-22 02:54,Guntur,Guntur,Lightning Strike,High,Clear,Not Issued,0.11,11,23,0,0,27,Medical Emergency Team,4,233,128751,Industrial Property,39,Partially Completed,Weather Department
+DM-0073,2024-06-23 10:09,Kakinada,Tuni,Heavy Rainfall,Moderate,Heavy Rain,Issued,0.16,16,12,0,0,33,Municipal Corporation,4,123,1262366,Agricultural Land,14,Partially Completed,Weather Department
+DM-0074,2024-06-27 14:51,Guntur,Sattenapalle,Flood,High,Light Rain,Not Applicable,2.48,248,19,0,0,31,Municipal Corporation,4,251,175236,Power Supply,30,Pending,Local Administration
+DM-0075,2024-06-28 05:25,Krishna,Machilipatnam,Industrial Accident,Low,Storm,Under Monitoring,0.38,38,6,0,0,16,Multiple Agencies,2,47,25088,Agricultural Land,3,Completed,Police
+DM-0076,2024-06-29 11:18,NTR,Jaggayyapeta,Cyclone,Moderate,Storm,Issued,0.75,75,7,2,0,14,Police Department,2,145,415721,Public Facilities,35,Partially Completed,Local Administration
+DM-0077,2024-06-30 00:57,East Godavari,Rajamahendravaram,Landslide,Moderate,Heavy Rain,Not Applicable,0.41,41,6,2,0,20,Medical Emergency Team,6,142,522073,Public Facilities,32,Pending,Local Administration
+DM-0078,2024-07-02 07:26,Prakasam,Chirala,Drought,Low,Clear,Not Applicable,0.07,7,4,0,0,37,Fire and Emergency Services,4,63,97415,Roads,2,Partially Completed,Local Administration
+DM-0079,2024-07-06 00:48,East Godavari,Kakinada,Forest Fire,Low,Clear,Not Issued,0.06,6,6,1,0,25,Police Department,2,42,345676,Water Supply,6,In Progress,Emergency Call
+DM-0080,2024-07-08 05:32,Visakhapatnam,Gajuwaka,Forest Fire,Moderate,Hot and Dry,Issued,0.15,15,8,2,0,8,Multiple Agencies,3,125,221460,Public Facilities,7,In Progress,Emergency Call
+DM-0081,2024-07-10 01:32,Vizianagaram,Vizianagaram,Heavy Rainfall,High,Heavy Rain,Under Monitoring,0.3,30,25,1,0,22,National Disaster Response Force,6,244,118723,Water Supply,29,Partially Completed,Police
+DM-0082,2024-07-13 07:28,Srikakulam,Srikakulam,Landslide,Moderate,Strong Winds,Issued,0.18,18,9,0,0,29,Municipal Corporation,4,128,100438,Public Facilities,14,Pending,Emergency Call
+DM-0083,2024-07-15 17:18,Guntur,Guntur,Earthquake,Low,Light Rain,Issued,0.02,2,4,2,0,28,Fire and Emergency Services,1,53,415882,Water Supply,6,In Progress,Weather Department
+DM-0084,2024-07-18 21:44,Guntur,Tenali,Industrial Accident,Critical,Strong Winds,Under Monitoring,6.08,608,24,1,0,38,National Disaster Response Force,8,419,673756,Roads,29,Pending,Emergency Call
+DM-0085,2024-07-19 22:18,East Godavari,Mandapeta,Flood,Low,Light Rain,Under Monitoring,0.1,10,2,0,0,16,Police Department,2,53,27847,Agricultural Land,4,In Progress,Public Report
+DM-0086,2024-07-21 03:29,NTR,Jaggayyapeta,Chemical Spill,Moderate,Hot and Dry,Issued,0.35,35,9,0,0,21,Fire and Emergency Services,2,119,286694,Roads,4,In Progress,Emergency Call
+DM-0087,2024-07-24 14:18,NTR,Jaggayyapeta,Landslide,High,Heavy Rain,Issued,0.71,71,16,0,0,13,Medical Emergency Team,11,227,176351,Residential Buildings,29,Pending,Weather Department
+DM-0088,2024-07-25 15:58,Srikakulam,Tekkali,Industrial Accident,Low,Clear,Issued,0.21,21,5,0,0,37,Municipal Corporation,1,57,389735,Residential Buildings,2,Partially Completed,Weather Department
+DM-0089,2024-07-27 10:38,Kakinada,Tuni,Cyclone,Moderate,Heavy Rain,Issued,1.65,165,15,1,0,8,National Disaster Response Force,2,111,216906,Public Facilities,38,Completed,Public Report
+DM-0090,2024-07-29 01:02,Kakinada,Pithapuram,Landslide,Moderate,Light Rain,Issued,0.14,14,11,1,0,27,State Disaster Response Force,4,123,474735,Power Supply,4,Completed,Local Administration
+DM-0091,2024-07-31 09:46,Visakhapatnam,Bheemunipatnam,Industrial Accident,Moderate,Light Rain,Not Issued,0.39,39,10,0,0,35,State Disaster Response Force,3,106,78208,Roads,21,Partially Completed,Public Report
+DM-0092,2024-08-05 13:32,Krishna,Gudivada,Earthquake,Critical,Clear,Issued,1.9,190,24,2,0,25,Municipal Corporation,16,413,906523,Power Supply,25,In Progress,Automated Monitoring
+DM-0093,2024-08-06 00:40,Vizianagaram,Vizianagaram,Lightning Strike,Critical,Heavy Rain,Issued,0.29,29,28,2,0,9,Multiple Agencies,8,423,328748,Industrial Property,76,Pending,Public Report
+DM-0094,2024-08-08 16:47,Krishna,Vijayawada,Heavy Rainfall,High,Heavy Rain,Not Applicable,0.7,70,13,2,0,18,National Disaster Response Force,2,236,111504,Public Facilities,4,In Progress,Emergency Call
+DM-0095,2024-08-11 09:36,Srikakulam,Palasa,Industrial Accident,Moderate,Heavy Rain,Issued,0.63,63,11,4,0,28,Municipal Corporation,3,112,73613,Agricultural Land,9,Partially Completed,Weather Department
+DM-0096,2024-08-15 16:59,NTR,Jaggayyapeta,Lightning Strike,Critical,Storm,Not Applicable,2.35,235,26,4,0,16,National Disaster Response Force,12,406,238006,Public Facilities,33,In Progress,Local Administration
+DM-0097,2024-08-21 12:26,Vizianagaram,Gajapathinagaram,Cyclone,Moderate,Storm,Issued,1.86,186,6,0,0,17,Fire and Emergency Services,2,123,157244,Industrial Property,11,In Progress,Weather Department
+DM-0098,2024-08-22 02:24,Srikakulam,Amadalavalasa,Heavy Rainfall,Low,Light Rain,Issued,0.64,64,5,1,0,24,Municipal Corporation,1,58,70282,Agricultural Land,13,Partially Completed,Emergency Call
+DM-0099,2024-08-27 03:43,Srikakulam,Tekkali,Cyclone,Critical,Light Rain,Issued,0.67,67,37,5,0,32,Multiple Agencies,7,410,1678044,Industrial Property,28,In Progress,Police
+DM-0100,2024-08-28 13:06,Srikakulam,Srikakulam,Building Collapse,High,Heavy Rain,Not Issued,0.42,42,13,0,0,31,Police Department,6,241,818013,Residential Buildings,29,Partially Completed,Weather Department
+DM-0101,2024-08-28 14:39,Visakhapatnam,Gajuwaka,Cyclone,Low,Heavy Rain,Under Monitoring,0.47,47,4,0,0,31,Municipal Corporation,1,54,28935,Public Facilities,3,In Progress,Emergency Call
+DM-0102,2024-08-31 14:59,Krishna,Gudivada,Heavy Rainfall,Low,Storm,Issued,0.18,18,2,0,0,33,Multiple Agencies,2,52,23685,Public Facilities,2,In Progress,Local Administration
+DM-0103,2024-09-06 12:05,Kakinada,Samalkot,Heavy Rainfall,High,Strong Winds,Issued,0.61,61,14,1,0,6,Municipal Corporation,5,232,812128,Power Supply,86,Partially Completed,Emergency Call
+DM-0104,2024-09-10 04:25,Vizianagaram,Nellimarla,Cyclone,High,Light Rain,Issued,0.35,35,16,0,0,7,Multiple Agencies,5,247,53013,Public Facilities,72,Completed,Emergency Call
+DM-0105,2024-09-10 13:42,NTR,Tiruvuru,Heatwave,High,Clear,Not Issued,0.67,67,19,0,0,16,Police Department,7,246,651042,Roads,34,Partially Completed,Emergency Call
+DM-0106,2024-09-11 18:58,Guntur,Guntur,Landslide,Moderate,Heavy Rain,Issued,0.15,15,7,0,0,20,Medical Emergency Team,2,117,189729,Power Supply,6,In Progress,Weather Department
+DM-0107,2024-09-15 23:37,Prakasam,Chirala,Flood,Low,Heavy Rain,Issued,0.05,5,1,0,0,33,Police Department,2,57,309374,Roads,6,Pending,Police
+DM-0108,2024-09-16 02:21,East Godavari,Amalapuram,Heatwave,Low,Hot and Dry,Issued,0.15,15,3,1,0,20,Medical Emergency Team,1,59,57202,Public Facilities,8,In Progress,Emergency Call
+DM-0109,2024-09-16 04:48,Prakasam,Kandukur,Industrial Accident,Low,Storm,Issued,0.05,5,3,0,0,24,Multiple Agencies,1,54,50436,Power Supply,6,Completed,Local Administration
+DM-0110,2024-09-17 04:17,Prakasam,Ongole,Drought,Moderate,Clear,Issued,0.4,40,10,0,0,19,Municipal Corporation,4,123,601546,Residential Buildings,9,In Progress,Weather Department
+DM-0111,2024-09-19 11:42,Krishna,Vijayawada,Cyclone,Critical,Light Rain,Issued,4.93,493,31,2,0,15,Multiple Agencies,7,392,257450,Agricultural Land,82,In Progress,Police
+DM-0112,2024-09-21 01:35,Guntur,Tenali,Lightning Strike,High,Storm,Issued,1.69,169,9,1,0,26,Police Department,2,271,163941,Agricultural Land,24,In Progress,Weather Department
+DM-0113,2024-09-25 04:59,Guntur,Mangalagiri,Flood,Low,Storm,Not Applicable,0.16,16,7,1,0,14,Multiple Agencies,1,62,39671,Water Supply,4,Partially Completed,Public Report
+DM-0114,2024-09-29 13:00,Anakapalli,Chodavaram,Industrial Accident,Low,Hot and Dry,Issued,0.12,12,2,0,0,14,Medical Emergency Team,1,48,156863,Industrial Property,7,Completed,Police
+DM-0115,2024-10-04 08:00,NTR,Tiruvuru,Forest Fire,Low,Hot and Dry,Issued,0.15,15,4,0,0,32,Medical Emergency Team,2,49,24706,Roads,7,Completed,Weather Department
+DM-0116,2024-10-06 02:26,Krishna,Nuzvid,Cyclone,High,Light Rain,Issued,0.57,57,13,0,0,23,National Disaster Response Force,8,216,1410736,Public Facilities,55,In Progress,Automated Monitoring
+DM-0117,2024-10-06 05:34,Krishna,Nuzvid,Heavy Rainfall,Moderate,Heavy Rain,Under Monitoring,0.14,14,3,2,0,30,Municipal Corporation,2,122,99060,Public Facilities,3,In Progress,Automated Monitoring
+DM-0118,2024-10-08 06:49,Guntur,Sattenapalle,Cyclone,Moderate,Storm,Not Issued,0.27,27,8,1,0,14,Fire and Emergency Services,4,123,86686,Industrial Property,22,In Progress,Public Report
+DM-0119,2024-10-08 18:54,Guntur,Tenali,Flood,Critical,Strong Winds,Issued,1.24,124,30,2,0,7,Multiple Agencies,10,406,1558192,Roads,25,In Progress,Local Administration
+DM-0120,2024-10-11 14:19,Visakhapatnam,Bheemunipatnam,Cyclone,Critical,Heavy Rain,Issued,0.38,38,27,1,0,31,Medical Emergency Team,11,441,728195,Residential Buildings,83,In Progress,Local Administration
+DM-0121,2024-10-13 11:54,Kakinada,Pithapuram,Heavy Rainfall,Moderate,Strong Winds,Under Monitoring,0.04,4,4,1,0,19,Municipal Corporation,3,127,351182,Roads,1,In Progress,Public Report
+DM-0122,2024-10-14 07:13,Visakhapatnam,Visakhapatnam,Heatwave,Moderate,Clear,Under Monitoring,0.23,23,7,0,0,24,Municipal Corporation,2,114,350731,Public Facilities,23,Pending,Public Report
+DM-0123,2024-10-14 08:29,Vizianagaram,Vizianagaram,Cyclone,Critical,Storm,Issued,1.02,102,23,0,0,25,Police Department,9,437,314526,Public Facilities,62,Completed,Automated Monitoring
+DM-0124,2024-10-17 00:34,East Godavari,Kakinada,Flood,Moderate,Strong Winds,Not Issued,0.52,52,8,0,1,23,Police Department,4,128,312357,Power Supply,12,Completed,Local Administration
+DM-0125,2024-10-17 17:31,Kakinada,Samalkot,Forest Fire,High,Clear,Issued,0.33,33,22,2,0,26,National Disaster Response Force,4,215,45392,Agricultural Land,7,In Progress,Public Report
+DM-0126,2024-10-19 07:10,Kakinada,Samalkot,Forest Fire,High,Humid,Not Applicable,8.43,843,7,1,0,29,Municipal Corporation,4,257,1156073,Residential Buildings,45,In Progress,Weather Department
+DM-0127,2024-10-23 10:13,Prakasam,Chirala,Cyclone,High,Storm,Under Monitoring,1.28,128,23,1,0,31,Multiple Agencies,4,221,163987,Roads,30,Partially Completed,Emergency Call
+DM-0128,2024-10-25 02:50,Anakapalli,Yelamanchili,Flood,High,Storm,Issued,0.97,97,15,1,0,22,Multiple Agencies,5,226,2018728,Industrial Property,83,Partially Completed,Emergency Call
+DM-0129,2024-10-25 20:01,Kakinada,Kakinada,Heavy Rainfall,High,Light Rain,Issued,2.11,211,10,0,0,22,Multiple Agencies,8,239,86992,Industrial Property,32,Pending,Local Administration
+DM-0130,2024-10-26 19:12,Anakapalli,Narsipatnam,Cyclone,Low,Storm,Under Monitoring,0.17,17,6,0,0,29,National Disaster Response Force,2,54,170170,Public Facilities,1,Completed,Automated Monitoring
+DM-0131,2024-11-01 11:38,Kakinada,Pithapuram,Drought,High,Hot and Dry,Issued,2.92,292,21,0,0,18,National Disaster Response Force,1,239,1237771,Public Facilities,84,In Progress,Emergency Call
+DM-0132,2024-11-07 02:39,Srikakulam,Tekkali,Cyclone,High,Heavy Rain,Issued,0.69,69,15,1,0,19,State Disaster Response Force,7,245,62863,Industrial Property,48,Partially Completed,Automated Monitoring
+DM-0133,2024-11-07 03:27,Prakasam,Ongole,Drought,Moderate,Hot and Dry,Issued,0.05,5,5,0,0,30,Multiple Agencies,5,124,435111,Agricultural Land,10,In Progress,Police
+DM-0134,2024-11-08 02:54,Guntur,Sattenapalle,Cyclone,High,Storm,Issued,0.38,38,21,0,0,22,Municipal Corporation,5,242,452496,Agricultural Land,47,In Progress,Local Administration
+DM-0135,2024-11-08 04:50,NTR,Vijayawada,Drought,Low,Clear,Not Issued,0.3,30,3,0,0,25,Police Department,1,59,75861,Industrial Property,6,Partially Completed,Weather Department
+DM-0136,2024-11-16 00:58,NTR,Vijayawada,Industrial Accident,Moderate,Humid,Under Monitoring,0.23,23,11,0,0,21,State Disaster Response Force,1,127,120792,Power Supply,9,Completed,Police
+DM-0137,2024-11-17 12:58,NTR,Jaggayyapeta,Heavy Rainfall,Low,Storm,Not Issued,1.41,141,5,1,0,23,Municipal Corporation,3,55,42911,Power Supply,12,Pending,Local Administration
+DM-0138,2024-11-19 20:16,NTR,Vijayawada,Lightning Strike,Moderate,Storm,Under Monitoring,0.28,28,3,0,0,23,Fire and Emergency Services,2,125,161149,Public Facilities,34,Partially Completed,Public Report
+DM-0139,2024-11-23 03:48,Prakasam,Kandukur,Drought,High,Clear,Under Monitoring,2.24,224,15,1,0,29,Multiple Agencies,3,251,1089535,Public Facilities,88,Completed,Local Administration
+DM-0140,2024-11-26 19:38,NTR,Vijayawada,Cyclone,Low,Heavy Rain,Issued,0.22,22,8,0,0,14,State Disaster Response Force,2,44,22459,Water Supply,5,In Progress,Public Report
+DM-0141,2024-12-01 09:42,Guntur,Tenali,Heavy Rainfall,Low,Storm,Under Monitoring,0.57,57,2,0,0,21,Police Department,3,45,50923,Public Facilities,11,Partially Completed,Weather Department
+DM-0142,2024-12-02 02:31,Guntur,Sattenapalle,Earthquake,High,Heavy Rain,Not Applicable,0.55,55,17,2,0,10,Municipal Corporation,5,248,1163276,Industrial Property,38,Completed,Emergency Call
+DM-0143,2024-12-02 08:39,NTR,Jaggayyapeta,Flood,Critical,Light Rain,Under Monitoring,1.08,108,31,0,0,26,National Disaster Response Force,12,396,1033281,Agricultural Land,88,Partially Completed,Public Report
+DM-0144,2024-12-07 07:19,Prakasam,Chirala,Industrial Accident,High,Humid,Issued,0.56,56,12,4,0,25,National Disaster Response Force,1,221,201186,Residential Buildings,14,Partially Completed,Public Report
+DM-0145,2024-12-07 12:07,Vizianagaram,Bobbili,Earthquake,Moderate,Clear,Not Applicable,0.45,45,7,0,0,5,Municipal Corporation,1,116,129845,Public Facilities,14,Completed,Local Administration
+DM-0146,2024-12-11 03:54,Krishna,Nuzvid,Flood,High,Strong Winds,Issued,0.11,11,18,3,1,14,Fire and Emergency Services,5,231,486813,Power Supply,20,Completed,Weather Department
+DM-0147,2024-12-11 14:46,Kakinada,Samalkot,Drought,High,Humid,Issued,0.39,39,12,0,0,11,National Disaster Response Force,6,240,58381,Power Supply,31,In Progress,Weather Department
+DM-0148,2024-12-12 21:58,Kakinada,Kakinada,Industrial Accident,Moderate,Humid,Not Issued,0.16,16,8,0,0,28,Municipal Corporation,4,113,305635,Industrial Property,17,Completed,Emergency Call
+DM-0149,2024-12-13 22:40,NTR,Tiruvuru,Lightning Strike,Low,Clear,Issued,0.07,7,5,0,0,18,National Disaster Response Force,1,59,80140,Agricultural Land,10,In Progress,Public Report
+DM-0150,2024-12-18 06:28,Prakasam,Markapur,Cyclone,Critical,Heavy Rain,Not Applicable,0.52,52,31,2,0,19,Medical Emergency Team,7,437,1846145,Water Supply,26,Partially Completed,Local Administration
+DM-0151,2024-12-19 18:57,Prakasam,Markapur,Heatwave,High,Clear,Issued,0.29,29,21,0,0,21,Municipal Corporation,3,209,1038767,Power Supply,26,Partially Completed,Weather Department
+DM-0152,2024-12-20 23:00,Krishna,Gudivada,Cyclone,Moderate,Heavy Rain,Under Monitoring,0.2,20,8,0,1,30,State Disaster Response Force,2,104,667381,Residential Buildings,28,In Progress,Emergency Call
+DM-0153,2024-12-21 06:57,Kakinada,Kakinada,Flood,Moderate,Heavy Rain,Issued,0.42,42,6,0,0,14,Multiple Agencies,3,112,61836,Roads,30,Partially Completed,Emergency Call
+DM-0154,2024-12-22 04:57,East Godavari,Amalapuram,Heatwave,Moderate,Clear,Issued,0.07,7,4,0,0,29,Police Department,4,117,398373,Residential Buildings,7,In Progress,Emergency Call
+DM-0155,2024-12-23 11:15,Srikakulam,Palasa,Heatwave,Moderate,Humid,Issued,0.25,25,8,0,0,37,Medical Emergency Team,5,114,53448,Power Supply,40,Partially Completed,Automated Monitoring
+DM-0156,2024-12-25 16:54,East Godavari,Amalapuram,Lightning Strike,Moderate,Storm,Issued,0.34,34,8,0,0,13,State Disaster Response Force,2,117,641108,Residential Buildings,30,In Progress,Emergency Call
+DM-0157,2024-12-26 21:38,Visakhapatnam,Anakapalle,Heatwave,Moderate,Hot and Dry,Not Issued,0.37,37,7,0,0,25,Multiple Agencies,1,113,166643,Power Supply,8,In Progress,Local Administration
+DM-0158,2024-12-28 03:07,Prakasam,Kandukur,Heavy Rainfall,High,Light Rain,Under Monitoring,0.58,58,12,1,0,40,Medical Emergency Team,6,240,287424,Roads,64,Completed,Public Report
+DM-0159,2024-12-28 06:45,Kakinada,Samalkot,Cyclone,Critical,Light Rain,Issued,2.09,209,23,1,0,31,State Disaster Response Force,5,474,137724,Roads,16,In Progress,Police
+DM-0160,2025-01-05 22:43,Prakasam,Chirala,Earthquake,Low,Heavy Rain,Not Applicable,0.21,21,5,0,1,30,State Disaster Response Force,3,61,139200,Industrial Property,4,Completed,Automated Monitoring
+DM-0161,2025-01-07 04:15,Krishna,Gudivada,Flood,Moderate,Strong Winds,Not Applicable,0.39,39,13,2,0,18,State Disaster Response Force,3,126,122882,Public Facilities,9,In Progress,Weather Department
+DM-0162,2025-01-07 22:05,Prakasam,Kandukur,Heatwave,Moderate,Hot and Dry,Not Applicable,0.21,21,7,0,0,41,Police Department,3,124,456393,Power Supply,22,Partially Completed,Local Administration
+DM-0163,2025-01-08 03:30,Guntur,Guntur,Chemical Spill,High,Clear,Issued,1.11,111,14,0,0,23,Medical Emergency Team,8,250,241105,Agricultural Land,33,Completed,Weather Department
+DM-0164,2025-01-10 08:57,Krishna,Vijayawada,Forest Fire,Low,Clear,Issued,0.51,51,4,0,0,30,Fire and Emergency Services,1,56,316905,Roads,14,Completed,Public Report
+DM-0165,2025-01-11 05:44,Guntur,Mangalagiri,Lightning Strike,High,Heavy Rain,Issued,2.04,204,22,0,0,21,Multiple Agencies,7,230,752366,Industrial Property,32,Pending,Public Report
+DM-0166,2025-01-13 22:02,Prakasam,Chirala,Cyclone,Critical,Heavy Rain,Issued,6.36,636,22,0,0,35,Medical Emergency Team,6,432,577103,Residential Buildings,86,In Progress,Local Administration
+DM-0167,2025-01-17 14:58,Visakhapatnam,Anakapalle,Flood,Low,Heavy Rain,Issued,0.05,5,5,0,0,22,Medical Emergency Team,1,66,24760,Power Supply,4,Completed,Weather Department
+DM-0168,2025-01-18 17:46,Prakasam,Kandukur,Flood,Low,Heavy Rain,Under Monitoring,0.08,8,5,0,0,31,Fire and Emergency Services,2,62,162148,Power Supply,5,In Progress,Public Report
+DM-0169,2025-01-19 17:44,Vizianagaram,Nellimarla,Industrial Accident,Moderate,Clear,Issued,0.15,15,14,2,0,16,State Disaster Response Force,1,113,89340,Industrial Property,10,In Progress,Public Report
+DM-0170,2025-01-19 23:21,Krishna,Vijayawada,Forest Fire,Low,Hot and Dry,Issued,0.02,2,4,0,0,15,Municipal Corporation,1,56,316732,Power Supply,8,In Progress,Weather Department
+DM-0171,2025-01-22 12:30,Vizianagaram,Vizianagaram,Heatwave,Low,Humid,Issued,0.05,5,5,0,0,18,Fire and Emergency Services,3,49,29517,Power Supply,11,In Progress,Public Report
+DM-0172,2025-01-24 17:08,Vizianagaram,Nellimarla,Forest Fire,High,Hot and Dry,Under Monitoring,1.72,172,23,3,0,17,State Disaster Response Force,2,254,933940,Industrial Property,13,Completed,Weather Department
+DM-0173,2025-01-25 18:57,Visakhapatnam,Bheemunipatnam,Earthquake,Moderate,Storm,Under Monitoring,0.38,38,7,3,0,25,Medical Emergency Team,2,113,191407,Roads,11,Partially Completed,Weather Department
+DM-0174,2025-01-26 06:13,Guntur,Sattenapalle,Chemical Spill,Moderate,Clear,Issued,0.49,49,6,0,0,20,Fire and Emergency Services,3,122,144518,Industrial Property,11,Completed,Emergency Call
+DM-0175,2025-01-31 03:15,Krishna,Gudivada,Heavy Rainfall,High,Storm,Under Monitoring,1.23,123,13,0,0,28,Multiple Agencies,5,222,145153,Public Facilities,70,In Progress,Local Administration
+DM-0176,2025-02-04 09:59,Krishna,Machilipatnam,Forest Fire,Critical,Clear,Under Monitoring,0.92,92,32,4,0,13,National Disaster Response Force,10,403,303199,Agricultural Land,69,Completed,Weather Department
+DM-0177,2025-02-09 07:42,Kakinada,Kakinada,Landslide,Moderate,Storm,Not Issued,0.76,76,5,1,0,26,Municipal Corporation,3,109,147503,Agricultural Land,7,In Progress,Automated Monitoring
+DM-0178,2025-02-13 02:07,Guntur,Tenali,Cyclone,Critical,Heavy Rain,Under Monitoring,0.33,33,30,0,0,19,Police Department,11,450,482418,Water Supply,75,Completed,Weather Department
+DM-0179,2025-02-15 21:05,Kakinada,Tuni,Heavy Rainfall,Moderate,Heavy Rain,Issued,1.14,114,12,1,0,27,State Disaster Response Force,3,121,90644,Agricultural Land,35,In Progress,Weather Department
+DM-0180,2025-02-20 06:55,Kakinada,Pithapuram,Cyclone,Moderate,Storm,Issued,0.07,7,9,0,0,29,Multiple Agencies,2,124,290060,Water Supply,7,In Progress,Weather Department
+DM-0181,2025-02-20 10:31,Vizianagaram,Vizianagaram,Drought,Critical,Clear,Not Issued,0.21,21,26,3,1,14,Fire and Emergency Services,7,404,609714,Residential Buildings,36,In Progress,Local Administration
+DM-0182,2025-02-23 00:17,NTR,Nandigama,Cyclone,High,Light Rain,Issued,0.97,97,14,0,0,14,Fire and Emergency Services,3,245,300770,Power Supply,23,In Progress,Weather Department
+DM-0183,2025-03-01 12:13,Krishna,Nuzvid,Lightning Strike,High,Hot and Dry,Not Issued,1.99,199,20,0,0,30,Multiple Agencies,8,229,356452,Power Supply,8,Partially Completed,Emergency Call
+DM-0184,2025-03-01 22:42,Prakasam,Ongole,Cyclone,Moderate,Strong Winds,Issued,0.07,7,9,0,0,25,Medical Emergency Team,1,115,64839,Agricultural Land,11,Partially Completed,Weather Department
+DM-0185,2025-03-02 00:13,Prakasam,Ongole,Heavy Rainfall,Moderate,Heavy Rain,Not Applicable,0.19,19,10,0,0,27,Multiple Agencies,2,127,112127,Water Supply,22,In Progress,Emergency Call
+DM-0186,2025-03-04 01:44,Guntur,Mangalagiri,Heatwave,Low,Clear,Under Monitoring,0.22,22,2,0,0,16,Multiple Agencies,2,54,121775,Power Supply,5,Pending,Emergency Call
+DM-0187,2025-03-06 00:20,Guntur,Tenali,Drought,Moderate,Clear,Issued,0.68,68,12,0,0,21,State Disaster Response Force,3,114,50092,Industrial Property,15,In Progress,Local Administration
+DM-0188,2025-03-09 14:16,Srikakulam,Amadalavalasa,Lightning Strike,Low,Light Rain,Issued,0.21,21,2,0,0,21,Police Department,2,54,41170,Power Supply,4,In Progress,Emergency Call
+DM-0189,2025-03-12 13:53,Kakinada,Samalkot,Building Collapse,Moderate,Storm,Not Applicable,0.5,50,7,0,0,11,Medical Emergency Team,2,93,39751,Water Supply,3,In Progress,Automated Monitoring
+DM-0190,2025-03-15 07:08,Krishna,Vijayawada,Drought,Moderate,Hot and Dry,Issued,0.09,9,3,1,0,27,State Disaster Response Force,5,131,86946,Power Supply,29,Completed,Weather Department
+DM-0191,2025-03-15 07:44,Prakasam,Markapur,Earthquake,Moderate,Strong Winds,Not Issued,0.63,63,9,2,0,35,Medical Emergency Team,3,123,288317,Power Supply,23,Completed,Weather Department
+DM-0192,2025-03-18 20:56,Vizianagaram,Bobbili,Flood,Low,Light Rain,Issued,0.11,11,2,0,0,18,Municipal Corporation,1,60,144273,Agricultural Land,7,In Progress,Emergency Call
+DM-0193,2025-03-22 13:45,Visakhapatnam,Visakhapatnam,Lightning Strike,Moderate,Hot and Dry,Not Applicable,0.04,4,7,0,0,13,Police Department,2,124,816295,Power Supply,19,Partially Completed,Emergency Call
+DM-0194,2025-03-27 16:30,Anakapalli,Yelamanchili,Heavy Rainfall,Moderate,Light Rain,Under Monitoring,1.36,136,9,0,0,18,National Disaster Response Force,5,111,41677,Roads,5,In Progress,Emergency Call
+DM-0195,2025-03-28 03:35,Kakinada,Tuni,Drought,Moderate,Clear,Issued,0.11,11,7,0,0,20,Police Department,2,113,122705,Public Facilities,5,Partially Completed,Emergency Call
+DM-0196,2025-04-05 06:48,Guntur,Sattenapalle,Drought,Low,Hot and Dry,Under Monitoring,0.12,12,5,1,1,16,State Disaster Response Force,1,49,95888,Residential Buildings,10,In Progress,Local Administration
+DM-0197,2025-04-08 20:15,Krishna,Gudivada,Forest Fire,Moderate,Hot and Dry,Issued,0.38,38,6,0,0,18,Fire and Emergency Services,4,127,408662,Residential Buildings,30,Completed,Emergency Call
+DM-0198,2025-04-09 02:10,NTR,Nandigama,Flood,Moderate,Heavy Rain,Under Monitoring,3.2,320,8,1,0,7,Medical Emergency Team,2,116,46174,Agricultural Land,9,In Progress,Automated Monitoring
+DM-0199,2025-04-10 09:26,Srikakulam,Palasa,Drought,High,Hot and Dry,Issued,0.92,92,17,0,0,36,Police Department,4,238,226670,Water Supply,61,Partially Completed,Emergency Call
+DM-0200,2025-04-13 04:38,Kakinada,Tuni,Flood,Moderate,Heavy Rain,Not Issued,1.09,109,4,0,0,30,State Disaster Response Force,3,126,411238,Water Supply,9,In Progress,Police
+DM-0201,2025-04-15 14:12,Anakapalli,Narsipatnam,Heatwave,High,Clear,Not Applicable,0.61,61,20,1,0,4,Multiple Agencies,2,270,1200209,Residential Buildings,23,In Progress,Weather Department
+DM-0202,2025-04-18 07:45,East Godavari,Amalapuram,Cyclone,Critical,Heavy Rain,Issued,0.35,35,26,2,0,25,National Disaster Response Force,7,420,999703,Power Supply,152,Partially Completed,Public Report
+DM-0203,2025-04-18 22:50,East Godavari,Mandapeta,Heavy Rainfall,High,Heavy Rain,Issued,0.42,42,10,1,0,4,Medical Emergency Team,10,254,104631,Residential Buildings,37,Pending,Local Administration
+DM-0204,2025-04-19 05:52,Anakapalli,Anakapalli,Lightning Strike,Critical,Storm,Issued,0.44,44,26,4,0,16,Multiple Agencies,11,437,1304502,Power Supply,50,In Progress,Local Administration
+DM-0205,2025-04-23 14:27,Anakapalli,Anakapalli,Flood,High,Strong Winds,Not Issued,0.22,22,19,1,0,33,Municipal Corporation,6,239,463967,Residential Buildings,27,Completed,Public Report
+DM-0206,2025-04-24 17:26,East Godavari,Amalapuram,Heatwave,High,Hot and Dry,Not Issued,1.67,167,24,1,0,12,Police Department,7,250,1087903,Agricultural Land,32,In Progress,Weather Department
+DM-0207,2025-04-25 20:16,Prakasam,Chirala,Cyclone,High,Heavy Rain,Not Issued,0.66,66,17,2,0,44,Municipal Corporation,6,259,588435,Roads,41,In Progress,Public Report
+DM-0208,2025-04-30 02:56,East Godavari,Amalapuram,Drought,Low,Clear,Under Monitoring,0.03,3,2,0,0,8,National Disaster Response Force,3,60,62999,Roads,4,Partially Completed,Weather Department
+DM-0209,2025-05-03 04:35,Srikakulam,Tekkali,Cyclone,High,Heavy Rain,Not Issued,1.2,120,12,0,0,28,Police Department,5,217,126210,Agricultural Land,23,In Progress,Weather Department
+DM-0210,2025-05-06 13:44,Guntur,Guntur,Flood,Low,Strong Winds,Issued,0.04,4,1,0,0,16,Medical Emergency Team,1,67,59872,Roads,1,Completed,Automated Monitoring
+DM-0211,2025-05-08 12:47,Visakhapatnam,Gajuwaka,Drought,High,Hot and Dry,Issued,1.61,161,14,2,0,33,Fire and Emergency Services,2,275,1060137,Public Facilities,56,Partially Completed,Local Administration
+DM-0212,2025-05-12 03:13,Prakasam,Markapur,Heavy Rainfall,High,Light Rain,Under Monitoring,0.47,47,20,0,0,18,Multiple Agencies,7,248,161218,Residential Buildings,35,In Progress,Public Report
+DM-0213,2025-05-12 13:56,East Godavari,Rajamahendravaram,Heavy Rainfall,High,Strong Winds,Under Monitoring,0.22,22,19,1,0,28,National Disaster Response Force,6,230,87762,Industrial Property,12,In Progress,Emergency Call
+DM-0214,2025-05-17 05:03,Guntur,Tenali,Heavy Rainfall,Moderate,Light Rain,Issued,0.73,73,13,0,0,24,Police Department,3,122,143525,Water Supply,14,Partially Completed,Weather Department
+DM-0215,2025-05-17 15:04,East Godavari,Mandapeta,Landslide,Low,Heavy Rain,Issued,0.31,31,2,0,0,11,State Disaster Response Force,1,52,131423,Roads,1,Completed,Local Administration
+DM-0216,2025-05-22 01:13,Guntur,Guntur,Forest Fire,High,Clear,Under Monitoring,0.71,71,17,0,0,14,Medical Emergency Team,6,242,537353,Residential Buildings,17,Completed,Local Administration
+DM-0217,2025-05-22 18:30,Vizianagaram,Vizianagaram,Cyclone,Moderate,Heavy Rain,Under Monitoring,0.69,69,6,0,0,16,State Disaster Response Force,3,116,220005,Roads,3,In Progress,Automated Monitoring
+DM-0218,2025-05-24 23:38,Visakhapatnam,Visakhapatnam,Flood,High,Storm,Under Monitoring,0.18,18,14,0,0,30,Medical Emergency Team,7,245,346093,Water Supply,30,In Progress,Public Report
+DM-0219,2025-05-28 03:22,Prakasam,Markapur,Forest Fire,Moderate,Hot and Dry,Under Monitoring,0.22,22,9,0,0,20,Multiple Agencies,3,119,94505,Water Supply,74,In Progress,Weather Department
+DM-0220,2025-05-29 18:27,East Godavari,Amalapuram,Cyclone,Moderate,Heavy Rain,Not Applicable,0.18,18,5,0,0,25,Municipal Corporation,4,117,99254,Roads,26,Completed,Automated Monitoring
+DM-0221,2025-05-31 15:10,Anakapalli,Chodavaram,Cyclone,Low,Heavy Rain,Issued,0.14,14,3,0,0,17,Municipal Corporation,2,46,111736,Agricultural Land,3,Completed,Automated Monitoring
+DM-0222,2025-06-04 18:00,Kakinada,Kakinada,Heavy Rainfall,Moderate,Heavy Rain,Issued,0.32,32,12,1,0,20,Medical Emergency Team,4,144,111449,Public Facilities,18,In Progress,Emergency Call
+DM-0223,2025-06-13 21:04,Kakinada,Tuni,Drought,Low,Clear,Not Applicable,0.25,25,5,1,0,21,Municipal Corporation,1,56,106308,Public Facilities,8,In Progress,Automated Monitoring
+DM-0224,2025-06-14 02:36,Kakinada,Samalkot,Heatwave,Moderate,Hot and Dry,Issued,0.14,14,10,1,0,17,Fire and Emergency Services,4,117,888795,Residential Buildings,7,Completed,Emergency Call
+DM-0225,2025-06-15 08:38,Krishna,Machilipatnam,Heatwave,Moderate,Hot and Dry,Not Applicable,1.23,123,10,1,0,8,Police Department,4,140,300238,Public Facilities,18,Completed,Public Report
+DM-0226,2025-06-17 04:44,Guntur,Mangalagiri,Lightning Strike,High,Storm,Issued,0.33,33,18,0,0,25,Multiple Agencies,7,231,232564,Industrial Property,35,Completed,Weather Department
+DM-0227,2025-06-19 00:47,Guntur,Guntur,Flood,Moderate,Storm,Under Monitoring,0.25,25,14,1,0,12,Police Department,3,129,171629,Roads,5,Completed,Public Report
+DM-0228,2025-06-19 13:11,Vizianagaram,Bobbili,Heavy Rainfall,Moderate,Storm,Under Monitoring,0.07,7,7,1,0,14,Police Department,4,122,149930,Residential Buildings,22,Completed,Police
+DM-0229,2025-06-19 16:39,Prakasam,Ongole,Cyclone,High,Storm,Issued,1.26,126,18,3,0,29,National Disaster Response Force,4,249,134599,Agricultural Land,69,Partially Completed,Public Report
+DM-0230,2025-06-23 03:03,Prakasam,Kandukur,Lightning Strike,Critical,Clear,Not Applicable,0.74,74,20,4,0,10,Fire and Emergency Services,7,396,4014400,Power Supply,31,Completed,Weather Department
+DM-0231,2025-06-26 03:43,Vizianagaram,Vizianagaram,Chemical Spill,Moderate,Storm,Issued,1.79,179,10,0,0,8,Fire and Emergency Services,3,131,213311,Residential Buildings,13,In Progress,Local Administration
+DM-0232,2025-06-26 12:39,Vizianagaram,Gajapathinagaram,Forest Fire,Low,Humid,Issued,0.26,26,4,0,0,18,Fire and Emergency Services,2,52,278932,Public Facilities,9,Partially Completed,Local Administration
+DM-0233,2025-06-29 11:58,Kakinada,Pithapuram,Flood,Low,Strong Winds,Not Issued,0.02,2,7,0,0,15,National Disaster Response Force,2,52,31715,Water Supply,2,In Progress,Emergency Call
+DM-0234,2025-07-08 04:23,Krishna,Vijayawada,Heatwave,Moderate,Hot and Dry,Issued,0.28,28,5,3,0,25,State Disaster Response Force,3,118,223792,Residential Buildings,24,In Progress,Local Administration
+DM-0235,2025-07-08 16:55,Anakapalli,Chodavaram,Cyclone,Low,Strong Winds,Not Issued,0.13,13,5,1,0,29,National Disaster Response Force,1,46,88185,Power Supply,6,Pending,Emergency Call
+DM-0236,2025-07-08 22:33,Krishna,Nuzvid,Lightning Strike,Low,Hot and Dry,Not Issued,0.39,39,4,1,0,32,Medical Emergency Team,1,34,329588,Power Supply,10,Partially Completed,Local Administration
+DM-0237,2025-07-11 23:02,Kakinada,Samalkot,Industrial Accident,Critical,Humid,Under Monitoring,1.51,151,40,1,0,24,Fire and Emergency Services,14,433,4149093,Agricultural Land,84,In Progress,Local Administration
+DM-0238,2025-07-20 03:21,Anakapalli,Chodavaram,Lightning Strike,High,Light Rain,Under Monitoring,1.43,143,22,0,0,16,State Disaster Response Force,3,246,251409,Power Supply,44,Completed,Public Report
+DM-0239,2025-07-20 23:39,Visakhapatnam,Bheemunipatnam,Forest Fire,High,Clear,Issued,2.11,211,14,2,0,35,Municipal Corporation,6,233,454597,Residential Buildings,12,Completed,Local Administration
+DM-0240,2025-07-21 05:44,Srikakulam,Amadalavalasa,Earthquake,Low,Strong Winds,Under Monitoring,0.12,12,2,2,0,18,State Disaster Response Force,1,43,151523,Water Supply,2,Completed,Police
+DM-0241,2025-07-22 10:35,Krishna,Machilipatnam,Heatwave,High,Hot and Dry,Under Monitoring,1.39,139,28,1,0,33,Fire and Emergency Services,2,250,1210068,Public Facilities,49,Completed,Police
+DM-0242,2025-07-22 18:56,East Godavari,Amalapuram,Heavy Rainfall,Moderate,Heavy Rain,Issued,2.01,201,5,0,0,18,Medical Emergency Team,1,118,595162,Residential Buildings,6,In Progress,Local Administration
+DM-0243,2025-07-24 11:31,Vizianagaram,Vizianagaram,Flood,Moderate,Strong Winds,Issued,0.21,21,9,2,0,19,Municipal Corporation,1,130,499162,Industrial Property,6,In Progress,Local Administration
+DM-0244,2025-07-24 22:54,Vizianagaram,Bobbili,Industrial Accident,High,Hot and Dry,Issued,1.89,189,12,0,0,18,National Disaster Response Force,4,262,175230,Residential Buildings,29,Partially Completed,Automated Monitoring
+DM-0245,2025-08-01 19:45,Guntur,Guntur,Forest Fire,Low,Hot and Dry,Under Monitoring,0.15,15,3,0,0,21,Medical Emergency Team,1,53,39259,Residential Buildings,5,Completed,Weather Department
+DM-0246,2025-08-02 20:55,East Godavari,Rajamahendravaram,Industrial Accident,Low,Clear,Issued,0.13,13,2,0,0,10,State Disaster Response Force,2,47,22159,Residential Buildings,2,In Progress,Public Report
+DM-0247,2025-08-03 04:30,Anakapalli,Yelamanchili,Heavy Rainfall,Critical,Light Rain,Issued,0.76,76,25,1,0,15,Police Department,10,431,413708,Industrial Property,114,Pending,Emergency Call
+DM-0248,2025-08-03 19:47,Krishna,Machilipatnam,Building Collapse,Critical,Strong Winds,Under Monitoring,0.37,37,26,3,0,18,Fire and Emergency Services,8,419,1159172,Industrial Property,70,Completed,Automated Monitoring
+DM-0249,2025-08-05 06:14,East Godavari,Amalapuram,Drought,High,Humid,Under Monitoring,1.98,198,9,0,0,16,Police Department,7,238,643031,Power Supply,52,Partially Completed,Public Report
+DM-0250,2025-08-10 09:16,Prakasam,Kandukur,Building Collapse,High,Humid,Not Applicable,2.51,251,11,1,0,29,Medical Emergency Team,5,253,1155646,Water Supply,43,Partially Completed,Police
+DM-0251,2025-08-12 08:28,NTR,Vijayawada,Flood,High,Heavy Rain,Not Issued,3.2,320,20,2,0,37,Medical Emergency Team,2,242,319713,Industrial Property,43,Partially Completed,Local Administration
+DM-0252,2025-08-12 13:15,Krishna,Nuzvid,Flood,Moderate,Strong Winds,Issued,1.54,154,6,0,0,17,Medical Emergency Team,6,105,842129,Public Facilities,27,In Progress,Police
+DM-0253,2025-08-15 07:01,Guntur,Guntur,Lightning Strike,Moderate,Humid,Issued,0.35,35,8,0,0,21,Municipal Corporation,2,110,313772,Power Supply,60,Completed,Weather Department
+DM-0254,2025-08-16 10:58,Kakinada,Pithapuram,Cyclone,Low,Heavy Rain,Under Monitoring,0.16,16,3,2,0,20,National Disaster Response Force,3,50,273250,Water Supply,3,In Progress,Weather Department
+DM-0255,2025-08-16 12:13,East Godavari,Mandapeta,Heatwave,Low,Humid,Issued,0.2,20,5,0,0,19,Police Department,2,48,142256,Public Facilities,1,In Progress,Public Report
+DM-0256,2025-08-31 13:05,Vizianagaram,Gajapathinagaram,Industrial Accident,High,Strong Winds,Under Monitoring,0.67,67,19,1,0,22,National Disaster Response Force,5,245,335163,Industrial Property,21,In Progress,Public Report
+DM-0257,2025-09-01 09:13,East Godavari,Mandapeta,Flood,Low,Strong Winds,Issued,0.29,29,4,0,0,19,Police Department,1,57,119909,Water Supply,6,Completed,Local Administration
+DM-0258,2025-09-01 23:50,Kakinada,Samalkot,Drought,High,Hot and Dry,Issued,1.27,127,23,1,0,18,National Disaster Response Force,5,272,279446,Water Supply,11,Completed,Automated Monitoring
+DM-0259,2025-09-05 18:39,East Godavari,Rajamahendravaram,Landslide,Low,Heavy Rain,Issued,0.36,36,2,0,0,19,National Disaster Response Force,3,39,232508,Agricultural Land,7,In Progress,Weather Department
+DM-0260,2025-09-06 05:04,East Godavari,Mandapeta,Heavy Rainfall,Moderate,Storm,Not Applicable,0.38,38,9,0,0,21,State Disaster Response Force,2,114,32805,Industrial Property,20,In Progress,Automated Monitoring
+DM-0261,2025-09-07 22:54,Prakasam,Chirala,Cyclone,Low,Strong Winds,Not Issued,0.1,10,4,0,0,20,Municipal Corporation,2,44,80450,Roads,13,Partially Completed,Weather Department
+DM-0262,2025-09-08 09:07,NTR,Tiruvuru,Heavy Rainfall,High,Heavy Rain,Under Monitoring,3.16,316,17,0,0,29,Multiple Agencies,6,237,132329,Power Supply,92,Partially Completed,Local Administration
+DM-0263,2025-09-13 04:35,Prakasam,Kandukur,Lightning Strike,Moderate,Heavy Rain,Not Applicable,0.3,30,3,0,0,39,Fire and Emergency Services,2,110,76745,Roads,24,Partially Completed,Emergency Call
+DM-0264,2025-09-14 07:16,Krishna,Nuzvid,Drought,High,Clear,Issued,4.15,415,18,2,0,15,Medical Emergency Team,5,256,126500,Agricultural Land,22,Completed,Emergency Call
+DM-0265,2025-09-15 16:38,Vizianagaram,Gajapathinagaram,Forest Fire,Moderate,Hot and Dry,Issued,0.41,41,5,2,0,15,Multiple Agencies,3,120,222533,Water Supply,3,Partially Completed,Emergency Call
+DM-0266,2025-09-21 08:41,Krishna,Machilipatnam,Flood,Low,Light Rain,Issued,0.17,17,4,2,0,21,Medical Emergency Team,1,45,37179,Water Supply,9,Pending,Weather Department
+DM-0267,2025-09-22 14:08,NTR,Vijayawada,Heavy Rainfall,High,Strong Winds,Issued,1.27,127,15,0,0,27,State Disaster Response Force,5,257,526212,Agricultural Land,37,In Progress,Local Administration
+DM-0268,2025-09-28 03:17,Guntur,Sattenapalle,Chemical Spill,High,Heavy Rain,Not Issued,0.41,41,12,0,0,20,Municipal Corporation,2,240,404590,Residential Buildings,57,In Progress,Public Report
+DM-0269,2025-09-28 13:58,Visakhapatnam,Gajuwaka,Heatwave,Low,Hot and Dry,Issued,1.22,122,1,0,0,18,State Disaster Response Force,2,53,299104,Residential Buildings,40,In Progress,Automated Monitoring
+DM-0270,2025-10-06 10:24,Vizianagaram,Gajapathinagaram,Landslide,Moderate,Heavy Rain,Not Issued,0.37,37,4,0,0,8,Police Department,5,129,42068,Roads,39,Completed,Weather Department
+DM-0271,2025-10-16 13:03,Guntur,Mangalagiri,Lightning Strike,Low,Light Rain,Under Monitoring,0.11,11,3,0,0,26,National Disaster Response Force,2,59,10000,Roads,6,In Progress,Weather Department
+DM-0272,2025-10-22 09:07,Visakhapatnam,Visakhapatnam,Drought,Moderate,Clear,Under Monitoring,0.23,23,10,2,0,27,Police Department,3,135,202618,Roads,12,Pending,Public Report
+DM-0273,2025-10-23 21:02,Vizianagaram,Vizianagaram,Forest Fire,Moderate,Hot and Dry,Under Monitoring,0.3,30,8,0,0,23,Medical Emergency Team,6,101,380591,Industrial Property,8,Pending,Local Administration
+DM-0274,2025-10-26 01:33,Prakasam,Markapur,Heavy Rainfall,High,Heavy Rain,Under Monitoring,0.48,48,11,2,0,35,Fire and Emergency Services,5,237,610789,Agricultural Land,27,Completed,Public Report
+DM-0275,2025-10-27 20:51,Guntur,Tenali,Flood,High,Strong Winds,Issued,0.22,22,24,1,0,15,Municipal Corporation,3,247,400194,Power Supply,39,Completed,Public Report
+DM-0276,2025-10-31 10:17,Vizianagaram,Gajapathinagaram,Flood,Low,Storm,Issued,0.12,12,1,0,0,19,Multiple Agencies,1,55,70565,Water Supply,32,In Progress,Public Report
+DM-0277,2025-11-01 05:29,Prakasam,Ongole,Lightning Strike,Critical,Heavy Rain,Issued,1.92,192,32,0,0,23,Medical Emergency Team,9,423,199207,Roads,35,In Progress,Local Administration
+DM-0278,2025-11-08 23:58,Krishna,Nuzvid,Flood,Moderate,Strong Winds,Issued,1.64,164,8,0,0,21,State Disaster Response Force,2,118,364093,Power Supply,22,In Progress,Local Administration
+DM-0279,2025-11-10 03:34,Kakinada,Tuni,Industrial Accident,Low,Light Rain,Issued,0.09,9,6,1,0,15,Fire and Emergency Services,4,46,34277,Agricultural Land,1,In Progress,Public Report
+DM-0280,2025-11-16 23:04,Visakhapatnam,Anakapalle,Heavy Rainfall,Low,Light Rain,Issued,0.21,21,4,0,0,22,National Disaster Response Force,2,57,107239,Public Facilities,3,Completed,Public Report
+DM-0281,2025-11-19 08:25,Guntur,Tenali,Drought,High,Humid,Under Monitoring,0.29,29,13,2,0,30,Municipal Corporation,9,242,209562,Residential Buildings,63,In Progress,Local Administration
+DM-0282,2025-11-21 15:39,East Godavari,Mandapeta,Cyclone,Low,Light Rain,Not Issued,0.16,16,4,0,0,18,Police Department,2,51,182598,Public Facilities,13,Partially Completed,Emergency Call
+DM-0283,2025-11-22 09:40,Anakapalli,Yelamanchili,Building Collapse,High,Strong Winds,Issued,1.22,122,14,0,0,31,National Disaster Response Force,4,247,65897,Roads,23,Partially Completed,Police
+DM-0284,2025-11-25 10:55,NTR,Tiruvuru,Drought,Critical,Hot and Dry,Issued,0.41,41,25,3,0,24,State Disaster Response Force,8,420,438384,Public Facilities,14,Pending,Emergency Call
+DM-0285,2025-11-28 07:03,Anakapalli,Yelamanchili,Heavy Rainfall,Moderate,Heavy Rain,Issued,0.21,21,5,0,0,13,National Disaster Response Force,4,109,206716,Public Facilities,16,In Progress,Emergency Call
+DM-0286,2025-12-04 11:04,Guntur,Tenali,Cyclone,High,Strong Winds,Issued,0.35,35,17,4,0,4,Multiple Agencies,4,238,396242,Residential Buildings,18,Completed,Public Report
+DM-0287,2025-12-06 06:02,Visakhapatnam,Gajuwaka,Drought,Critical,Hot and Dry,Issued,3.32,332,18,2,0,16,State Disaster Response Force,11,411,1459071,Water Supply,41,In Progress,Weather Department
+DM-0288,2025-12-07 02:16,Guntur,Sattenapalle,Cyclone,Moderate,Heavy Rain,Issued,0.02,2,10,0,0,17,Fire and Emergency Services,4,118,221216,Public Facilities,35,In Progress,Police
+DM-0289,2025-12-09 09:12,Prakasam,Kandukur,Industrial Accident,Moderate,Hot and Dry,Issued,0.41,41,9,0,0,18,Medical Emergency Team,3,120,67166,Water Supply,11,Completed,Police
+DM-0290,2025-12-11 02:59,Vizianagaram,Vizianagaram,Lightning Strike,Moderate,Humid,Issued,0.64,64,6,0,0,6,Multiple Agencies,2,119,74102,Industrial Property,17,In Progress,Local Administration
+DM-0291,2025-12-14 17:43,Krishna,Nuzvid,Drought,Critical,Clear,Under Monitoring,0.36,36,40,1,0,23,National Disaster Response Force,9,433,5507729,Power Supply,11,Completed,Weather Department
+DM-0292,2025-12-15 14:36,Anakapalli,Anakapalli,Heavy Rainfall,Moderate,Strong Winds,Issued,0.6,60,8,1,0,28,Fire and Emergency Services,4,114,460522,Industrial Property,24,Pending,Emergency Call
+DM-0293,2025-12-16 10:32,Krishna,Vijayawada,Heavy Rainfall,High,Storm,Under Monitoring,2.16,216,20,1,0,22,Municipal Corporation,5,245,436867,Power Supply,41,Partially Completed,Weather Department
+DM-0294,2025-12-18 07:59,Anakapalli,Narsipatnam,Drought,High,Humid,Issued,2.48,248,17,0,0,23,State Disaster Response Force,1,253,185579,Residential Buildings,9,In Progress,Weather Department
+DM-0295,2025-12-19 07:56,Kakinada,Kakinada,Heavy Rainfall,Critical,Heavy Rain,Issued,1.22,122,25,2,0,32,Municipal Corporation,10,383,351989,Power Supply,138,Completed,Local Administration
+DM-0296,2025-12-22 11:57,Krishna,Gudivada,Chemical Spill,High,Light Rain,Not Applicable,0.22,22,21,5,0,28,Multiple Agencies,2,245,342010,Industrial Property,21,In Progress,Weather Department
+DM-0297,2025-12-22 20:07,Krishna,Machilipatnam,Drought,Moderate,Hot and Dry,Under Monitoring,1.58,158,2,2,0,35,Fire and Emergency Services,4,128,337518,Water Supply,17,In Progress,Public Report
+DM-0298,2025-12-23 16:48,Visakhapatnam,Visakhapatnam,Chemical Spill,High,Heavy Rain,Not Applicable,0.37,37,13,2,0,17,State Disaster Response Force,8,244,2847056,Agricultural Land,16,Partially Completed,Automated Monitoring
+DM-0299,2025-12-24 10:21,East Godavari,Amalapuram,Cyclone,High,Heavy Rain,Not Issued,0.58,58,14,0,0,19,Fire and Emergency Services,7,257,283597,Agricultural Land,20,In Progress,Public Report
+DM-0300,2025-12-26 04:15,Srikakulam,Srikakulam,Heatwave,High,Hot and Dry,Issued,0.25,25,14,2,0,38,Multiple Agencies,8,249,234242,Power Supply,11,In Progress,Weather Department

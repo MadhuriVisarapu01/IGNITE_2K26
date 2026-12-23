@@ -27,13 +27,52 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from ai_model.dataset import TRAINING_DATA  # noqa: E402
-from ml.preprocessing.preprocess import clean_text_records  # noqa: E402
+from ml.preprocessing.preprocess import clean_text_records, parse_ap_multi_section_csv  # noqa: E402
 
 MODELS_DIR = ROOT / "ml" / "models"
+AP_DATASET_PATH = ROOT / "ml" / "datasets" / "ap_emergency_records.csv"
+
+
+def _load_ap_classification_records() -> list[tuple[str, str]]:
+    """Build labelled text records from the AP multi-section emergency CSV."""
+    sections = parse_ap_multi_section_csv(AP_DATASET_PATH)
+    records: list[tuple[str, str]] = []
+    for r in sections.get("fire", []):
+        text = (
+            f"Fire incident at {r.get('Location_Type', 'premises')} in "
+            f"{r.get('City_Town', '')}, {r.get('District', '')} caused by "
+            f"{r.get('Probable_Cause', 'unknown cause')}, severity {r.get('Severity', '')}."
+        )
+        records.append((text, "fire"))
+    for r in sections.get("accident", []):
+        text = (
+            f"{r.get('Accident_Type', 'Road accident')} on {r.get('Road_Type', 'road')} in "
+            f"{r.get('City_Town', '')}, {r.get('District', '')} involving "
+            f"{r.get('Primary_Vehicle_Type', 'vehicle')} due to {r.get('Probable_Cause', 'unknown')}."
+        )
+        records.append((text, "accident"))
+    for r in sections.get("disaster", []):
+        dtype = r.get("Disaster_Type", "Disaster")
+        dlow = dtype.lower()
+        if "fire" in dlow:
+            label = "fire"
+        elif "accident" in dlow:
+            label = "accident"
+        elif any(k in dlow for k in ("flood", "cyclone", "rainfall", "landslide")):
+            label = "flood"
+        else:
+            label = "other"
+        text = (
+            f"{dtype} reported in {r.get('City_Town', '')}, {r.get('District', '')} "
+            f"affecting {r.get('Infrastructure_Affected', 'area')} under {r.get('Weather_Conditions', '')} weather."
+        )
+        records.append((text, label))
+    return records
 
 
 def train_model_a() -> Dict[str, Any]:
-    cleaned = clean_text_records(TRAINING_DATA)
+    combined = list(TRAINING_DATA) + _load_ap_classification_records()
+    cleaned = clean_text_records(combined)
     texts = [t for t, _ in cleaned]
     labels = [l for _, l in cleaned]
 
