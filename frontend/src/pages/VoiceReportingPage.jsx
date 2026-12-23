@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { CheckCircle2, Crosshair, Globe, Mic, MicOff, Send, Sparkles } from "lucide-react";
+import { CheckCircle2, ChevronDown, Crosshair, Globe, Mic, MicOff, Send, Sparkles } from "lucide-react";
 import CategoryBadge from "../components/CategoryBadge";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../services/api";
@@ -10,6 +10,13 @@ const LANGUAGES = [
   { code: "en-IN", label: "English (India)" },
 ];
 
+const CONDITION_OPTIONS = [
+  "Minor Injuries",
+  "Serious Injuries",
+  "Critical Condition",
+  "Unconscious Person",
+];
+
 export default function VoiceReportingPage({ onIncidentCreated, onRequireAuth }) {
   const { user } = useAuth();
   const [language, setLanguage] = useState("te-IN");
@@ -18,6 +25,8 @@ export default function VoiceReportingPage({ onIncidentCreated, onRequireAuth })
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [peopleAffected, setPeopleAffected] = useState("1");
+  const [incidentConditions, setIncidentConditions] = useState([]);
+  const [conditionOpen, setConditionOpen] = useState(false);
   const [category, setCategory] = useState("accident");
   const [interpreted, setInterpreted] = useState(null);
   const [latitude, setLatitude] = useState("18.1067");
@@ -114,6 +123,7 @@ export default function VoiceReportingPage({ onIncidentCreated, onRequireAuth })
         longitude: Number(longitude),
         location_address: interpreted?.extracted_location || null,
         people_affected: ppl,
+        incident_conditions: incidentConditions,
         category_override: category,
         reporter_name: user.name,
       });
@@ -239,6 +249,44 @@ export default function VoiceReportingPage({ onIncidentCreated, onRequireAuth })
               onChange={(e) => setPeopleAffected(e.target.value)}
               className="w-full rounded-xl bg-[#0B1426] border border-white/[0.1] px-3 py-2 text-sm text-white"
             />
+          </div>
+          <div className="relative">
+            <label htmlFor="vr-cond-btn" className="block text-xs font-semibold text-slate-300 mb-1">
+              Incident Condition (Optional)
+            </label>
+            <button
+              id="vr-cond-btn"
+              type="button"
+              aria-expanded={conditionOpen}
+              onClick={() => setConditionOpen((o) => !o)}
+              className="w-full flex items-center justify-between rounded-xl bg-[#0B1426] border border-white/[0.1] px-3 py-2 text-sm text-white text-left"
+            >
+              <span className={incidentConditions.length === 0 ? "text-slate-400" : "text-white"}>
+                {incidentConditions.length === 0 ? "Select conditions (optional)..." : incidentConditions.join(", ")}
+              </span>
+              <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+            </button>
+            {conditionOpen && (
+              <div className="absolute z-30 mt-1 w-full rounded-xl border border-white/[0.12] bg-[#0B1426] shadow-2xl p-2 space-y-1">
+                {CONDITION_OPTIONS.map((opt) => {
+                  const checked = incidentConditions.includes(opt);
+                  return (
+                    <label key={opt} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-white/[0.06] cursor-pointer text-xs text-slate-200">
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() =>
+                          setIncidentConditions((prev) =>
+                            checked ? prev.filter((c) => c !== opt) : [...prev, opt]
+                          )
+                        }
+                      />
+                      <span>{opt}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            )}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>

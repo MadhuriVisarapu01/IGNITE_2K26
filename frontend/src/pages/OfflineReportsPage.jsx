@@ -1,8 +1,15 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { CloudOff, RefreshCw, Save, Trash2, UploadCloud, Wifi, WifiOff } from "lucide-react";
+import { ChevronDown, CloudOff, RefreshCw, Save, Trash2, UploadCloud, Wifi, WifiOff } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../services/api";
 import { deleteOfflineReport, getAllOfflineReports, saveOfflineReport } from "../utils/offlineDb";
+
+const CONDITION_OPTIONS = [
+  "Minor Injuries",
+  "Serious Injuries",
+  "Critical Condition",
+  "Unconscious Person",
+];
 
 export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth }) {
   const { user } = useAuth();
@@ -12,6 +19,8 @@ export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth })
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [peopleAffected, setPeopleAffected] = useState("1");
+  const [incidentConditions, setIncidentConditions] = useState([]);
+  const [conditionOpen, setConditionOpen] = useState(false);
   const [category, setCategory] = useState("accident");
   const [syncing, setSyncing] = useState(false);
 
@@ -46,6 +55,7 @@ export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth })
           latitude: Number(rep.latitude),
           longitude: Number(rep.longitude),
           people_affected: Number(rep.people_affected || 1),
+          incident_conditions: rep.incident_conditions || [],
           category_override: rep.category,
           reporter_name: user.name,
           client_report_id: rep.client_report_id,
@@ -107,6 +117,7 @@ export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth })
       title: title.trim(),
       description: description.trim(),
       people_affected: ppl,
+      incident_conditions: incidentConditions,
       category,
       latitude: lat,
       longitude: lng,
@@ -116,6 +127,9 @@ export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth })
     await saveOfflineReport(record);
     setTitle("");
     setDescription("");
+    setPeopleAffected("1");
+    setIncidentConditions([]);
+    setConditionOpen(false);
     await loadReports();
 
     if (effectiveOnline && user) {
@@ -194,6 +208,44 @@ export default function OfflineReportsPage({ onIncidentCreated, onRequireAuth })
               onChange={(e) => setPeopleAffected(e.target.value)}
               className="w-full rounded-xl bg-[#0B1426] border border-white/[0.1] px-3 py-2 text-sm text-white"
             />
+          </div>
+          <div className="relative">
+            <label htmlFor="off-cond-btn" className="block text-xs font-semibold text-slate-300 mb-1">
+              Incident Condition (Optional)
+            </label>
+            <button
+              id="off-cond-btn"
+              type="button"
+              aria-expanded={conditionOpen}
+              onClick={() => setConditionOpen((o) => !o)}
+              className="w-full flex items-center justify-between rounded-xl bg-[#0B1426] border border-white/[0.1] px-3 py-2 text-sm text-white text-left"
+            >
+              <span className={incidentConditions.length === 0 ? "text-slate-400" : "text-white"}>
+                {incidentConditions.length === 0 ? "Select conditions (optional)..." : incidentConditions.join(", ")}
+              </span>
+              <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+            </button>
+            {conditionOpen && (
+              <div className="absolute z-30 mt-1 w-full rounded-xl border border-white/[0.12] bg-[#0B1426] shadow-2xl p-2 space-y-1">
+                {CONDITION_OPTIONS.map((opt) => {
+                  const checked = incidentConditions.includes(opt);
+                  return (
+                    <label key={opt} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-white/[0.06] cursor-pointer text-xs text-slate-200">
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() =>
+                          setIncidentConditions((prev) =>
+                            checked ? prev.filter((c) => c !== opt) : [...prev, opt]
+                          )
+                        }
+                      />
+                      <span>{opt}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            )}
           </div>
           <div>
             <label htmlFor="off-cat" className="block text-xs font-semibold text-slate-300 mb-1">Category</label>
